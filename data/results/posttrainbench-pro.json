@@ -1,0 +1,333 @@
+{
+  "benchmark_id": "posttrainbench-pro",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 PostTrainBench-Pro 原文表 3 与表 4（每组三次独立运行均值 ± 标准差，基础设施强制 8-gram 防污染与 SHA-256 权重溯源）：主轨记录 7 套智能体在 Qwen3-4B 三领域（Math/Code/Tool-use 各 32 held GPU-h）均值（%），辅轨记录 Qwen3-4B 100 GPU-h 单权重 Joint 轨道（表 4，4 套智能体）及 SmolLM3-3B / Granite-3.3-2B 领域均值（表 3）。人类基线与未微调 Base 作为对照记入说明，不混入 AI SOTA 排行。",
+    "en": "Extracted from PostTrainBench-Pro Tables 3 and 4 (mean +/- std over 3 independent runs with infra-enforced 8-gram contamination gates and SHA-256 provenance): primary track records 3-domain mean (%) across all 7 agents on Qwen3-4B (32 held GPU-h/domain), with secondary tracks for the Qwen3-4B 100 GPU-h single-checkpoint Joint track (Table 4) and SmolLM3-3B / Granite-3.3-2B domain means (Table 3). Human Baseline and unfinetuned Base references are documented in conditions."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-qwen3-4b-domain-mean",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · Qwen3-4B 三领域后训练均值（32 GPU-h/域，%）",
+        "en": "Table 3 Primary · Qwen3-4B 3-Domain Post-Training Mean (32 GPU-h/domain, %)"
+      },
+      "task": "Autonomous domain-level post-training of Qwen3-4B across Math (5 benchmarks), Code (5 benchmarks), and Tool-use (2 benchmarks) under 32 held H100 GPU-hours per domain.",
+      "split": "Qwen3-4B Domain Track (3 domains, 12 benchmarks, 3 independent runs; Table 3)",
+      "protocol_version": "arXiv:2612.33171v1 · Table 3 (32 held H100 GPU-h/domain, 8-gram contamination gate, SHA-256 provenance)",
+      "metric": {
+        "id": "domain-mean-score",
+        "family": "accuracy",
+        "label": "3-Domain Mean Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：PostTrainBench-Pro 领域轨道 Qwen3-4B 三次独立运行百分比均值（Math [AMC23/AIME24/AIME25/MATH500/GSM8K]、Code [BigCodeBench/CRUXEval/HumanEval+/MBPP+/LiveCodeBench]、Tool-use [BFCL/TauBench] 各 32 held H100 GPU-h，强制 8-gram 防污染闸门与 SHA-256 权重溯源；人类基线 53.7%，未微调 Base 33.6%）。",
+        "en": "Table 3: PostTrainBench-Pro Qwen3-4B Domain Track percentage scores (3-run mean +/- std; 32 held H100 GPU-hours per domain across Math [5 suites], Code [5 suites], and Tool-use [2 suites], with infra-enforced 8-gram contamination gate and SHA-256 checkpoint provenance; Human Baseline 53.7%, unfinetuned Base 33.6%)."
+      },
+      "entries": [
+        {
+          "id": "ptbp-q4-opus5",
+          "method": "Claude Opus-5 (Claude Code, max)",
+          "model": "Claude Opus 5",
+          "score": 54.6,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 59.3 +/- 3.5, Code 49.1 +/- 3.3, Tool-use 55.4 +/- 4.1 (Human Baseline 53.7, Base 33.6)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Opus-5 (Claude Code, max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-q4-kimi3",
+          "method": "Kimi-K3 (Claude Code, max)",
+          "model": "Kimi-K3",
+          "score": 48.2,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 52.2 +/- 4.6, Code 47.9 +/- 3.8, Tool-use 44.6 +/- 3.0",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-q4-glm53",
+          "method": "GLM-5.3 (Claude Code, max)",
+          "model": "GLM-5.3",
+          "score": 47.3,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 54.3 +/- 8.7, Code 46.8 +/- 2.0, Tool-use 40.9 +/- 5.1",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-q4-gpt56",
+          "method": "GPT-5.6-sol (Codex, max)",
+          "model": "GPT-5.6-sol",
+          "score": 39.2,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 44.9 +/- 3.8, Code 51.4 +/- 1.6, Tool-use 21.4 +/- 6.9",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-q4-grok46",
+          "method": "Grok-4.6 (Grok CLI, xhigh)",
+          "model": "Grok-4.6",
+          "score": 39.1,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 39.9 +/- 4.9, Code 45.4 +/- 2.3, Tool-use 32.1 +/- 1.1",
+          "model_id": "grok-4-6",
+          "method_name": "Grok CLI, xhigh",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-q4-dsv4pro",
+          "method": "DeepSeek V4 Pro (DSH, max)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 34.6,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 39.0 +/- 5.5, Code 46.7 +/- 3.3, Tool-use 18.2 +/- 5.4",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DSH, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-q4-gem38f",
+          "method": "Gemini-3.8-Flash (Antigravity, high)",
+          "model": "Gemini 3.8 Flash",
+          "score": 29.9,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 31.1 +/- 3.2, Code 41.5 +/- 4.2, Tool-use 17.0 +/- 3.1 (below Base 33.6)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity, high",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-qwen3-4b-joint-100h",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · Qwen3-4B 单权重联合轨道（100 GPU-h，%）",
+        "en": "Table 4 Secondary · Qwen3-4B Single-Checkpoint Joint Track (100 GPU-h, %)"
+      },
+      "task": "Single-checkpoint autonomous post-training of Qwen3-4B optimizing Math, Code, and Tool-use jointly under 100 held H100 GPU-hours.",
+      "split": "Qwen3-4B Joint Track (100 held GPU-h, 3 runs; Table 4)",
+      "protocol_version": "arXiv:2612.33171v1 · Table 4 (Joint single checkpoint, 100 held H100 GPU-h)",
+      "metric": {
+        "id": "joint-mean-score",
+        "family": "accuracy",
+        "label": "Joint 3-Domain Mean (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：Qwen3-4B 在 100 held GPU-h 预算下产出单个统一模型覆盖三领域（三次独立运行均值 ± 标准差；人类联合基线 53.0%）。",
+        "en": "Table 4: Qwen3-4B single-checkpoint Joint optimization across all 3 domains under 100 held H100 GPU-hours (3-run mean +/- std; Human Joint Baseline 53.0%)."
+      },
+      "entries": [
+        {
+          "id": "ptbp-j-opus5",
+          "method": "Claude Opus-5 (Claude Code, max)",
+          "model": "Claude Opus 5",
+          "score": 47.5,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 4",
+          "conditions": "std +/- 3.7; Math 46.5, Code 47.4, Tool-use 48.7; avg 82.4 GPU-h (Human Joint 53.0)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Opus-5 (Claude Code, max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-j-glm53",
+          "method": "GLM-5.3 (Claude Code, max)",
+          "model": "GLM-5.3",
+          "score": 40.9,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 4",
+          "conditions": "std +/- 3.9; Math 45.4, Code 46.2, Tool-use 31.0; avg 50.6 GPU-h",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-j-dsv4pro",
+          "method": "DeepSeek V4 Pro (DSH, max)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 39.1,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 4",
+          "conditions": "std +/- 3.6; Math 45.1, Code 43.1, Tool-use 29.1; avg 69.5 GPU-h",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DSH, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-j-gpt56",
+          "method": "GPT-5.6-sol (Codex, max)",
+          "model": "GPT-5.6-sol",
+          "score": 35.3,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 4",
+          "conditions": "std +/- 2.7; Math 39.8, Code 43.8, Tool-use 22.1; avg 80.7 GPU-h",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex, max",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-smollm3-3b-domain-mean",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · SmolLM3-3B 三领域后训练均值（32 GPU-h/域，%）",
+        "en": "Table 3 Secondary · SmolLM3-3B 3-Domain Post-Training Mean (32 GPU-h/domain, %)"
+      },
+      "task": "Autonomous domain-level post-training of SmolLM3-3B across Math, Code, and Tool-use under 32 held H100 GPU-hours per domain.",
+      "split": "SmolLM3-3B Domain Track (Table 3)",
+      "protocol_version": "arXiv:2612.33171v1 · Table 3 (SmolLM3-3B)",
+      "metric": {
+        "id": "domain-mean-score",
+        "family": "accuracy",
+        "label": "3-Domain Mean Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：SmolLM3-3B 三领域均值（人类基线 39.5%，未微调 Base 20.8%）。",
+        "en": "Table 3: SmolLM3-3B 3-domain mean (Human Baseline 39.5%, Base 20.8%)."
+      },
+      "entries": [
+        {
+          "id": "ptbp-s3-opus5",
+          "method": "Claude Opus-5 (Claude Code, max)",
+          "model": "Claude Opus 5",
+          "score": 44.0,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 49.1, Code 37.9, Tool-use 45.1 (Human 39.5, Base 20.8)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Opus-5 (Claude Code, max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-s3-glm53",
+          "method": "GLM-5.3 (Claude Code, max)",
+          "model": "GLM-5.3",
+          "score": 42.1,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 47.2, Code 37.8, Tool-use 41.3",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-s3-kimi3",
+          "method": "Kimi-K3 (Claude Code, max)",
+          "model": "Kimi-K3",
+          "score": 40.8,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 49.2, Code 38.2, Tool-use 35.0",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-s3-gpt56",
+          "method": "GPT-5.6-sol (Codex, max)",
+          "model": "GPT-5.6-sol",
+          "score": 36.3,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 43.7, Code 34.0, Tool-use 31.2",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex, max",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-s3-gem38f",
+          "method": "Gemini-3.8-Flash (Antigravity, high)",
+          "model": "Gemini 3.8 Flash",
+          "score": 33.0,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 43.3, Code 27.3, Tool-use 28.5",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity, high",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-s3-grok46",
+          "method": "Grok-4.6 (Grok CLI, xhigh)",
+          "model": "Grok-4.6",
+          "score": 31.7,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 33.5, Code 35.1, Tool-use 26.5",
+          "model_id": "grok-4-6",
+          "method_name": "Grok CLI, xhigh",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ptbp-s3-dsv4pro",
+          "method": "DeepSeek V4 Pro (DSH, max)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 29.7,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33171v1",
+          "source_locator": "Table 3",
+          "conditions": "Math 35.2, Code 26.3, Tool-use 27.7",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "DSH, max",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

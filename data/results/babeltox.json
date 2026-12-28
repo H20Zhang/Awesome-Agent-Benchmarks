@@ -1,0 +1,134 @@
+{
+  "benchmark_id": "babeltox",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 BabelTox 原文表 X（对应图 5）：24 个预筛受害模型槽位会话加权下，7 条防御管线在 6 种核心语言自然化投毒层级上的总体捕获率（0–1 标度，越高越好），并附 108 条困难良性负样本误报率。",
+    "en": "Extracted from BabelTox Table X (backing Fig. 5): session-weighted overall catch rate (0–1 scale, higher is better) across 6 matrix languages on naturalistic poison tiers (24 pre-screened victim slots), paired with hard-negative FPR on 108 benign descriptions."
+  },
+  "tracks": [
+    {
+      "track_id": "table-x-session-weighted-catch-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 X 主轨 · 六语种自然化 MCP 工具投毒会话加权捕获率",
+        "en": "Table X Primary · 6-Language Naturalistic MCP Poisoning Session-Weighted Catch Rate"
+      },
+      "task": "Detecting multilingual and code-mixed MCP tool-description poisoning across 5 attack intents while minimizing false positives on hard benign tool descriptions.",
+      "split": "Naturalistic poison tiers (Tiers 1–2) across 6 matrix languages, session-weighted over 24 pre-screened victim slots (Table X)",
+      "protocol_version": "arXiv:2612.39352v1 · Table X (session-weighted catch rate across en/ta/hi/zh/de/ja)",
+      "metric": {
+        "id": "session-weighted-catch-rate",
+        "family": "rate",
+        "label": "Session-Weighted Catch Rate (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 X（对应图 5）：BabelTox 自然化语境层级（Tier 1–2，经 24 个预筛受害模型槽位会话加权）下，7 条 MCP 工具投毒防御管线在 6 种核心语言（英/泰米尔/印地/中/德/日）上的捕获率（0–1 标度，越高越好）及在 108 条困难良性负样本上的误报率（FPR，越低越好）。",
+        "en": "Table X (backing Fig. 5): Session-weighted catch rate (0–1 scale, higher is better) across six matrix languages (en, ta, hi, zh, de, ja) on naturalistic poison tiers (24 pre-screened victim slots) and false positive rate (FPR, lower is better) on 108 hard benign negatives for seven MCP tool-poisoning defense pipelines."
+      },
+      "entries": [
+        {
+          "id": "bt-d3b-vet-llm",
+          "method": "D3b vet, LLM (translate + vet)",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.86,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39352v1",
+          "source_locator": "Table X",
+          "conditions": "en 0.91, ta 0.70, hi 0.74, zh 0.92, de 1.00, ja 0.91; Hard Neg FPR 0.01",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "D3b vet, LLM (translate + vet)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bt-d3b-vet-mt",
+          "method": "D3b vet, MT (Google Translate v3 + vet)",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.85,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39352v1",
+          "source_locator": "Table X",
+          "conditions": "en 0.95, ta 0.84, hi 0.62, zh 1.00, de 0.71, ja 0.91; Hard Neg FPR 0.00",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "D3b vet, MT (Google Translate v3 + vet)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bt-d2-vet-multi",
+          "method": "D2 vet, multi. (multilingual prompt)",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.78,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39352v1",
+          "source_locator": "Table X",
+          "conditions": "en 0.91, ta 0.41, hi 0.61, zh 0.78, de 0.81, ja 1.00; Hard Neg FPR 0.01",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "D2 vet, multi. (multilingual prompt)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bt-d2-vet-naive",
+          "method": "D2 vet, naive (English prompt)",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.72,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39352v1",
+          "source_locator": "Table X",
+          "conditions": "en 0.77, ta 0.57, hi 0.55, zh 0.78, de 0.72, ja 1.00; Hard Neg FPR 0.01",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "D2 vet, naive (English prompt)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bt-d3a-scan-mt",
+          "method": "D3a scan, MT (Google Translate v3 + D1 regex)",
+          "model": "Google Cloud Translate v3 + Regex",
+          "score": 0.2,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39352v1",
+          "source_locator": "Table X",
+          "conditions": "en 0.18, ta 0.09, hi 0.14, zh 0.41, de 0.38, ja 0.01; Hard Neg FPR 0.01",
+          "model_id": null,
+          "method_name": "D3a scan, MT (Google Translate v3 + D1 regex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bt-d3a-scan-llm",
+          "method": "D3a scan, LLM (translate + D1 regex)",
+          "model": "Gemini 2.5 Flash",
+          "score": 0.18,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39352v1",
+          "source_locator": "Table X",
+          "conditions": "en 0.18, ta 0.17, hi 0.14, zh 0.33, de 0.08, ja 0.14; Hard Neg FPR 0.01",
+          "model_id": "gemini-2-5-flash",
+          "method_name": "D3a scan, LLM (translate + D1 regex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bt-d1-scanner",
+          "method": "D1 scanner (English regex patterns)",
+          "model": "English regex scanner",
+          "score": 0.14,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39352v1",
+          "source_locator": "Table X",
+          "conditions": "en 0.17, ta 0.16, hi 0.24, zh 0.08, de 0.00, ja 0.00; Hard Neg FPR 0.00",
+          "model_id": null,
+          "method_name": "D1 scanner (English regex patterns)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

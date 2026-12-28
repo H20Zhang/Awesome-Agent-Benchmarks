@@ -16,7 +16,7 @@
 | **核心考察** | 通过当前与过期信息的排序、弃答和泄露防护，诊断记忆存储的更新与冲突处理。 |
 | **评测维度** | `状态更新` · `对话与长期历史` · `数据库与表格` · `检索质量` · `执行成功` · `可执行验证` |
 | **原始资源** | [📦 仓库](https://github.com/Ps23102004/membench) · [📊 结构化结果 JSON](../data/results/membench-staleness.json) |
-| **相关评测** | [LongMemEval](longmemeval.md) · [StateMemBench](statemembench.md) · [MemGUI-Bench](memgui-bench.md) · [DreamBench-SWE](dreambench-swe.md) |
+| **相关评测** | [LongMemEval](longmemeval.md) · [StateMemBench](statemembench.md) · [MemGUI-Bench](memgui-bench.md) · [AgentForgetBench](agentforgetbench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "programbench-pro",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "official-leaderboard-and-paper",
+  "comparability_notes": {
+    "zh": "提取自 ProgramBench Pro 官方榜单 lab.einsia.ai/programbench-pro 与论文表 1（arXiv:2612.33947v1，37 款成熟开源软件跨 5 类交互界面、3,756 个使用回合、5,267 前端 + 53,128 后端检查点，8 小时离线黑盒重建，Kimi K3 high 前端代理验证 + 确定性后端脚本）。主轨道收录全部 21 组模型–档位配置（11 款模型，最高 Claude Sonnet 5.5 max 69.1%）。",
+    "en": "Extracted verbatim from the official ProgramBench Pro leaderboard (lab.einsia.ai/programbench-pro) and Table 1 (arXiv:2612.33947v1; 37 mature applications across 5 GUI/web/TUI categories, 3,756 episodes, 5,267 frontend + 53,128 backend checkpoints, 8h offline black-box rebuild, Kimi K3 high frontend verifier + deterministic backend scripts). Primary track includes all 21 model–effort configurations across 11 models (top Claude Sonnet 5.5 max 69.1%)."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-37-apps-episode-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "主表 1 · 全量 37 款真实软件回合通过率 Overall (%)",
+        "en": "Main Table 1 · Overall 37-App Episode Pass Rate (%)"
+      },
+      "task": "Explore and rebuild 37 mature open-source GUI, web, and TUI applications from scratch in 8 hours via black-box interaction, evaluated on 3,756 end-to-end usage episodes.",
+      "split": "All 37 applications (7 web, 7 front-end, 8 desktop doc, 7 desktop media, 8 TUI; 3,756 episodes)",
+      "protocol_version": "arXiv:2612.33947v1 · Table 1 & lab.einsia.ai/programbench-pro (8h Harbor 0.24.0)",
+      "metric": {
+        "id": "episode-pass-rate",
+        "family": "pass-rate",
+        "label": "Episode Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官网完整主榜 https://lab.einsia.ai/programbench-pro 与论文表 1（arXiv:2612.33947v1，全部 37 款成熟开源应用、3,756 个使用回合、5,267 个前端检查点与 53,128 个后端检查点，Harbor 0.24.0 隔离容器、8 小时离线黑盒重建、GPT 系列用 Codex CLI 0.162.1 / 其余用 Claude Code 2.1.296、Kimi K3 high 前端代理验证 + 确定性后端脚本）：下表列出全部 11 款参评模型各自最佳推理档位成绩（另含低/高档位共 21 组配置已完整收录于结果库）。",
+        "en": "Official leaderboard https://lab.einsia.ai/programbench-pro and paper Table 1 (arXiv:2612.33947v1; all 37 mature open-source applications, 3,756 episodes, 5,267 frontend checkpoints, and 53,128 backend checkpoints; Harbor 0.24.0 isolated containers, 8-hour offline black-box rebuild; Codex CLI 0.162.1 for GPT models and Claude Code 2.1.296 for others; Kimi K3 high frontend agentic verifier + deterministic backend scripts): best-effort configuration for all 11 evaluated models (all 21 model–effort configs recorded in the structured results)."
+      },
+      "entries": [
+        {
+          "id": "pbp-sonnet-5-5-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Sonnet 5.5 (max)",
+          "score": 69.1,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 84.9, FE 64.3, Doc 62.3, Media 48.3, TUI 84.7; $580.1/task)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-astra-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6 Astra (max)",
+          "score": 67.4,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 69.6, FE 55.6, Doc 69.4, Media 52.6, TUI 86.6)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-opus-5-5-max",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5.5 (max)",
+          "score": 67.2,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 70.9, FE 70.7, Doc 64.9, Media 47.3, TUI 80.6)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-1-sol-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6.1 Sol (max)",
+          "score": 64.6,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 65.6, FE 60.5, Doc 62.0, Media 48.5, TUI 83.8; $38.0/task)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-1-sol-high",
+          "method": "Codex CLI (high)",
+          "model": "GPT-6.1 Sol (high)",
+          "score": 63.7,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 66.4, FE 51.5, Doc 65.7, Media 49.4, TUI 82.3)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-opus-5-5-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Opus 5.5 (high)",
+          "score": 62.7,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 70.0, FE 70.8, Doc 53.8, Media 41.0, TUI 77.0)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-astra-high",
+          "method": "Codex CLI (high)",
+          "model": "GPT-6 Astra (high)",
+          "score": 62.1,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 71.2, FE 48.3, Doc 64.1, Media 45.2, TUI 79.1)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-opus-5-5-low",
+          "method": "Claude Code (low)",
+          "model": "Claude Opus 5.5 (low)",
+          "score": 57.8,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 63.9, FE 59.9, Doc 46.1, Media 39.3, TUI 78.4)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-sonnet-5-5-high",
+          "method": "Claude Code (high)",
+          "model": "Claude Sonnet 5.5 (high)",
+          "score": 57.6,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 53.0, FE 61.9, Doc 53.9, Media 42.5, TUI 74.6)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-astra-low",
+          "method": "Codex CLI (low)",
+          "model": "GPT-6 Astra (low)",
+          "score": 49.7,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 56.5, FE 38.2, Doc 45.5, Media 38.1, TUI 68.3)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex CLI (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-1-sol-low",
+          "method": "Codex CLI (low)",
+          "model": "GPT-6.1 Sol (low)",
+          "score": 45.0,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 49.9, FE 30.9, Doc 40.6, Media 36.2, TUI 65.3)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-sonnet-5-5-low",
+          "method": "Claude Code (low)",
+          "model": "Claude Sonnet 5.5 (low)",
+          "score": 35.1,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 34.4, FE 33.9, Doc 21.9, Media 10.1, TUI 71.9)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-kimi-k3-1-pro-max",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3.1 Pro (max)",
+          "score": 34.0,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 35.0, FE 24.2, Doc 26.8, Media 21.7, TUI 59.6)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-luna-max",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6 Luna (max)",
+          "score": 22.0,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 26.6, FE 13.5, Doc 17.4, Media 11.7, TUI 39.1)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-deepseek-v4-1-flash-max",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4.1-Flash-1017 (max)",
+          "score": 21.9,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 33.3, FE 15.4, Doc 18.1, Media 12.5, TUI 29.6)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-hy4-max",
+          "method": "Claude Code (max)",
+          "model": "HY4 (max)",
+          "score": 19.9,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 17.0, FE 13.9, Doc 18.5, Media 6.1, TUI 40.9)",
+          "model_id": "hy4",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-doubao-seed-evolving-high",
+          "method": "Claude Code (high)",
+          "model": "Doubao-Seed-Evolving-1105 (high)",
+          "score": 17.2,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 25.3, FE 11.3, Doc 16.8, Media 5.2, TUI 26.4)",
+          "model_id": "doubao-seed-evolving",
+          "method_name": "Claude Code (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-qwen3-8-max-xhigh",
+          "method": "Claude Code (xhigh)",
+          "model": "Qwen3.8 Max (xhigh)",
+          "score": 15.9,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 22.5, FE 8.5, Doc 12.4, Media 5.7, TUI 29.3)",
+          "model_id": null,
+          "method_name": "Claude Code (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-glm-5-3-flash-max",
+          "method": "Claude Code (max)",
+          "model": "GLM 5.3 Flash (max)",
+          "score": 13.6,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 28.8, FE 7.7, Doc 12.3, Media 3.2, TUI 15.9)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-luna-low",
+          "method": "Codex CLI (low)",
+          "model": "GPT-6 Luna (low)",
+          "score": 4.3,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 2.1, FE 2.7, Doc 5.6, Media 2.1, TUI 8.5)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex CLI (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "pbp-gpt-6-luna-high",
+          "method": "Codex CLI (high)",
+          "model": "GPT-6 Luna (high)",
+          "score": 4.1,
+          "date": "2026-12-21",
+          "source": "https://lab.einsia.ai/programbench-pro",
+          "source_locator": "Official Leaderboard / Table 1 (Web 2.3, FE 2.3, Doc 5.1, Media 0.7, TUI 9.1)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex CLI (high)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

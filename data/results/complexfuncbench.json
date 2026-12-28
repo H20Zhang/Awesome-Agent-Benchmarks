@@ -1,14 +1,14 @@
 {
   "benchmark_id": "complexfuncbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-23",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "提取自 ComplexFuncBench 原文表 2（12 款 128K 模型，1,000 样本，贪心解码）。主轨道为端到端总体任务成功率（Overall Success %），辅助轨道为步级函数调用准确率（Overall Call Acc %）。",
-    "en": "Extracted verbatim from ComplexFuncBench Paper Table 2 (12 128K-context models, 1,000 samples, greedy decoding). Primary track records end-to-end Overall Task Success (%); secondary track records step-level Overall Call Accuracy (%)."
+    "zh": "提取自 ComplexFuncBench 原文表 2（12 款 128K 模型，1,000 样本，贪心解码），并补充 Hunyuan-A13B 技术报告（arXiv:2609.27284，2026-09-23，表 3/4；经 Qwen2.5-72B-Instruct 40.1% 同口径锚点核验）在同指标上的后续评测结果。主轨道为端到端总体任务成功率（Overall Success %），辅助轨道为步级函数调用准确率（Overall Call Acc %）。",
+    "en": "Extracted verbatim from ComplexFuncBench Paper Table 2 (12 128K-context models, 1,000 samples, greedy decoding), supplemented with matched-protocol evaluations from the Hunyuan-A13B Technical Report (arXiv:2609.27284, 2026-09-23, Tables 3–4; anchored by exact Qwen2.5-72B-Instruct 40.1% reproduction). Primary track records end-to-end Overall Task Success (%); secondary track records step-level Overall Call Accuracy (%)."
   },
   "tracks": [
     {
@@ -41,6 +41,30 @@
         "en": "End-to-end success requires completing the full multi-step chain and is substantially stricter than step-level Call Acc."
       },
       "entries": [
+        {
+          "id": "cfb-suc-hunyuan-a13b-fast",
+          "method": "Fast-Thinking (Instruct)",
+          "model": "Hunyuan-A13B",
+          "score": 74.0,
+          "date": "2026-09-23",
+          "source": "https://arxiv.org/html/2609.27284",
+          "source_locator": "Table 4 (ComplexFuncBench, fast-thinking mode; Qwen2.5-72B anchor 40.1%)",
+          "source_kind": "method-paper",
+          "model_id": "hunyuan-a13b",
+          "method_name": "Fast-Thinking (Instruct)"
+        },
+        {
+          "id": "cfb-suc-hunyuan-a13b-slow",
+          "method": "Slow-Thinking (Reasoning)",
+          "model": "Hunyuan-A13B",
+          "score": 61.2,
+          "date": "2026-09-23",
+          "source": "https://arxiv.org/html/2609.27284",
+          "source_locator": "Table 3 (ComplexFuncBench, slow-thinking mode)",
+          "source_kind": "method-paper",
+          "model_id": "hunyuan-a13b",
+          "method_name": "Slow-Thinking (Reasoning)"
+        },
         {
           "id": "cfb-suc-claude35-sonnet",
           "method": "Native FC (greedy)",
@@ -184,6 +208,67 @@
           "source_kind": "benchmark-paper",
           "model_id": "llama-3-1-8b",
           "method_name": "Native FC (greedy)"
+        },
+        {
+          "id": "cfb-suc-o1-1217",
+          "method": "Slow-Thinking (Reasoning)",
+          "model": "o1",
+          "conditions": "OpenAI-o1-1217",
+          "score": 47.6,
+          "date": "2026-09-23",
+          "source": "https://arxiv.org/html/2609.27284",
+          "source_locator": "Table 3 (ComplexFuncBench, slow-thinking mode)",
+          "source_kind": "method-paper",
+          "model_id": "o1",
+          "method_name": "Slow-Thinking (Reasoning)"
+        },
+        {
+          "id": "cfb-suc-deepseek-r1-0120",
+          "method": "Slow-Thinking (Reasoning)",
+          "model": "DeepSeek-R1-0120",
+          "score": 41.1,
+          "date": "2026-09-23",
+          "source": "https://arxiv.org/html/2609.27284",
+          "source_locator": "Table 3 (ComplexFuncBench, slow-thinking mode)",
+          "source_kind": "method-paper",
+          "model_id": "deepseek-r1",
+          "method_name": "Slow-Thinking (Reasoning)"
+        },
+        {
+          "id": "cfb-suc-qwen3-a22b-slow",
+          "method": "Slow-Thinking (Reasoning)",
+          "model": "Qwen3-235B-A22B",
+          "score": 40.6,
+          "date": "2026-09-23",
+          "source": "https://arxiv.org/html/2609.27284",
+          "source_locator": "Table 3 (ComplexFuncBench, slow-thinking mode)",
+          "source_kind": "method-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "Slow-Thinking (Reasoning)"
+        },
+        {
+          "id": "cfb-suc-qwen3-a22b-fast",
+          "method": "Fast-Thinking (Instruct)",
+          "model": "Qwen3-235B-A22B",
+          "score": 38.1,
+          "date": "2026-09-23",
+          "source": "https://arxiv.org/html/2609.27284",
+          "source_locator": "Table 4 (ComplexFuncBench, fast-thinking mode)",
+          "source_kind": "method-paper",
+          "model_id": "qwen3-235b-a22b",
+          "method_name": "Fast-Thinking (Instruct)"
+        },
+        {
+          "id": "cfb-suc-hunyuan-large-1116",
+          "method": "Fast-Thinking (Instruct)",
+          "model": "Hunyuan-Large-1116",
+          "score": 25.2,
+          "date": "2026-09-23",
+          "source": "https://arxiv.org/html/2609.27284",
+          "source_locator": "Table 4 (ComplexFuncBench, fast-thinking mode)",
+          "source_kind": "method-paper",
+          "model_id": "hunyuan-large",
+          "method_name": "Fast-Thinking (Instruct)"
         }
       ]
     },

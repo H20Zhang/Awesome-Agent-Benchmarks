@@ -1,0 +1,523 @@
+{
+  "benchmark_id": "swe-quant",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SWE-Quant 原文表 2（arXiv:2612.21946v1，200 项 2026 年真实 PR 量化金融任务、12 个机构级 Python 仓库与 26,847 项测试，统一极简 Shell 脚手架、50 步/1,200 秒上限、双容器失效关闭隔离评测）。主轨道收录全部 19 款模型总体 Pass@1 (%)（最高 GPT-6.2-Sol 53.5%）；辅助轨道收录 81 项多文件子集 Pass@1 (%)（最高 40.7%）。",
+    "en": "Extracted verbatim from SWE-Quant Table 2 (arXiv:2612.21946v1; 200 real 2026 PR-grounded quantitative finance tasks across 12 institutional Python repos and 26,847 tests under a unified 50-step / 1,200s minimal shell harness and dual-container fail-closed grading). Primary track records Overall Pass@1 (%) across all 19 models (top GPT-6.2-Sol 53.5%); secondary track records the 81-task Multi-file Pass@1 (%) split (top 40.7%)."
+  },
+  "tracks": [
+    {
+      "track_id": "swe-quant-200-overall-pass1",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 全量 200 题量化工程 Pass@1 (%)",
+        "en": "Main Table 2 · Overall 200-Task Quantitative SWE Pass@1 (%)"
+      },
+      "task": "Resolve 200 real 2026 PR-grounded quantitative finance tasks across 12 Python repositories verified on 26,847 tests under dual-container fail-closed grading.",
+      "split": "All 200 tasks (119 single-file + 81 multi-file; 5 quant pillars)",
+      "protocol_version": "arXiv:2612.21946v1 · Table 2 (unified shell harness, 50 steps, 1,200s)",
+      "metric": {
+        "id": "overall-pass-at-1",
+        "family": "pass-rate",
+        "label": "Overall Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.21946v1，全部 200 项 2026 年真实 PR 量化金融仓库任务——跨 12 个机构级 Python 量化库与 26,847 项可执行测试，涵盖 119 项单文件与 81 项多文件修改；统一极简 Shell 脚手架、50 步与 1,200 秒硬上限、双容器失效关闭隔离评测）：全部 19 款参评模型（13 闭源 + 6 开源权重）的总体 Pass@1（%）、单文件/多文件 Pass@1（%）、平均步数、平均耗时（s）及触顶率 Cap（%）。",
+        "en": "Table 2 (arXiv:2612.21946v1; all 200 real 2026 PR-grounded quantitative finance tasks across 12 institutional Python repositories and 26,847 executable tests—119 single-file and 81 multi-file; unified minimal shell harness with 50-step / 1,200s cap under dual-container fail-closed grading): Overall, Single-file, and Multi-file Pass@1 (%), mean steps, mean time (s), and budget-cap rate Cap (%) across all 19 evaluated models (13 closed + 6 open-weight)."
+      },
+      "entries": [
+        {
+          "id": "sq-gpt-6-2-sol",
+          "method": "Unified Shell Harness",
+          "model": "GPT-6.2-Sol",
+          "score": 53.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 62.2%, Multi 40.7%, 14.5 steps, Cap 1.0%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-gpt-6-2-astra",
+          "method": "Unified Shell Harness",
+          "model": "GPT-6.2-Astra",
+          "score": 53.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 61.3%, Multi 40.7%, 13.7 steps, Cap 3.5%)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-claude-opus-5-5",
+          "method": "Unified Shell Harness",
+          "model": "Claude Opus 5.5",
+          "score": 52.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 60.5%, Multi 39.5%, 15.2 steps, Cap 10.0%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-claude-fable-5-1",
+          "method": "Unified Shell Harness",
+          "model": "Claude Fable 5.1",
+          "score": 48.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 57.1%, Multi 35.8%, 24.1 steps, Cap 15.5%)",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-deepseek-v4-1-flash",
+          "method": "Unified Shell Harness",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 47.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 58.0%, Multi 32.1%, top open-weight, Cap 48.5%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-claude-haiku-5-5",
+          "method": "Unified Shell Harness",
+          "model": "Claude Haiku 5.5",
+          "score": 46.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 58.0%, Multi 28.4%, 43.6 steps, Cap 66.0%)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-gpt-5-6-luna",
+          "method": "Unified Shell Harness",
+          "model": "GPT-5.6-Luna",
+          "score": 45.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 57.1%, Multi 27.2%, 11.4 steps, Cap 0.0%)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-minimax-m4",
+          "method": "Unified Shell Harness",
+          "model": "MiniMax-M4",
+          "score": 44.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 58.8%, Multi 23.5%, 44.6 steps, Cap 74.0%)",
+          "model_id": "minimax-m4",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-doubao-seed-2-1-pro",
+          "method": "Unified Shell Harness",
+          "model": "Seed-2.1-Pro",
+          "score": 44.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 55.5%, Multi 27.2%, 35.1 steps, Cap 60.5%)",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-kimi-k3-1-pro",
+          "method": "Unified Shell Harness",
+          "model": "Kimi-K3.1-Pro",
+          "score": 43.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 56.3%, Multi 24.7%, 26.5 steps, Cap 49.0%)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-qwen3-8-max",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.8-Max",
+          "score": 43.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 55.5%, Multi 24.7%, 44.1 steps, Cap 82.0%)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-doubao-seed-2-1-turbo",
+          "method": "Unified Shell Harness",
+          "model": "Seed-2.1-Turbo",
+          "score": 41.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 52.1%, Multi 25.9%, 34.3 steps, Cap 35.5%)",
+          "model_id": null,
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-glm-5-2",
+          "method": "Unified Shell Harness",
+          "model": "GLM-5.2",
+          "score": 41.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 53.8%, Multi 23.5%, 43.2 steps, Cap 66.0%)",
+          "model_id": "glm-5-2",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-claude-sonnet-5",
+          "method": "Unified Shell Harness",
+          "model": "Claude Sonnet 5",
+          "score": 40.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 53.8%, Multi 21.0%, 33.9 steps, Cap 39.0%)",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-doubao-seed-2-1-lite",
+          "method": "Unified Shell Harness",
+          "model": "Seed-2.1-Lite",
+          "score": 40.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 52.9%, Multi 21.0%, 39.9 steps, Cap 55.0%)",
+          "model_id": null,
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-qwen3-7-max",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.7-Max",
+          "score": 38.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 49.6%, Multi 22.2%, 39.4 steps, Cap 37.0%)",
+          "model_id": "qwen3-7-max",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-qwen3-6-plus",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.6-Plus",
+          "score": 35.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 46.2%, Multi 18.5%, 44.0 steps, Cap 60.5%)",
+          "model_id": "qwen3-6-plus",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-qwen3-6-35b-a3b",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 33.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 45.4%, Multi 14.8%, 44.9 steps, Cap 62.5%)",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-qwen3-5-27b-a3b",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.5-27B-A3B",
+          "score": 31.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 (Single 42.9%, Multi 13.6%, 44.1 steps, Cap 62.5%)",
+          "model_id": "qwen3-5-27b-a3b",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "swe-quant-81-multifile-pass1",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 81 项多文件量化任务 Pass@1 (%)",
+        "en": "Table 2 Secondary · 81-Task Multi-File Quantitative Pass@1 (%)"
+      },
+      "task": "Multi-file subset (81 tasks) requiring coordinated edits across multiple quantitative modules.",
+      "split": "81 multi-file tasks",
+      "protocol_version": "arXiv:2612.21946v1 · Table 2 (Multi-file Pass@1)",
+      "metric": {
+        "id": "multifile-pass-at-1",
+        "family": "pass-rate",
+        "label": "Multi-file Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "sq-mf-gpt-6-2-sol",
+          "method": "Unified Shell Harness",
+          "model": "GPT-6.2-Sol",
+          "score": 40.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 62.2%, Multi 40.7%, 14.5 steps, Cap 1.0%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-gpt-6-2-astra",
+          "method": "Unified Shell Harness",
+          "model": "GPT-6.2-Astra",
+          "score": 40.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 61.3%, Multi 40.7%, 13.7 steps, Cap 3.5%)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-claude-opus-5-5",
+          "method": "Unified Shell Harness",
+          "model": "Claude Opus 5.5",
+          "score": 39.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 60.5%, Multi 39.5%, 15.2 steps, Cap 10.0%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-claude-fable-5-1",
+          "method": "Unified Shell Harness",
+          "model": "Claude Fable 5.1",
+          "score": 35.8,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 57.1%, Multi 35.8%, 24.1 steps, Cap 15.5%)",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-deepseek-v4-1-flash",
+          "method": "Unified Shell Harness",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 32.1,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 58.0%, Multi 32.1%, top open-weight, Cap 48.5%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-claude-haiku-5-5",
+          "method": "Unified Shell Harness",
+          "model": "Claude Haiku 5.5",
+          "score": 28.4,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 58.0%, Multi 28.4%, 43.6 steps, Cap 66.0%)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-gpt-5-6-luna",
+          "method": "Unified Shell Harness",
+          "model": "GPT-5.6-Luna",
+          "score": 27.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 57.1%, Multi 27.2%, 11.4 steps, Cap 0.0%)",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-minimax-m4",
+          "method": "Unified Shell Harness",
+          "model": "MiniMax-M4",
+          "score": 23.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 58.8%, Multi 23.5%, 44.6 steps, Cap 74.0%)",
+          "model_id": "minimax-m4",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-doubao-seed-2-1-pro",
+          "method": "Unified Shell Harness",
+          "model": "Seed-2.1-Pro",
+          "score": 27.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 55.5%, Multi 27.2%, 35.1 steps, Cap 60.5%)",
+          "model_id": "doubao-seed-2-1-pro",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-kimi-k3-1-pro",
+          "method": "Unified Shell Harness",
+          "model": "Kimi-K3.1-Pro",
+          "score": 24.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 56.3%, Multi 24.7%, 26.5 steps, Cap 49.0%)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-qwen3-8-max",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.8-Max",
+          "score": 24.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 55.5%, Multi 24.7%, 44.1 steps, Cap 82.0%)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-doubao-seed-2-1-turbo",
+          "method": "Unified Shell Harness",
+          "model": "Seed-2.1-Turbo",
+          "score": 25.9,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 52.1%, Multi 25.9%, 34.3 steps, Cap 35.5%)",
+          "model_id": null,
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-glm-5-2",
+          "method": "Unified Shell Harness",
+          "model": "GLM-5.2",
+          "score": 23.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 53.8%, Multi 23.5%, 43.2 steps, Cap 66.0%)",
+          "model_id": "glm-5-2",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-claude-sonnet-5",
+          "method": "Unified Shell Harness",
+          "model": "Claude Sonnet 5",
+          "score": 21.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 53.8%, Multi 21.0%, 33.9 steps, Cap 39.0%)",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-doubao-seed-2-1-lite",
+          "method": "Unified Shell Harness",
+          "model": "Seed-2.1-Lite",
+          "score": 21.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 52.9%, Multi 21.0%, 39.9 steps, Cap 55.0%)",
+          "model_id": null,
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-qwen3-7-max",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.7-Max",
+          "score": 22.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 49.6%, Multi 22.2%, 39.4 steps, Cap 37.0%)",
+          "model_id": "qwen3-7-max",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-qwen3-6-plus",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.6-Plus",
+          "score": 18.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 46.2%, Multi 18.5%, 44.0 steps, Cap 60.5%)",
+          "model_id": "qwen3-6-plus",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-qwen3-6-35b-a3b",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 14.8,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 45.4%, Multi 14.8%, 44.9 steps, Cap 62.5%)",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "sq-mf-qwen3-5-27b-a3b",
+          "method": "Unified Shell Harness",
+          "model": "Qwen3.5-27B-A3B",
+          "score": 13.6,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.21946v1",
+          "source_locator": "Table 2 Multi-file (Single 42.9%, Multi 13.6%, 44.1 steps, Cap 62.5%)",
+          "model_id": "qwen3-5-27b-a3b",
+          "method_name": "Unified Shell Harness",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

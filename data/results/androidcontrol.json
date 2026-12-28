@@ -1,14 +1,14 @@
 {
   "benchmark_id": "androidcontrol",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-22",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "primary-paper",
   "comparability_notes": {
-    "zh": "提取自 AndroidControl（NeurIPS 2024）表 4（IDD Random-500 高层指令 HL 与低层指令 LL 步骤准确率 %）与表 5（全量 IDD / App-unseen / Task-unseen / Category-unseen 分布外准确率）。",
-    "en": "Extracted verbatim from AndroidControl (NeurIPS 2024) Table 4 (IDD Random-500 HL and LL step accuracy %) and Table 5 (full OOD test splits)."
+    "zh": "主轨与低层副轨锁定 AndroidControl（NeurIPS 2024）IDD Random-500 步骤准确率（%），保留原文无障碍树/LoRA 基线并增补同 500 步切分的纯视觉模型（Aguvis、SeeAct-V + UGround）；采用 OS-Atlas 全量测试集切分口径的后续工作（UI-TARS、OS-Atlas、InfiGUI-R1）单列第三轨道，防止跨切分混排。",
+    "en": "Primary HL and secondary LL tracks pin AndroidControl (NeurIPS 2024) IDD Random-500 step accuracy (%), keeping original A11y/LoRA baselines and appending matched 500-step vision-only evaluations (Aguvis, SeeAct-V + UGround); papers evaluated on the separate OS-Atlas full-test protocol (UI-TARS, OS-Atlas, InfiGUI-R1) are isolated on a third secondary track."
   },
   "tracks": [
     {
@@ -66,6 +66,32 @@
           "method_name": "LoRA LT-10k-r64"
         },
         {
+          "id": "ac-aguvis-72b-hl",
+          "method": "Pure-Vision GUI Agent",
+          "model": "Aguvis-72B",
+          "score": 66.4,
+          "date": "2024-12-05",
+          "source": "https://arxiv.org/html/2412.04454",
+          "source_locator": "Table 3 (AndroidControl-High, 500-step subset)",
+          "conditions": "Pure screenshot input on 500 randomly sampled test steps following Li et al. (2024)",
+          "source_kind": "method-paper",
+          "model_id": "aguvis-72b",
+          "method_name": "Pure-Vision GUI Agent"
+        },
+        {
+          "id": "ac-aguvis-7b-hl",
+          "method": "Pure-Vision GUI Agent",
+          "model": "Aguvis-7B",
+          "score": 61.5,
+          "date": "2024-12-05",
+          "source": "https://arxiv.org/html/2412.04454",
+          "source_locator": "Table 3 (AndroidControl-High, 500-step subset)",
+          "conditions": "Pure screenshot input on 500 randomly sampled test steps following Li et al. (2024)",
+          "source_kind": "method-paper",
+          "model_id": "aguvis-7b",
+          "method_name": "Pure-Vision GUI Agent"
+        },
+        {
           "id": "ac-lt-1k-r64-palm-2s-hl",
           "method": "LoRA LT-1k-r64",
           "model": "PaLM 2S",
@@ -76,6 +102,45 @@
           "source_kind": "benchmark-paper",
           "model_id": "palm-2s",
           "method_name": "LoRA LT-1k-r64"
+        },
+        {
+          "id": "ac-seeactv-gpt4o-uground-v1-2b-hl",
+          "method": "SeeAct-V (GPT-4o + UGround-V1-2B)",
+          "model": "UGround-V1-2B",
+          "score": 50.0,
+          "date": "2025-03-03",
+          "source": "https://arxiv.org/html/2410.05243",
+          "source_locator": "Table 5 (AndroidControl High, 500 random test actions)",
+          "conditions": "Vision-only SeeAct-V with GPT-4o planner + UGround-V1-2B grounder",
+          "source_kind": "method-paper",
+          "model_id": "uground-v1-2b",
+          "method_name": "SeeAct-V (GPT-4o + )"
+        },
+        {
+          "id": "ac-seeactv-gpt4o-uground-v1-7b-hl",
+          "method": "SeeAct-V (GPT-4o + UGround-V1-7B)",
+          "model": "UGround-V1-7B",
+          "score": 49.8,
+          "date": "2025-03-03",
+          "source": "https://arxiv.org/html/2410.05243",
+          "source_locator": "Table 5 (AndroidControl High, 500 random test actions)",
+          "conditions": "Vision-only SeeAct-V with GPT-4o planner + UGround-V1-7B grounder",
+          "source_kind": "method-paper",
+          "model_id": "uground-v1-7b",
+          "method_name": "SeeAct-V (GPT-4o + )"
+        },
+        {
+          "id": "ac-seeactv-gpt4o-uground-7b-hl",
+          "method": "SeeAct-V (GPT-4o + UGround-7B)",
+          "model": "UGround-7B",
+          "score": 48.4,
+          "date": "2024-10-07",
+          "source": "https://arxiv.org/html/2410.05243",
+          "source_locator": "Table 5 (AndroidControl High, 500 random test actions)",
+          "conditions": "Vision-only SeeAct-V with GPT-4o planner + UGround-7B grounder",
+          "source_kind": "method-paper",
+          "model_id": "uground-7b",
+          "method_name": "SeeAct-V (GPT-4o + )"
         },
         {
           "id": "ac-m3a-gpt-4-turbo-hl",
@@ -194,6 +259,66 @@
           "method_name": "LoRA LT-all-r64"
         },
         {
+          "id": "ac-aguvis-72b-ll",
+          "method": "Pure-Vision GUI Agent",
+          "model": "Aguvis-72B",
+          "score": 84.4,
+          "date": "2024-12-05",
+          "source": "https://arxiv.org/html/2412.04454",
+          "source_locator": "Table 3 (AndroidControl-Low, 500-step subset)",
+          "source_kind": "method-paper",
+          "model_id": "aguvis-72b",
+          "method_name": "Pure-Vision GUI Agent"
+        },
+        {
+          "id": "ac-aguvis-7b-ll",
+          "method": "Pure-Vision GUI Agent",
+          "model": "Aguvis-7B",
+          "score": 80.5,
+          "date": "2024-12-05",
+          "source": "https://arxiv.org/html/2412.04454",
+          "source_locator": "Table 3 (AndroidControl-Low, 500-step subset)",
+          "source_kind": "method-paper",
+          "model_id": "aguvis-7b",
+          "method_name": "Pure-Vision GUI Agent"
+        },
+        {
+          "id": "ac-seeactv-gpt4o-uground-v1-7b-ll",
+          "method": "SeeAct-V (GPT-4o + UGround-V1-7B)",
+          "model": "UGround-V1-7B",
+          "score": 66.2,
+          "date": "2025-03-03",
+          "source": "https://arxiv.org/html/2410.05243",
+          "source_locator": "Table 5 (AndroidControl Low, 500 random test actions)",
+          "source_kind": "method-paper",
+          "model_id": "uground-v1-7b",
+          "method_name": "SeeAct-V (GPT-4o + )"
+        },
+        {
+          "id": "ac-seeactv-gpt4o-uground-v1-2b-ll",
+          "method": "SeeAct-V (GPT-4o + UGround-V1-2B)",
+          "model": "UGround-V1-2B",
+          "score": 65.0,
+          "date": "2025-03-03",
+          "source": "https://arxiv.org/html/2410.05243",
+          "source_locator": "Table 5 (AndroidControl Low, 500 random test actions)",
+          "source_kind": "method-paper",
+          "model_id": "uground-v1-2b",
+          "method_name": "SeeAct-V (GPT-4o + )"
+        },
+        {
+          "id": "ac-seeactv-gpt4o-uground-7b-ll",
+          "method": "SeeAct-V (GPT-4o + UGround-7B)",
+          "model": "UGround-7B",
+          "score": 62.4,
+          "date": "2024-10-07",
+          "source": "https://arxiv.org/html/2410.05243",
+          "source_locator": "Table 5 (AndroidControl Low, 500 random test actions)",
+          "source_kind": "method-paper",
+          "model_id": "uground-7b",
+          "method_name": "SeeAct-V (GPT-4o + )"
+        },
+        {
           "id": "ac-aitw-palm-2l-ll",
           "method": "AitW (Zero-shot)",
           "model": "PaLM 2L",
@@ -240,6 +365,94 @@
           "source_kind": "benchmark-paper",
           "model_id": "gpt-4",
           "method_name": "ER (Zero-shot)"
+        }
+      ]
+    },
+    {
+      "track_id": "os-atlas-full-test-high-level-sr",
+      "primary": false,
+      "label": {
+        "zh": "OS-Atlas 全量测试集口径 · 高层指令步骤准确率 HL（%）",
+        "en": "OS-Atlas Full-Test Protocol · High-Level Step Accuracy (%)"
+      },
+      "task": "Pure-vision offline mobile next-action prediction evaluated under the OS-Atlas full AndroidControl test split and coordinate-matching protocol.",
+      "split": "OS-Atlas full AndroidControl test split (High-level instructions)",
+      "protocol_version": "OS-Atlas (arXiv:2410.23218) AndroidControl-High protocol",
+      "metric": {
+        "id": "hl-step-sr-os-atlas",
+        "family": "accuracy",
+        "label": "High-Level Step SR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "采用 OS-Atlas 建立的全量测试集与纯截图点击判定协议，与主轨 IDD Random-500 切分和无障碍树标注口径不同，故独立分轨记录。",
+        "en": "Uses the OS-Atlas full-test split and screenshot-based step-matching criteria; kept separate from the primary IDD Random-500 track."
+      },
+      "entries": [
+        {
+          "id": "ac-osa-ui-tars-72b",
+          "method": "Pure-Vision GUI Agent",
+          "model": "UI-TARS-72B",
+          "score": 74.7,
+          "date": "2025-01-21",
+          "source": "https://arxiv.org/html/2501.12326",
+          "source_locator": "Table 8 (AndroidControl-High SR)",
+          "source_kind": "method-paper",
+          "model_id": "ui-tars-72b",
+          "method_name": "Pure-Vision GUI Agent"
+        },
+        {
+          "id": "ac-osa-ui-tars-7b",
+          "method": "Pure-Vision GUI Agent",
+          "model": "UI-TARS-7B",
+          "score": 72.5,
+          "date": "2025-01-21",
+          "source": "https://arxiv.org/html/2501.12326",
+          "source_locator": "Table 8 (AndroidControl-High SR)",
+          "source_kind": "method-paper",
+          "model_id": "ui-tars-7b",
+          "method_name": "Pure-Vision GUI Agent"
+        },
+        {
+          "id": "ac-osa-os-atlas-7b",
+          "method": "OS-Atlas-Pro-7B (SFT)",
+          "model": "OS-Atlas-7B",
+          "score": 71.17,
+          "date": "2024-10-30",
+          "source": "https://arxiv.org/html/2410.23218",
+          "source_locator": "Table 5 (AndroidControl-High SR)",
+          "source_kind": "method-paper",
+          "model_id": "os-atlas-7b",
+          "method_name": "OS-Atlas-Pro-7B (SFT)"
+        },
+        {
+          "id": "ac-osa-infigui-r1-3b",
+          "method": "Reinforcement Fine-Tuned",
+          "model": "InfiGUI-R1-3B",
+          "score": 71.1,
+          "date": "2025-04-19",
+          "source": "https://arxiv.org/html/2504.14239",
+          "source_locator": "Table 3 (AndroidControl-High SR)",
+          "source_kind": "method-paper",
+          "model_id": "infigui-r1-3b",
+          "method_name": "Reinforcement Fine-Tuned"
+        },
+        {
+          "id": "ac-osa-ui-tars-2b",
+          "method": "Pure-Vision GUI Agent",
+          "model": "UI-TARS-2B",
+          "score": 68.9,
+          "date": "2025-01-21",
+          "source": "https://arxiv.org/html/2501.12326",
+          "source_locator": "Table 8 (AndroidControl-High SR)",
+          "source_kind": "method-paper",
+          "model_id": "ui-tars-2b",
+          "method_name": "Pure-Vision GUI Agent"
         }
       ]
     }

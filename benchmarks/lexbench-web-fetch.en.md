@@ -17,8 +17,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-17` |
 | **Core Focus** | Live-web content acquisition benchmark (532 tasks across 8 categories in Webstone v5.0.0) using deterministic programmatic acceptance contracts to separate HTTP request success (94.9–97.4% RSR) from usable content delivery (43.4–75.6% TSR) for search and RAG agents. |
 | **Evaluation Facets** | `Live and evolving corpora` · `Reliability and robustness` · `Web and live search` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.28703v1) · [💻 Code](https://github.com/lexmount/webstone) · [📦 Data](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch) · [🏆 Leaderboard](https://webstone.lexmount.io) · [📊 Results JSON](../data/results/lexbench-web-fetch.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c75c53accacff6d4f0bafac6a0ecb334e4083c04) |
-| **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [EvidenceAgentBench](evidenceagentbench.en.md) · [MERRIN](merrin.en.md) · [EvidenceQuest](evidencequest.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.28703v1) · [💻 Code](https://github.com/lexmount/webstone) · [📦 Data](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch) · [🏆 Leaderboard](https://webstone.lexmount.io) · [📊 Results JSON](../data/results/lexbench-web-fetch.json) · [📚 Citations: 0](https://openalex.org/W7252953033) |
+| **Related Benchmarks** | [AICC Bench](aicc-bench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [EvidenceAgentBench](evidenceagentbench.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="LexBench-Web-Fetch primary-track score comparison chart (TSR (%))" src="../assets/charts/lexbench-web-fetch-light.svg" width="100%" />
 </picture>
 
-<sub>TSR (%) · 10 recorded entries · Best recorded: 75.56% (Moli (v1.1.31, native Markdown) / Moli v1.1.31) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lexbench-web-fetch.json)</sub>
+<sub>TSR (%) · 16 recorded entries · Best recorded: 75.56% (Moli (v1.1.31, native Markdown) / Moli v1.1.31) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lexbench-web-fetch.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

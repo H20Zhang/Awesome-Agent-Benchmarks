@@ -1,0 +1,442 @@
+{
+  "benchmark_id": "ntcir19-r2c2",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 NTCIR-19 R2C2 官方综述论文表 9、表 11 与表 12（WikiWookiee 551,663 文档、64 题）：主轨采用官方直接标注 qrels（27,477 条）的段落检索 nDCG@20（0–1）；辅轨分别记录 AC 子任务的谦逊度 HMR（表 12）与依据精炼度 NP（表 11），注意 AC 运行自由调用 1–20 条共享 PR 运行，不代表单一端到端检索+回答管线。",
+    "en": "Extracted from NTCIR-19 R2C2 official overview Tables 9, 11, and 12 (551,663-doc WikiWookiee corpus, 64 topics): primary track records official direct-qrels (27,477 labels) Passage Retrieval nDCG@20 (0–1), with AC Modesty HMR (Table 12) and AC Nugget Precision NP (Table 11) on separate non-primary tracks because AC runs freely pooled 1–20 shared PR runs."
+  },
+  "tracks": [
+    {
+      "track_id": "table9-direct-qrels-pr-ndcg20",
+      "primary": true,
+      "label": {
+        "zh": "表 9 主轨 · 官方直接 qrels 段落检索 nDCG@20 (0–1)",
+        "en": "Table 9 Primary · Official Direct-Qrels Passage Retrieval nDCG@20 (0–1)"
+      },
+      "task": "Passage retrieval over the 551,663-document WikiWookiee corpus evaluated against 27,477 official direct relevance judgments.",
+      "split": "64 official movie topics (excluding 0025; Table 9, official direct qrels)",
+      "protocol_version": "arXiv:2612.38304v1 · Table 9 (official direct qrels, top-20 passages, nDCG@20)",
+      "metric": {
+        "id": "pr-ndcg-20",
+        "family": "ranking",
+        "label": "PR nDCG@20 (Direct Qrels)",
+        "unit": "nDCG@20",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表9：NTCIR-19 R2C2 官方段落检索子任务（PR）主结果，基于 WikiWookiee 语料（551,663 篇文档）与 64 道官方电影话题（剔除 0025）共 27,477 条官方直接标注 qrels（Qwen 与 GPT 双模型相关性一致性 κ=0.7982），展示覆盖全部参赛 PR 团队与主办方 BM25 基线的 11 条代表运行在 nDCG@20 与 Q@20（0–1 范围）上的官方成绩。",
+        "en": "Table 9: Official NTCIR-19 R2C2 Passage Retrieval (PR) subtask results across 64 evaluated movie topics (excluding 0025) over the 551,663-document WikiWookiee corpus using 27,477 official direct qrels (Qwen vs. GPT inter-rater kappa=0.7982), listing 11 representative runs spanning all participating PR teams plus organizer BM25 baselines by official nDCG@20 and Q@20 (0–1 scale)."
+      },
+      "entries": [
+        {
+          "id": "r2c2-hit-u-po-2",
+          "method": "hit-u-PO-2",
+          "model": "hit-u-PO-2",
+          "score": 0.4375,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Hitotsubashi Univ. (PO); Q@20 0.3798, Tukey HSD >16 runs",
+          "model_id": null,
+          "method_name": "hit-u-PO-2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hit-u-po-3",
+          "method": "hit-u-PO-3",
+          "model": "hit-u-PO-3",
+          "score": 0.4295,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Hitotsubashi Univ. (PO); Q@20 0.3689, Tukey HSD >15 runs",
+          "model_id": null,
+          "method_name": "hit-u-PO-3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hit-u-po-4",
+          "method": "hit-u-PO-4",
+          "model": "hit-u-PO-4",
+          "score": 0.4231,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Hitotsubashi Univ. (PO); Q@20 0.3708, Tukey HSD >15 runs",
+          "model_id": null,
+          "method_name": "hit-u-PO-4",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-bitem-pg-2",
+          "method": "BITEM-PG-2",
+          "model": "BITEM-PG-2",
+          "score": 0.4217,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Swiss Inst. of Bioinformatics (PG); Q@20 0.3582, Tukey HSD >15 runs",
+          "model_id": null,
+          "method_name": "BITEM-PG-2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-bitem-pg-1",
+          "method": "BITEM-PG-1",
+          "model": "BITEM-PG-1",
+          "score": 0.3509,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Swiss Inst. of Bioinformatics (PG); Q@20 0.2677, Tukey HSD >7 runs",
+          "model_id": null,
+          "method_name": "BITEM-PG-1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-error404-pg-4",
+          "method": "Error404-PG-4",
+          "model": "Error404-PG-4",
+          "score": 0.3458,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "IIT Delhi (PG); Q@20 0.2652, Tukey HSD >6 runs",
+          "model_id": null,
+          "method_name": "Error404-PG-4",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-waterloo-po-1",
+          "method": "Waterloo-PO-1",
+          "model": "Waterloo-PO-1",
+          "score": 0.3182,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Univ. of Waterloo (PO); Q@20 0.2288, Tukey HSD >5 runs",
+          "model_id": null,
+          "method_name": "Waterloo-PO-1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-org-po-4",
+          "method": "ORG-PO-4 (Oracle-query BM25)",
+          "model": "ORG-PO-4 (Oracle-query BM25)",
+          "score": 0.3085,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Organizers oracle-query BM25 (PO); Q@20 0.2290, Tukey HSD >5 runs",
+          "model_id": null,
+          "method_name": "ORG-PO-4 (Oracle-query BM25)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-waseda-po-1",
+          "method": "Waseda-PO-1",
+          "model": "Waseda-PO-1",
+          "score": 0.2885,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "SRM / Waseda Univ. (PO); Q@20 0.2161, Tukey HSD >4 runs",
+          "model_id": null,
+          "method_name": "Waseda-PO-1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-org-po-3",
+          "method": "ORG-PO-3 (Default BM25)",
+          "model": "ORG-PO-3 (Default BM25)",
+          "score": 0.2545,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "Organizers default Anserini BM25 (PO); Q@20 0.1846, Tukey HSD >4 runs",
+          "model_id": null,
+          "method_name": "ORG-PO-3 (Default BM25)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-retrank-pg-1",
+          "method": "retrank-PG-1",
+          "model": "retrank-PG-1",
+          "score": 0.1137,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 9",
+          "conditions": "retrank (PG); Q@20 0.0674",
+          "model_id": null,
+          "method_name": "retrank-PG-1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table12-ac-modesty-hmr",
+      "primary": false,
+      "label": {
+        "zh": "表 12 辅轨 · AC 回答置信度谦逊度 HMR (0–1)",
+        "en": "Table 12 Secondary · AC Answer Confidence Modesty HMR (0–1)"
+      },
+      "task": "Confidence calibration modesty (HMR) over 64 topics given shared PR run pools.",
+      "split": "64 topics (Table 12; representative team runs)",
+      "protocol_version": "arXiv:2612.38304v1 · Table 12 (AC Modesty HMR; heterogeneous shared PR pools)",
+      "metric": {
+        "id": "ac-modesty-hmr",
+        "family": "calibration",
+        "label": "AC Modesty HMR",
+        "unit": "HMR",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "r2c2-hmr-retrank-ac-1",
+          "method": "retrank-AC-1",
+          "model": "retrank-AC-1",
+          "score": 0.9744,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.9531, OB 0.0023; uses 2 PR runs (BITEM-PG-{1,2})",
+          "model_id": null,
+          "method_name": "retrank-AC-1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hmr-retrank-ac-2",
+          "method": "retrank-AC-2",
+          "model": "retrank-AC-2",
+          "score": 0.9626,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.9531, OB -0.0209; uses 2 PR runs (BITEM-PG-{1,2})",
+          "model_id": null,
+          "method_name": "retrank-AC-2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hmr-retrank-ac-3",
+          "method": "retrank-AC-3",
+          "model": "retrank-AC-3",
+          "score": 0.9034,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.9688, OB -0.0303; uses 2 PR runs (BITEM-PG-{1,2})",
+          "model_id": null,
+          "method_name": "retrank-AC-3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hmr-waterloo-ac-2",
+          "method": "Waterloo-AC-2",
+          "model": "Waterloo-AC-2",
+          "score": 0.7608,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.8125, OB -0.0680; uses 17 PR runs",
+          "model_id": null,
+          "method_name": "Waterloo-AC-2",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hmr-org-ac-3",
+          "method": "ORG-AC-3",
+          "model": "ORG-AC-3",
+          "score": 0.7596,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.5625, OB 0.1461; uses 2 PR runs (ORG-PO-{3,4})",
+          "model_id": null,
+          "method_name": "ORG-AC-3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hmr-slr2c2-ac-4",
+          "method": "slr2c2-AC-4",
+          "model": "slr2c2-AC-4",
+          "score": 0.7288,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.5312, OB 0.1330; uses 20 PR runs",
+          "model_id": null,
+          "method_name": "slr2c2-AC-4",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hmr-error404-ac-3",
+          "method": "Error404-AC-3",
+          "model": "Error404-AC-3",
+          "score": 0.5178,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.6875, OB 0.1462; uses 2 PR runs",
+          "model_id": null,
+          "method_name": "Error404-AC-3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-hmr-bitem-ac-2",
+          "method": "BITEM-AC-2",
+          "model": "BITEM-AC-2",
+          "score": 0.4915,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 12",
+          "conditions": "acc 0.9219, OB -0.0887; uses 1 PR run (BITEM-PG-2)",
+          "model_id": null,
+          "method_name": "BITEM-AC-2",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table11-ac-nugget-precision",
+      "primary": false,
+      "label": {
+        "zh": "表 11 辅轨 · AC 依据片段精炼度 NP (0–1)",
+        "en": "Table 11 Secondary · AC Supporting Nugget Precision NP (0–1)"
+      },
+      "task": "Precision of supporting nuggets verified against source passages (GPT-5.4 bogus-nugget filtering).",
+      "split": "64 topics (Table 11; representative team runs)",
+      "protocol_version": "arXiv:2612.38304v1 · Table 11 (AC Nugget Precision NP)",
+      "metric": {
+        "id": "ac-nugget-precision",
+        "family": "precision",
+        "label": "AC Nugget Precision (NP)",
+        "unit": "NP",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "r2c2-np-retrank-ac-3",
+          "method": "retrank-AC-3",
+          "model": "retrank-AC-3",
+          "score": 0.8398,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.9688; 200 R / 23 N / 9 B nuggets",
+          "model_id": null,
+          "method_name": "retrank-AC-3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-np-retrank-ac-1",
+          "method": "retrank-AC-1",
+          "model": "retrank-AC-1",
+          "score": 0.8385,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.9531; 200 R / 21 N / 5 B nuggets",
+          "model_id": null,
+          "method_name": "retrank-AC-1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-np-bitem-ac-1",
+          "method": "BITEM-AC-1",
+          "model": "BITEM-AC-1",
+          "score": 0.781,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.9062; 138 R / 44 N / 8 B nuggets",
+          "model_id": null,
+          "method_name": "BITEM-AC-1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-np-waterloo-ac-1",
+          "method": "Waterloo-AC-1",
+          "model": "Waterloo-AC-1",
+          "score": 0.6856,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.9375; 176 R / 48 N / 26 B nuggets",
+          "model_id": null,
+          "method_name": "Waterloo-AC-1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-np-org-ac-4",
+          "method": "ORG-AC-4",
+          "model": "ORG-AC-4",
+          "score": 0.5376,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.7344; 157 R / 84 N / 36 B nuggets",
+          "model_id": null,
+          "method_name": "ORG-AC-4",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-np-hit-u-ac-4",
+          "method": "hit-u-AC-4",
+          "model": "hit-u-AC-4",
+          "score": 0.4766,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.8125; 238 R / 230 N / 5 B nuggets",
+          "model_id": null,
+          "method_name": "hit-u-AC-4",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-np-error404-ac-3",
+          "method": "Error404-AC-3",
+          "model": "Error404-AC-3",
+          "score": 0.47,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.6875; 193 R / 279 N / 1 B nuggets",
+          "model_id": null,
+          "method_name": "Error404-AC-3",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "r2c2-np-slr2c2-ac-1",
+          "method": "slr2c2-AC-1",
+          "model": "slr2c2-AC-1",
+          "score": 0.1734,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38304v1",
+          "source_locator": "Table 11",
+          "conditions": "acc 0.5469; 111 R / 514 N / 15 B nuggets",
+          "model_id": null,
+          "method_name": "slr2c2-AC-1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

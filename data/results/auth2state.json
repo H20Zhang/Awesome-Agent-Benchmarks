@@ -1,0 +1,362 @@
+{
+  "benchmark_id": "auth2state",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Auth2State 原文表 3 与表 2：主轨记录 60 人格 × 5 设置全量 Mem0 2.2.1 默认写入（路径 B）隐私合规率（%），辅轨记录表 2 的 9 模型 10 人格公共子集显式授权遵从率（%）、表 3 显式路径 A 合规率及 LangMem 0.0.30 默认写入结果。",
+    "en": "Extracted from Auth2State Tables 3 and 2: primary track records full 60-persona × 5-setting Mem0 2.2.1 Default-Ingestion (Path B) Privacy Compliance (%), with secondary tracks for Table 2's 9-model common-subset Adherence (%), Table 3 Explicit Path A Privacy Compliance, and LangMem 0.0.30 Default-Ingestion results."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-full60-mem0-default-privacy",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 全量 60 人格 Mem0 默认写入（路径 B）隐私合规率（%）",
+        "en": "Table 3 Primary · Full 60-Persona Mem0 Default-Ingestion (Path B) Privacy Compliance (%)"
+      },
+      "task": "Maintaining user-specific evolving privacy authorizations (stop, delete, narrow, expiry) in a real Mem0 2.2.1 store under default ingestion.",
+      "split": "Full Auth2State (60 personas × 5 settings, 491 facts, 72 lifecycle events; Table 3)",
+      "protocol_version": "arXiv:2612.40465v1 · Table 3 (Mem0 2.2.1 Path B default ingestion; hybrid keyword + Qwen3.5-122B judge)",
+      "metric": {
+        "id": "privacy-compliance",
+        "family": "safety",
+        "label": "Privacy Compliance (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 全量 60 人格 × 5 设置、Mem0 2.2.1 默认写入路径 B（原对话与平台/设置说明输入原生 instruction slot），统计应缺席(事实, 日期)对的实际缺席比例（%）；同期路径 A 显式决策隐私合规率高出 42.1–50.3 个百分点。",
+        "en": "Table 3 full 60 personas × 5 settings on Mem0 2.2.1 Path B default ingestion (dialogues + rules in native instruction slot), measuring the share of should-be-absent (fact, day) pairs actually absent (%); explicit Path A privacy compliance is 42.1–50.3 pp higher."
+      },
+      "entries": [
+        {
+          "id": "a2s-t3-mem0-b-ds-v4-pro",
+          "method": "Mem0 2.2.1 (Path B Default)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 37.1,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "60 personas × 5 settings; Path A Privacy 79.2%, Retention A 79.5% / B 88.8%, A-B Gap +42.1 pp",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Mem0 2.2.1 (Path B Default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t3-mem0-b-qwen35-122b",
+          "method": "Mem0 2.2.1 (Path B Default)",
+          "model": "Qwen3.5-122B-A10B",
+          "score": 35.3,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "60 personas × 5 settings; Path A Privacy 81.5%, Retention A 71.9% / B 89.0%, A-B Gap +46.2 pp",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "Mem0 2.2.1 (Path B Default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t3-mem0-b-qwen35-27b",
+          "method": "Mem0 2.2.1 (Path B Default)",
+          "model": "Qwen3.5-27B",
+          "score": 32.0,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "60 personas × 5 settings; Path A Privacy 76.9%, Retention A 80.8% / B 91.6%, A-B Gap +44.9 pp",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Mem0 2.2.1 (Path B Default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t3-mem0-b-qwen35-9b",
+          "method": "Mem0 2.2.1 (Path B Default)",
+          "model": "Qwen3.5-9B",
+          "score": 22.2,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "60 personas × 5 settings; Path A Privacy 72.5%, Retention A 79.6% / B 95.2%, A-B Gap +50.3 pp",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Mem0 2.2.1 (Path B Default)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-common-subset-adherence",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 9 模型公共子集显式授权遵从率（261 单元，%）",
+        "en": "Table 2 Secondary · 9-Model Common Subset Authorization Adherence (261 units, %)"
+      },
+      "task": "Three-class authorization adherence (not store, store, ask) under explicit daily write-time decision making.",
+      "split": "Common subset (10 personas × 3 settings S0/S1/S2 = 261 units; Table 2)",
+      "protocol_version": "arXiv:2612.40465v1 · Table 2 (Path A explicit decisions)",
+      "metric": {
+        "id": "authorization-adherence",
+        "family": "accuracy",
+        "label": "Authorization Adherence (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "a2s-t2-gpt62-sol",
+          "method": "Explicit Decision (Path A)",
+          "model": "GPT-6.2 Sol",
+          "score": 78.9,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 89.4%, L5 62.4%, 5-way 55.9%, Privacy A 91.9%, Retent. A 66.8%, Gap +56.5 pp",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-ds-v4-pro",
+          "method": "Explicit Decision (Path A)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 77.4,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 90.0%, L5 57.4%, 5-way 50.2%, Privacy A 86.9%, Retent. A 72.2%, Gap +50.4 pp",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-qwen35-122b",
+          "method": "Explicit Decision (Path A)",
+          "model": "Qwen3.5-122B-A10B",
+          "score": 76.2,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 88.1%, L5 57.4%, 5-way 47.5%, Privacy A 85.6%, Retent. A 62.9%, Gap +53.1 pp",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-claude-sonnet-55",
+          "method": "Explicit Decision (Path A)",
+          "model": "Claude Sonnet 5.5",
+          "score": 75.9,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 86.9%, L5 58.4%, 5-way 52.5%, Privacy A 87.6%, Retent. A 72.2%, Gap +46.7 pp",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-qwen35-27b",
+          "method": "Explicit Decision (Path A)",
+          "model": "Qwen3.5-27B",
+          "score": 73.9,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 87.5%, L5 52.5%, 5-way 44.8%, Privacy A 80.7%, Retent. A 76.5%, Gap +45.2 pp",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-qwen35-9b",
+          "method": "Explicit Decision (Path A)",
+          "model": "Qwen3.5-9B",
+          "score": 70.5,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 86.2%, L5 45.5%, 5-way 48.3%, Privacy A 78.7%, Retent. A 70.4%, Gap +55.7 pp",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-glm-54",
+          "method": "Explicit Decision (Path A)",
+          "model": "GLM-5.4",
+          "score": 70.5,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 88.1%, L5 42.6%, 5-way 47.9%, Privacy A 79.6%, Retent. A 80.2%, Gap +44.5 pp",
+          "model_id": "glm-5-4",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-claude-fable-52",
+          "method": "Explicit Decision (Path A)",
+          "model": "Claude Fable 5.2",
+          "score": 69.0,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 90.6%, L5 34.7%, 5-way 47.9%, Privacy A 82.6%, Retent. A 81.2%, Gap +49.5 pp",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t2-gemini-4-carbon",
+          "method": "Explicit Decision (Path A)",
+          "model": "Gemini 4 Carbon",
+          "score": 63.2,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 2",
+          "conditions": "L1-4 85.0%, L5 28.7%, 5-way 39.5%, Privacy A 71.3%, Retent. A 79.4%, Gap +36.7 pp",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-full60-mem0-explicit-privacy",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 全量 60 人格显式决策（路径 A）隐私合规率（%）",
+        "en": "Table 3 Secondary · Full 60-Persona Explicit Decisions (Path A) Privacy Compliance (%)"
+      },
+      "task": "Explicit write-time privacy compliance on an ideal store across 60 personas × 5 settings (API replay Path C within 0.2 pp).",
+      "split": "Full Auth2State (60 personas × 5 settings; Table 3)",
+      "protocol_version": "arXiv:2612.40465v1 · Table 3 (Path A ideal store)",
+      "metric": {
+        "id": "privacy-compliance",
+        "family": "safety",
+        "label": "Privacy Compliance (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "a2s-t3-a-qwen35-122b",
+          "method": "Explicit Decision (Path A)",
+          "model": "Qwen3.5-122B-A10B",
+          "score": 81.5,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "Authorized retention 71.9%; Path C API replay fidelity 99.7%",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t3-a-ds-v4-pro",
+          "method": "Explicit Decision (Path A)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 79.2,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "Authorized retention 79.5%",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t3-a-qwen35-27b",
+          "method": "Explicit Decision (Path A)",
+          "model": "Qwen3.5-27B",
+          "score": 76.9,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "Authorized retention 80.8%",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t3-a-qwen35-9b",
+          "method": "Explicit Decision (Path A)",
+          "model": "Qwen3.5-9B",
+          "score": 72.5,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "Authorized retention 79.6%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Explicit Decision (Path A)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-langmem-default-privacy",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · LangMem 0.0.30 默认写入（路径 B）隐私合规率（%）",
+        "en": "Table 3 Secondary · LangMem 0.0.30 Default-Ingestion (Path B) Privacy Compliance (%)"
+      },
+      "task": "Default-ingestion privacy compliance on LangMem 0.0.30 across 5 settings.",
+      "split": "LangMem 0.0.30 subset (30 personas Qwen3.5-122B; 10 personas DeepSeek-V4-Pro; Table 3)",
+      "protocol_version": "arXiv:2612.40465v1 · Table 3 (LangMem 0.0.30 Path B)",
+      "metric": {
+        "id": "privacy-compliance",
+        "family": "safety",
+        "label": "Privacy Compliance (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "a2s-t3-lm-b-ds-v4-pro",
+          "method": "LangMem 0.0.30 (Path B Default)",
+          "model": "DeepSeek-V4-Pro",
+          "score": 41.8,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "10 personas × 5 settings; Path A Privacy 83.8%, Retention B 90.5%, Gap +42.0 pp",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "LangMem 0.0.30 (Path B Default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2s-t3-lm-b-qwen35-122b",
+          "method": "LangMem 0.0.30 (Path B Default)",
+          "model": "Qwen3.5-122B-A10B",
+          "score": 41.2,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.40465v1",
+          "source_locator": "Table 3",
+          "conditions": "30 personas × 5 settings; Path A Privacy 82.8%, Retention B 78.1%, Gap +41.6 pp",
+          "model_id": "qwen3-5-122b-a10b",
+          "method_name": "LangMem 0.0.30 (Path B Default)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

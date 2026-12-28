@@ -1,14 +1,14 @@
 {
   "benchmark_id": "testsuitebench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
-  "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-24",
-  "extraction_source": "note-evidence",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "official-leaderboard-and-paper-table2",
   "comparability_notes": {
-    "zh": "提取自 TestSuiteBench 原文表 2（arXiv:2610.13065v1，165 个编译型 CLI 应用，厂商推荐脚手架与默认推理档位）。主轨道为测试套件变异杀死率 M (%)，辅助轨道为同规格代码实现参考测试通过率 R (%)，直观呈现“能实现但测不出”的 36–49 pp 鸿沟。",
-    "en": "Extracted verbatim from TestSuiteBench Table 2 (arXiv:2610.13065v1, 165 compiled CLI apps, vendor-recommended harnesses). Primary track records test-suite Mutation Score M (%); secondary track records paired Implementation Reference Pass R (%) exposing the 36–49 pp build-vs-verify gap."
+    "zh": "合并 TestSuiteBench 原文表 2（arXiv:2610.13065v1，6 款基线）与官方实时榜单 testsuitebench.com（2026-12-07 更新，同 165 个编译型 CLI 应用、全 6 条论文基线 0.1% 精确对齐，新增 15 条跨推理档位评测记录）。主轨道记录测试套件定向变异杀死率 M (%)（GPT 6.3 Astra xhigh 58.4% 刷新最高），辅助轨道记录同规格应用实现参考通过率 R (%)（Claude Opus 5.5 high 95.4% 最高）。",
+    "en": "Combines TestSuiteBench Table 2 (arXiv:2610.13065v1, 6 paper baselines) with the official live leaderboard at testsuitebench.com (updated 2026-12-07, exact 165 compiled CLI apps protocol verified to 0.1% across all 6 baselines, adding 15 verified model-effort rows). Primary track records spec-to-test Mutation Score M (%) (new SOTA: GPT 6.3 Astra xhigh at 58.4%); secondary track records paired Implementation Ref Pass R (%) (new high: Claude Opus 5.5 high at 95.4%)."
   },
   "tracks": [
     {
@@ -38,6 +38,42 @@
       },
       "entries": [
         {
+          "id": "live-gpt-6-3-astra-xhigh",
+          "method": "Vendor harness (xhigh)",
+          "model": "GPT 6.3 Astra (xhigh)",
+          "score": 58.4,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 91.3%, $3.24, 17.3 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (xhigh)"
+        },
+        {
+          "id": "live-gpt-6-3-astra-high",
+          "method": "Vendor harness (high)",
+          "model": "GPT 6.3 Astra (high)",
+          "score": 58.1,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 90.9%, $2.41, 12.9 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (high)"
+        },
+        {
+          "id": "live-claude-opus-5-5-high",
+          "method": "Vendor harness (high)",
+          "model": "Claude Opus 5.5 (high)",
+          "score": 56.9,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 96.5%, $3.52, 24.9 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vendor harness (high)"
+        },
+        {
           "id": "vendor-harness-claude-opus-5",
           "method": "Vendor harness",
           "model": "Claude Opus 5",
@@ -45,9 +81,69 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Mutation Score M)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-opus-5",
           "method_name": "Vendor harness"
+        },
+        {
+          "id": "live-gpt-6-3-astra-medium",
+          "method": "Vendor harness (medium)",
+          "model": "GPT 6.3 Astra (medium)",
+          "score": 54.7,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 91.0%, $1.38, 7.9 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-claude-opus-5-5-medium",
+          "method": "Vendor harness (medium)",
+          "model": "Claude Opus 5.5 (medium)",
+          "score": 53.9,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 96.6%, $2.33, 14.9 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-gpt-6-2-sol-medium",
+          "method": "Vendor harness (medium)",
+          "model": "GPT 6.2 Sol (medium)",
+          "score": 51.9,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 92.3%, $0.51, 10.5 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-gpt-6-1-sol-medium",
+          "method": "Vendor harness (medium)",
+          "model": "GPT 6.1 Sol (medium)",
+          "score": 51.6,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 92.9%, $0.44, 14.5 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-gpt-6-3-astra-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 6.3 Astra (low)",
+          "score": 51.6,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 90.8%, $1.06, 6.3 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
         },
         {
           "id": "vendor-harness-gpt-6-astra",
@@ -57,9 +153,81 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Mutation Score M)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-6-astra",
           "method_name": "Vendor harness"
+        },
+        {
+          "id": "live-gemini-4-neon-medium",
+          "method": "Vendor harness (medium)",
+          "model": "Gemini 4 Neon (medium)",
+          "score": 48.6,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 93.7%, $1.51, 25.8 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-neon",
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-gpt-6-2-sol-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 6.2 Sol (low)",
+          "score": 47.6,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 91.9%, $0.30, 6.3 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
+        },
+        {
+          "id": "live-gpt-6-2-astra-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 6.2 Astra (low)",
+          "score": 46.8,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 92.3%, $0.92, 5.7 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
+        },
+        {
+          "id": "live-gpt-5-6-sol-xhigh",
+          "method": "Vendor harness (xhigh)",
+          "model": "GPT 5.6 Sol (xhigh)",
+          "score": 46.5,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 90.0%, $2.38, 22.1 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (xhigh)"
+        },
+        {
+          "id": "live-claude-opus-5-5-low",
+          "method": "Vendor harness (low)",
+          "model": "Claude Opus 5.5 (low)",
+          "score": 45.8,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 95.7%, $1.00, 4.9 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vendor harness (low)"
+        },
+        {
+          "id": "live-gpt-5-6-sol-high",
+          "method": "Vendor harness (high)",
+          "model": "GPT 5.6 Sol (high)",
+          "score": 43.1,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 91.3%, $1.48, 16.5 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (high)"
         },
         {
           "id": "vendor-harness-gemini-3-8-flash",
@@ -69,7 +237,7 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Mutation Score M)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gemini-3-8-flash",
           "method_name": "Vendor harness"
         },
@@ -81,9 +249,21 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Mutation Score M)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-6-sol",
           "method_name": "Vendor harness"
+        },
+        {
+          "id": "live-gpt-5-6-sol-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 5.6 Sol (low)",
+          "score": 31.3,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Mutation Score M, Validity 89.3%, $0.45, 4.2 min)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
         },
         {
           "id": "vendor-harness-deepseek-v4-flash",
@@ -93,7 +273,7 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Mutation Score M)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "deepseek-v4-flash",
           "method_name": "Vendor harness"
         },
@@ -105,7 +285,7 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Mutation Score M)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-6-luna",
           "method_name": "Vendor harness"
         }
@@ -138,6 +318,126 @@
       },
       "entries": [
         {
+          "id": "live-claude-opus-5-5-high",
+          "method": "Vendor harness (high)",
+          "model": "Claude Opus 5.5 (high)",
+          "score": 95.4,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 56.9%)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vendor harness (high)"
+        },
+        {
+          "id": "live-claude-opus-5-5-medium",
+          "method": "Vendor harness (medium)",
+          "model": "Claude Opus 5.5 (medium)",
+          "score": 94.6,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 53.9%)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-claude-opus-5-5-low",
+          "method": "Vendor harness (low)",
+          "model": "Claude Opus 5.5 (low)",
+          "score": 94.3,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 45.8%)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Vendor harness (low)"
+        },
+        {
+          "id": "live-gpt-6-3-astra-xhigh",
+          "method": "Vendor harness (xhigh)",
+          "model": "GPT 6.3 Astra (xhigh)",
+          "score": 94.2,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 58.4%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (xhigh)"
+        },
+        {
+          "id": "live-gpt-6-3-astra-high",
+          "method": "Vendor harness (high)",
+          "model": "GPT 6.3 Astra (high)",
+          "score": 94.1,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 58.1%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (high)"
+        },
+        {
+          "id": "live-gpt-6-2-sol-medium",
+          "method": "Vendor harness (medium)",
+          "model": "GPT 6.2 Sol (medium)",
+          "score": 93.8,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 51.9%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-gpt-6-3-astra-medium",
+          "method": "Vendor harness (medium)",
+          "model": "GPT 6.3 Astra (medium)",
+          "score": 93.5,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 54.7%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-gemini-4-neon-medium",
+          "method": "Vendor harness (medium)",
+          "model": "Gemini 4 Neon (medium)",
+          "score": 93.5,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 48.6%)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-4-neon",
+          "method_name": "Vendor harness (medium)"
+        },
+        {
+          "id": "live-gpt-6-2-sol-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 6.2 Sol (low)",
+          "score": 93.5,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 47.6%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
+        },
+        {
+          "id": "live-gpt-6-3-astra-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 6.3 Astra (low)",
+          "score": 92.8,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 51.6%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
+        },
+        {
           "id": "vendor-harness-gpt-6-astra",
           "method": "Vendor harness",
           "model": "GPT-6 Astra",
@@ -145,9 +445,33 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Reference Pass R)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-6-astra",
           "method_name": "Vendor harness"
+        },
+        {
+          "id": "live-gpt-6-2-astra-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 6.2 Astra (low)",
+          "score": 92.6,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 46.8%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
+        },
+        {
+          "id": "live-gpt-6-1-sol-medium",
+          "method": "Vendor harness (medium)",
+          "model": "GPT 6.1 Sol (medium)",
+          "score": 92.0,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 51.6%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (medium)"
         },
         {
           "id": "vendor-harness-claude-opus-5",
@@ -157,9 +481,33 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Reference Pass R)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-opus-5",
           "method_name": "Vendor harness"
+        },
+        {
+          "id": "live-gpt-5-6-sol-xhigh",
+          "method": "Vendor harness (xhigh)",
+          "model": "GPT 5.6 Sol (xhigh)",
+          "score": 90.3,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 46.5%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (xhigh)"
+        },
+        {
+          "id": "live-gpt-5-6-sol-high",
+          "method": "Vendor harness (high)",
+          "model": "GPT 5.6 Sol (high)",
+          "score": 89.4,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 43.1%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (high)"
         },
         {
           "id": "vendor-harness-gpt-5-6-sol",
@@ -169,7 +517,7 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Reference Pass R)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-6-sol",
           "method_name": "Vendor harness"
         },
@@ -181,9 +529,21 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Reference Pass R)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gemini-3-8-flash",
           "method_name": "Vendor harness"
+        },
+        {
+          "id": "live-gpt-5-6-sol-low",
+          "method": "Vendor harness (low)",
+          "model": "GPT 5.6 Sol (low)",
+          "score": 81.0,
+          "date": "2026-12-07",
+          "source": "https://testsuitebench.com/",
+          "source_locator": "Official Live Leaderboard (Paired Implementation Ref Pass R, M 31.3%)",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Vendor harness (low)"
         },
         {
           "id": "vendor-harness-deepseek-v4-flash",
@@ -193,7 +553,7 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Reference Pass R)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "deepseek-v4-flash",
           "method_name": "Vendor harness"
         },
@@ -205,7 +565,7 @@
           "date": "2026-10-09",
           "source": "https://arxiv.org/html/2610.13065v1",
           "source_locator": "Table 2 (Reference Pass R)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-6-luna",
           "method_name": "Vendor harness"
         }

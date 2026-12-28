@@ -1,0 +1,383 @@
+{
+  "benchmark_id": "livegenebench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 LiveGeneBench 原文表 3（全部 16 套原生智能体系统的全分母题目级均值，65 项联合任务 / 71 项排序任务）：主轨记录统一联合分 Joint = sqrt(S * M)（0–1），辅轨记录严格通过率 Pass Rate（%）。Opus-5.5-high 主轨按全分母计为 0.3618（valid-only 脚注为 0.4055）。",
+    "en": "Extracted from LiveGeneBench Table 3 (full-denominator question-level means across all 16 native agent systems; 65 joint tasks / 71 ranking tasks): primary track records unified Joint Score sqrt(S * M) (0–1) and secondary track records Pass Rate (%). Opus-5.5-high uses its full-denominator score 0.3618 (valid-only footnote 0.4055 noted in conditions)."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-joint-score",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 65 项联合任务统一 Joint 分数 (0–1)",
+        "en": "Table 3 Primary · 65-Task Unified Joint Score sqrt(S x M) (0–1)"
+      },
+      "task": "Prospective human disease-gene discovery and variant-to-function ranking coupled with mechanistic molecular explanation inside a pre-2022 multi-omics sandbox.",
+      "split": "Unified Full-Denominator Leaderboard (65 joint tasks / 71 ranking tasks across 44 studies; Table 3)",
+      "protocol_version": "arXiv:2612.34691v1 · Table 3 (pre-2022-01-01 time-locked 40 GB sandbox + date-gated web search, native agent harnesses)",
+      "metric": {
+        "id": "joint-score",
+        "family": "other",
+        "label": "Joint Score sqrt(S x M) (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表3：LiveGeneBench 统一榜单全分母题目级均值（71 项排序任务与 65 项含机制验证的联合任务，覆盖 44 项 2022–2026 年人类遗传学发现，其中 21 项来自 2025–2026 年），基于 40 GB 2022-01-01 前时间锁定多组学沙箱与日期受限检索，采用原生智能体脚手架，报告联合分 Joint = sqrt(S × M)、通过率 Pass Rate、带检索排序分 Web Ranking、闭卷排序分 CB Ranking 与核心机制分 CoreMech。",
+        "en": "Table 3: Unified LiveGeneBench full-denominator question-level means (71 ranking tasks and 65 joint mechanistic tasks from 44 post-2022 human genetics discoveries, including 21 from 2025–2026) inside a 40 GB pre-2022-01-01 time-locked multi-omics sandbox with date-gated web search across 16 native agent systems, reporting Joint = sqrt(S x M), Pass Rate, Web Ranking, Closed-Book Ranking, and CoreMech."
+      },
+      "entries": [
+        {
+          "id": "lgb-gpt-6-3-astra",
+          "method": "GPT-6.3-Astra (high) + Codex",
+          "model": "GPT-6.3-Astra",
+          "score": 0.5111,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 53.8%, Web Rank 0.5460, CB Rank 0.4185, CoreMech 0.5808; Open-Discovery Hard Joint 0.2697 (29.6% Pass)",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-gpt-6-2-astra",
+          "method": "GPT-6.2-Astra (high) + Codex",
+          "model": "GPT-6.2-Astra",
+          "score": 0.4451,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 46.2%, Web Rank 0.4844, CB Rank 0.3392, CoreMech 0.5069; Open-Discovery Hard Joint 0.1960 (14.8% Pass)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-gemini-4-neon",
+          "method": "Gemini-4-Neon (high) + Antigravity",
+          "model": "Gemini-4-Neon",
+          "score": 0.4282,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 41.5%, Web Rank 0.5217, CB Rank 0.3905, CoreMech 0.5138; Open-Discovery Hard Joint 0.2543 (18.5% Pass)",
+          "model_id": "gemini-4-neon",
+          "method_name": "(high) + Antigravity",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-opus-5-5",
+          "method": "Opus-5.5-high + Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 0.3618,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Full-denominator: Pass Rate 38.5%, Web Rank 0.4307, CB Rank 0.2578, CoreMech 0.4077 (valid-only footnote: Joint 0.4055, Pass Rate 43.1%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Opus-5.5-high + Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-gpt-6-astra",
+          "method": "GPT-6-Astra (high) + Codex",
+          "model": "GPT-6-Astra",
+          "score": 0.3486,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 30.8%, Web Rank 0.3923, CB Rank 0.2246, CoreMech 0.4204",
+          "model_id": "gpt-6-astra",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-gpt-5-6-sol",
+          "method": "GPT-5.6-Sol (high) + Codex",
+          "model": "GPT-5.6-Sol",
+          "score": 0.3468,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 38.5%, Web Rank 0.3596, CB Rank 0.2135, CoreMech 0.4224",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-qwen4-max",
+          "method": "Qwen4-Max + Qwen Code",
+          "model": "Qwen4-Max",
+          "score": 0.3225,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 33.8%, Web Rank 0.4003, CB Rank 0.1989, CoreMech 0.3929",
+          "model_id": "qwen4-max",
+          "method_name": "Qwen Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-hy4",
+          "method": "HY4-high + CodeBuddy",
+          "model": "Hy4",
+          "score": 0.2716,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 24.6%, Web Rank 0.3283, CB Rank 0.2282, CoreMech 0.3583",
+          "model_id": "hy4",
+          "method_name": "HY4-high + CodeBuddy",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-kimi-k3-1-pro",
+          "method": "Kimi K3.1 Pro + Kimi Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 0.2553,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 20.0%, Web Rank 0.3166, CB Rank 0.1482, CoreMech 0.3371",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Kimi Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-deepseek-v4-1-flash",
+          "method": "DeepSeek V4.1 Flash + DeepSeek Harness",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 0.2546,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 26.2%, Web Rank 0.3077, CB Rank 0.2083, CoreMech 0.3327",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-glm-5-3",
+          "method": "GLM-5.3 + ZCode",
+          "model": "GLM-5.3",
+          "score": 0.2511,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 23.1%, Web Rank 0.2931, CB Rank 0.1603, CoreMech 0.3186",
+          "model_id": "glm-5-3",
+          "method_name": "ZCode",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-qwen4-35b-a3b",
+          "method": "Qwen4-35B-A3B + Qwen Code",
+          "model": "Qwen4-35B-A3B",
+          "score": 0.1462,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 12.3%, Web Rank 0.2347, CB Rank 0.0943, CoreMech 0.1833",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Qwen Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-gpt-oss-120b",
+          "method": "gpt-oss-120b (high) + Qwen Code",
+          "model": "gpt-oss-120b",
+          "score": 0.0657,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 1.5%, Web Rank 0.0960, CB Rank 0.0929, CoreMech 0.1205",
+          "model_id": "gpt-oss-120b",
+          "method_name": "(high) + Qwen Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-qwen3-8-27b",
+          "method": "Qwen3.8-27B + Qwen Code",
+          "model": "Qwen3.8-27B",
+          "score": 0.043,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 1.5%, Web Rank 0.1943, CB Rank 0.0825, CoreMech 0.0827",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Qwen Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-gemma-4-31b",
+          "method": "Gemma-4-31B-it + Qwen Code",
+          "model": "Gemma-4-31B-it",
+          "score": 0.0399,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 1.5%, Web Rank 0.0979, CB Rank 0.0995, CoreMech 0.0718",
+          "model_id": "gemma-4-31b",
+          "method_name": "Qwen Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-qwen3-6-35b-a3b",
+          "method": "Qwen3.6-35B-A3B + Qwen Code",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 0.016,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Pass Rate 1.5%, Web Rank 0.1211, CB Rank 0.0982, CoreMech 0.0667",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Qwen Code",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 65 项联合任务严格通过率 Pass Rate (%)",
+        "en": "Table 3 Secondary · 65-Task Unified Pass Rate (%)"
+      },
+      "task": "Strict task-level pass rate combining ranking accuracy and mechanistic validity across 65 joint tasks.",
+      "split": "Unified Full-Denominator Leaderboard (65 joint tasks; Table 3)",
+      "protocol_version": "arXiv:2612.34691v1 · Table 3 (Pass Rate)",
+      "metric": {
+        "id": "pass-rate",
+        "family": "pass-rate",
+        "label": "Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：同一 65 项联合任务全分母榜单上的任务通过率（%）。",
+        "en": "Table 3: Task Pass Rate (%) on the same 65-task full-denominator LiveGeneBench leaderboard."
+      },
+      "entries": [
+        {
+          "id": "lgb-pr-gpt-6-3-astra",
+          "method": "GPT-6.3-Astra (high) + Codex",
+          "model": "GPT-6.3-Astra",
+          "score": 53.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Joint 0.5111; Open-Discovery Hard Pass Rate 29.6%",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-pr-gpt-6-2-astra",
+          "method": "GPT-6.2-Astra (high) + Codex",
+          "model": "GPT-6.2-Astra",
+          "score": 46.2,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Joint 0.4451; Open-Discovery Hard Pass Rate 14.8%",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-pr-gemini-4-neon",
+          "method": "Gemini-4-Neon (high) + Antigravity",
+          "model": "Gemini-4-Neon",
+          "score": 41.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Joint 0.4282; Open-Discovery Hard Pass Rate 18.5%",
+          "model_id": "gemini-4-neon",
+          "method_name": "(high) + Antigravity",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-pr-opus-5-5",
+          "method": "Opus-5.5-high + Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 38.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Full-denominator Joint 0.3618 (valid-only footnote: 43.1%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Opus-5.5-high + Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-pr-gpt-5-6-sol",
+          "method": "GPT-5.6-Sol (high) + Codex",
+          "model": "GPT-5.6-Sol",
+          "score": 38.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Joint 0.3468",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-pr-qwen4-max",
+          "method": "Qwen4-Max + Qwen Code",
+          "model": "Qwen4-Max",
+          "score": 33.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Joint 0.3225",
+          "model_id": "qwen4-max",
+          "method_name": "Qwen Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-pr-gpt-6-astra",
+          "method": "GPT-6-Astra (high) + Codex",
+          "model": "GPT-6-Astra",
+          "score": 30.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Joint 0.3486",
+          "model_id": "gpt-6-astra",
+          "method_name": "(high) + Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lgb-pr-deepseek-v4-1-flash",
+          "method": "DeepSeek V4.1 Flash + DeepSeek Harness",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 26.2,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34691v1",
+          "source_locator": "Table 3",
+          "conditions": "Joint 0.2546",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

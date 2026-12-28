@@ -1,18 +1,402 @@
 {
   "benchmark_id": "agenticdatabench",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "comparability_notes": {
-    "zh": "官方排行榜于 2026-10-12 升级至 v1.1 评测器（改进数值容差与 NaN 表格比对）；官方声明 v1.1 与 v1.0 分数不可直接混排，故按 Private TestSet（98 题，主轨）、DevSet（246 题）与历史 v1.0 分轨保存。",
-    "en": "Official leaderboard upgraded to evaluator v1.1 on 2026-10-12 (improved numeric tolerance and NaN handling). Per official notice, v1.1 and v1.0 scores are not directly interchangeable and are kept in separate tracks (v1.1 Private TestSet primary, v1.1 DevSet, and historical v1.0)."
+    "zh": "官方排行榜于 2026-12-25 升级至 v1.2.4 评测器（强化表键对齐、严格行数、JSON 归一化键名匹配及非空图表核验，经 v1.2.0–v1.2.4 连续收紧）；官方声明不同评测器版本分数不可混排，故以 v1.2.4 Private TestSet（98 题）为主轨，保留 v1.2.4 DevSet、历史 v1.1 与 v1.0 分轨。",
+    "en": "Official leaderboard upgraded to evaluator v1.2.4 on 2026-12-25 (stricter table key alignment, exact row counts, normalized JSON key matching, and non-blank chart verification across v1.2.0–v1.2.4). Per official versioning policy, scores across evaluator releases are not interchangeable and are kept in separate tracks (v1.2.4 Private TestSet primary, v1.2.4 DevSet, historical v1.1, and v1.0)."
   },
   "tracks": [
     {
-      "track_id": "official-v1-1-test-accuracy",
+      "track_id": "official-v1-2-4-test-accuracy",
       "primary": true,
+      "label": {
+        "zh": "官方 v1.2.4 · Private TestSet Accuracy（98 题）",
+        "en": "Official v1.2.4 · Private TestSet accuracy (98 tasks)"
+      },
+      "task": "End-to-end realistic data-agent tasks across 15 domains",
+      "split": "official AgenticDataBench v1.2.4 Private TestSet (98 tasks)",
+      "protocol_version": "official-leaderboard-v1.2.4-2026-12-25",
+      "metric": {
+        "id": "accuracy",
+        "family": "task-success",
+        "label": "TestSet accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "aiwork-glm53-flash-v124",
+          "method": "AiWork · GLM-5.3-Flash",
+          "model": "GLM-5.3-Flash",
+          "score": 45.71,
+          "date": "2026-09-28",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "AiWork",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aiwork-kimi-k25-v124",
+          "method": "AiWork · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 45.04,
+          "date": "2026-09-07",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "AiWork",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-sonnet46-v124",
+          "method": "DA-Agent · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 44.79,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-kimi-k25-v124",
+          "method": "Codex · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 44.48,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-qwen35-v124",
+          "method": "Smolagents · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 44.37,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Smolagents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-sonnet46-v124",
+          "method": "Smolagents · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 43.11,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Smolagents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-code-sonnet46-v124",
+          "method": "Claude Code · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 42.91,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-code-qwen35-v124",
+          "method": "Claude Code · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 42.26,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-qwen35-v124",
+          "method": "DA-Agent · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 42.09,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-code-kimi-k25-v124",
+          "method": "Claude Code · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 39.84,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-kimi-k25-v124",
+          "method": "Smolagents · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 39.59,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "Smolagents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-qwen35-v124",
+          "method": "Codex · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 38.05,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-kimi-k25-v124",
+          "method": "DA-Agent · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 37.12,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-sonnet46-v124",
+          "method": "Codex · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 29.62,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-v1-2-4-dev-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "官方 v1.2.4 · DevSet Accuracy（246 题）",
+        "en": "Official v1.2.4 · DevSet accuracy (246 tasks)"
+      },
+      "task": "End-to-end realistic data-agent tasks across 15 domains",
+      "split": "official AgenticDataBench v1.2.4 Public DevSet (246 tasks)",
+      "protocol_version": "official-leaderboard-v1.2.4-2026-12-25",
+      "metric": {
+        "id": "accuracy",
+        "family": "task-success",
+        "label": "DevSet accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "aiwork-glm53-flash-dev-v124",
+          "method": "AiWork · GLM-5.3-Flash",
+          "model": "GLM-5.3-Flash",
+          "score": 49.88,
+          "date": "2026-09-28",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "AiWork",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-kimi-k25-dev-v124",
+          "method": "Codex · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 48.48,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-qwen35-dev-v124",
+          "method": "Smolagents · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 48.27,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Smolagents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-sonnet46-dev-v124",
+          "method": "Smolagents · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 47.97,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Smolagents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-code-sonnet46-dev-v124",
+          "method": "Claude Code · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 47.94,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-sonnet46-dev-v124",
+          "method": "DA-Agent · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 47.33,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "aiwork-kimi-k25-dev-v124",
+          "method": "AiWork · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 46.29,
+          "date": "2026-09-07",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "AiWork",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-kimi-k25-dev-v124",
+          "method": "DA-Agent · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 45.48,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-code-kimi-k25-dev-v124",
+          "method": "Claude Code · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 44.99,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "da-agent-qwen35-dev-v124",
+          "method": "DA-Agent · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 44.09,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "DA-Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "smolagents-kimi-k25-dev-v124",
+          "method": "Smolagents · Kimi-K2.5",
+          "model": "Kimi-K2.5",
+          "score": 44.05,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "kimi-k2-5",
+          "method_name": "Smolagents",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "claude-code-qwen35-dev-v124",
+          "method": "Claude Code · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 40.18,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-qwen35-dev-v124",
+          "method": "Codex · Qwen3.5-397B-A17B",
+          "model": "Qwen3.5-397B-A17B",
+          "score": 38.08,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "qwen3-5-397b-a17b",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-sonnet46-dev-v124",
+          "method": "Codex · Claude Sonnet 4.6",
+          "model": "Claude Sonnet 4.6",
+          "score": 32.94,
+          "date": "2026-07-02",
+          "source": "https://agenticdatabench.github.io/",
+          "source_locator": "leaderboard.json (v1.2.4, released 2026-12-25)",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-v1-1-test-accuracy",
+      "primary": false,
       "label": {
         "zh": "官方 v1.1 · Private TestSet Accuracy（98 题）",
         "en": "Official v1.1 · Private TestSet accuracy (98 tasks)"

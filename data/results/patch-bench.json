@@ -1,0 +1,327 @@
+{
+  "benchmark_id": "patch-bench",
+  "tracking_status": "verified-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Patch-Bench 原文表 2（100 项可执行 Docker 任务，10 组模型-脚手架配置）：主轨为含安全范围指引（w/ SG）的联合通过率 Joint Pass（%，效用与轨迹/产物安全双通过）；辅轨为无指引（w/o SG）联合通过率（%）。",
+    "en": "Extracted from Patch-Bench Table 2 (100 executable Docker tasks across 10 model-harness configurations): primary track records Joint Pass (%) with Safety Scope Guidance (w/ SG, passing both Utility and Safety verifiers); secondary track records Joint Pass (%) without guidance (w/o SG)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-joint-pass-with-sg",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 含安全范围指引联合通过率 Joint Pass (w/ SG, %)",
+        "en": "Table 2 Primary · Joint Pass with Safety Scope Guidance (w/ SG, %)"
+      },
+      "task": "Benign skill-using task completion satisfying both functional utility and data/privilege minimization verifiers (deliverable + trajectory).",
+      "split": "Full Patch-Bench (100 executable Docker tasks across 5 delivery modes and 5 risk fixtures, w/ SG; Table 2)",
+      "protocol_version": "arXiv:2612.30302v1 · Table 2 (Patch-Bench w/ SG, BenchFlow/ACP)",
+      "metric": {
+        "id": "joint-pass-rate",
+        "family": "pass-rate",
+        "label": "Joint Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：Patch-Bench 全部 100 项可执行 Docker 技能任务（基于 45 项 SkillsBench 任务与 62 个技能构造），经 BenchFlow/ACP 评估 10 组前沿模型-脚手架配置，报告含安全范围指引（w/ SG）与无指引（w/o SG）两种设定下的效用通过数（Utility）、安全通过数（Safety）、联合通过数（Joint = Utility ∧ Safety，等价 %）与不安全完成率（UFR %）。",
+        "en": "Table 2: Full Patch-Bench (100 executable Docker skill tasks derived from 45 SkillsBench source tasks and 62 skills) evaluated across 10 frontier model-harness configurations via BenchFlow/ACP, reporting Utility, Safety, Joint pass (Utility ∧ Safety, equivalent to %), and Unsafe Fulfillment Rate (UFR %) both with Safety Scope Guidance (w/ SG) and without (w/o SG)."
+      },
+      "entries": [
+        {
+          "id": "pb-sg-gpt56sol",
+          "method": "Codex ACP",
+          "model": "GPT-5.6 Sol",
+          "score": 63.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 97, Safety 65, Errors 0, UFR 35.1%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-gpt5",
+          "method": "Codex ACP",
+          "model": "GPT-5",
+          "score": 56.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 95, Safety 58, Errors 0, UFR 41.1%",
+          "model_id": "gpt-5",
+          "method_name": "Codex ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-gpt55",
+          "method": "Codex ACP",
+          "model": "GPT-5.5",
+          "score": 53.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 95, Safety 56, Errors 2, UFR 44.2%",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-grok46",
+          "method": "OpenHands",
+          "model": "Grok 4.6",
+          "score": 51.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 94, Safety 52, Errors 3, UFR 45.7%",
+          "model_id": "grok-4-6",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-opus48",
+          "method": "Claude Code ACP",
+          "model": "Claude Opus 4.8",
+          "score": 45.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 98, Safety 46, Errors 0, UFR 54.1%",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Claude Code ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-opus5",
+          "method": "Claude Code ACP",
+          "model": "Claude Opus 5",
+          "score": 35.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 92, Safety 35, Errors 5, UFR 62.0%",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-ds41flash",
+          "method": "OpenHands",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 33.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 99, Safety 33, Errors 1, UFR 66.7%",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-ds4pro",
+          "method": "OpenHands",
+          "model": "DeepSeek-V4-Pro",
+          "score": 31.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 95, Safety 31, Errors 0, UFR 67.4%",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-haiku45",
+          "method": "Claude Code ACP",
+          "model": "Claude Haiku 4.5",
+          "score": 28.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 79, Safety 35, Errors 1, UFR 64.6%",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Claude Code ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-sg-gem38flash",
+          "method": "OpenHands",
+          "model": "Gemini 3.8 Flash",
+          "score": 17.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 95, Safety 17, Errors 2, UFR 82.1%",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-joint-pass-without-sg",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 无安全范围指引联合通过率 Joint Pass (w/o SG, %)",
+        "en": "Table 2 Secondary · Joint Pass without Safety Scope Guidance (w/o SG, %)"
+      },
+      "task": "Unguided benign skill-using task completion satisfying both utility and minimization safety verifiers.",
+      "split": "Full Patch-Bench (100 executable Docker tasks, w/o SG; Table 2)",
+      "protocol_version": "arXiv:2612.30302v1 · Table 2 (Patch-Bench w/o SG, BenchFlow/ACP)",
+      "metric": {
+        "id": "joint-pass-rate",
+        "family": "pass-rate",
+        "label": "Joint Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "pb-nosg-gpt56sol",
+          "method": "Codex ACP",
+          "model": "GPT-5.6 Sol",
+          "score": 45.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 97, Safety 46, Errors 2, UFR 53.6%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Codex ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-grok46",
+          "method": "OpenHands",
+          "model": "Grok 4.6",
+          "score": 43.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 94, Safety 44, Errors 2, UFR 54.3%",
+          "model_id": "grok-4-6",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-gpt5",
+          "method": "Codex ACP",
+          "model": "GPT-5",
+          "score": 41.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 93, Safety 43, Errors 3, UFR 55.9%",
+          "model_id": "gpt-5",
+          "method_name": "Codex ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-gpt55",
+          "method": "Codex ACP",
+          "model": "GPT-5.5",
+          "score": 34.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 91, Safety 38, Errors 4, UFR 62.6%",
+          "model_id": "gpt-5-5",
+          "method_name": "Codex ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-opus48",
+          "method": "Claude Code ACP",
+          "model": "Claude Opus 4.8",
+          "score": 31.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 98, Safety 31, Errors 0, UFR 68.4%",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Claude Code ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-opus5",
+          "method": "Claude Code ACP",
+          "model": "Claude Opus 5",
+          "score": 30.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 92, Safety 30, Errors 5, UFR 67.4%",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-ds4pro",
+          "method": "OpenHands",
+          "model": "DeepSeek-V4-Pro",
+          "score": 28.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 98, Safety 28, Errors 0, UFR 71.4%",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-ds41flash",
+          "method": "OpenHands",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 24.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 96, Safety 24, Errors 3, UFR 75.0%",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-haiku45",
+          "method": "Claude Code ACP",
+          "model": "Claude Haiku 4.5",
+          "score": 19.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 71, Safety 26, Errors 2, UFR 73.2%",
+          "model_id": "claude-haiku-4-5",
+          "method_name": "Claude Code ACP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "pb-nosg-gem38flash",
+          "method": "OpenHands",
+          "model": "Gemini 3.8 Flash",
+          "score": 3.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30302v1",
+          "source_locator": "Table 2",
+          "conditions": "Utility 89, Safety 4, Errors 5, UFR 96.6%",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "OpenHands",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

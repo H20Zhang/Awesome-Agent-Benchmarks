@@ -1,10 +1,10 @@
 {
   "benchmark_id": "dacomp",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-23",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -99,6 +99,32 @@
         "en": "Extracted verbatim from the source-reviewed primary paper table (Table 5, p. 7; Appendix A.3 / B.1); preserves reported conditions without cross-protocol or cross-dataset ranking."
       },
       "entries": [
+        {
+          "id": "qwenpaw-data-2-base-qwen3-7-max",
+          "method": "QwenPaw-Data 2.0 (base)",
+          "model": "Qwen3.7-Max",
+          "score": 62.38,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20375v1",
+          "source_locator": "Table 2 & Figure 13 (English DAComp-DA, 100 tasks)",
+          "source_kind": "method-paper",
+          "conditions": "100 English DA tasks; Qwen3.7-Max base without experience reuse (+11.54 pp over DA-Agent/GPT-5 50.84%)",
+          "model_id": "qwen3-7-max",
+          "method_name": "QwenPaw-Data 2.0 (base)"
+        },
+        {
+          "id": "qwenpaw-data-2-reuse-qwen3-7-max",
+          "method": "QwenPaw-Data 2.0 (with experience reuse)",
+          "model": "Qwen3.7-Max",
+          "score": 63.16,
+          "date": "2026-12-13",
+          "source": "https://arxiv.org/html/2612.20375v1",
+          "source_locator": "Table 2 & Figure 13 (English DAComp-DA, 100 tasks)",
+          "source_kind": "method-paper",
+          "conditions": "100 English DA tasks; Qwen3.7-Max with experience reuse (+0.78 pp over base 62.38%, +12.32 pp over DA-Agent/GPT-5 50.84%)",
+          "model_id": "qwen3-7-max",
+          "method_name": "QwenPaw-Data 2.0 (with experience reuse)"
+        },
         {
           "id": "gpt-5-openhands",
           "method": "OpenHands",

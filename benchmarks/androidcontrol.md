@@ -18,7 +18,7 @@
 | **核心考察** | Google Research 覆盖 833 款真实 Android 应用与 15,283 条人工演示的大规模移动端控制基准，同步标注高层目标与低层单步指令并设四重分布外划分，量化微调数据扩展规律。 |
 | **评测维度** | `移动端 GUI 操控` · `视觉定位与元素识别` · `多模态与 GUI` · `离线执行轨迹` · `执行成功` · `轨迹质量` · `确定性指标` |
 | **原始资源** | [📄 论文](https://arxiv.org/abs/2406.03679) · [💻 代码](https://github.com/google-research/google-research/tree/master/android_control) · [📊 结构化结果 JSON](../data/results/androidcontrol.json) · [📚 引用 275](https://www.semanticscholar.org/paper/d8ba1f488269420ed8440c31dfa987b8782c62f1) |
-| **相关评测** | [GUIOdyssey](gui-odyssey.md) · [ScreenSpot-Efficiency](screenspot-efficiency.md) · [ClickWise](clickwise.md) · [ScreenSpot](screenspot.md) |
+| **相关评测** | [GUIOdyssey](gui-odyssey.md) · [ScreenSpot-Efficiency](screenspot-efficiency.md) · [Atypical-GUI-Bench](atypical-gui-bench.md) · [ClickWise](clickwise.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="AndroidControl 主轨道成绩对比图（High-Level Step Accuracy (%)）" src="../assets/charts/androidcontrol-light.svg" width="100%" />
 </picture>
 
-<sub>High-Level Step Accuracy (%) · 14 条已记录结果 · 5 个骨干模型 · 已记录最佳：71.5%（LoRA LT-all-r64 / PaLM 2S） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/androidcontrol.json)</sub>
+<sub>High-Level Step Accuracy (%) · 29 条已记录结果 · 15 个骨干模型 · 已记录最佳：71.5%（LoRA LT-all-r64 / PaLM 2S） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/androidcontrol.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

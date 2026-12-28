@@ -1,0 +1,103 @@
+{
+  "benchmark_id": "repodiet",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 RepoDiet 原文表 2（arXiv:2612.39207v1，128 个 Python 仓库的 164 项历史代码清理任务，1,635 个必删单元，测试+兼容+入口点+受保护 API 自动安全门控 F1）。主轨道收录全部 5 款编码智能体首轮 Mean gated F1 (0–1)（最高 Claude Opus 5.5 0.494；论文同期对照 Vulture 静态流水线为 0.167 / 0.147，载于正文表 2）。",
+    "en": "Extracted verbatim from RepoDiet Table 2 (arXiv:2612.39207v1; 164 historical code-cleanup tasks across 128 Python repositories, 1,635 required units, safety-gated F1 over tests + compatibility + entry-point + protected-API contracts). Primary track records first-round Mean gated F1 (0–1) across all 5 coding agents (top Claude Opus 5.5 0.494; non-LLM Vulture static pipelines score 0.167 / 0.147 in Table 2)."
+  },
+  "tracks": [
+    {
+      "track_id": "repodiet-164-mean-gated-f1",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 164 项代码清理任务安全门控 F1 (0–1)",
+        "en": "Main Table 2 · 164-Task Code-Cleanup Mean Gated F1 (0–1)"
+      },
+      "task": "Identify and safely delete obsolete compatibility code, expired deprecations, and internal dead code across 128 Python repositories under test and protected-contract safety gates.",
+      "split": "All 164 historical cleanup tasks across 128 Python repos (first-round ranking; 2,460 total runs)",
+      "protocol_version": "arXiv:2612.39207v1 · Table 2 (Safety-Gated F1)",
+      "metric": {
+        "id": "mean-gated-f1",
+        "family": "quality",
+        "label": "Mean Gated F1 (0–1)",
+        "unit": "F1",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.39207v1，128 个真实 Python 仓库的 164 项历史代码清理任务，涵盖 E1 过时兼容代码 81 题、E2 过期弃用接口 21 题、E3 内部死代码 57 题与 5 题混合任务，共 1,635 个必删代码单元；总实验 2,460 次运行）：5 款编码智能体与 2 套 Vulture 静态分析流水线的首轮安全门控均值 Mean gated F1（0–1）、门控前召回率 Recall、精确率 Precision、安全门控通过率 Gate pass rate、有命中任务数 Any hit（/164）与零多余删除满分任务数 Full credit（/164）。",
+        "en": "Table 2 (arXiv:2612.39207v1; 164 historical code-cleanup tasks across 128 real Python repositories spanning 81 E1 compatibility, 21 E2 expired deprecation, 57 E3 internal dead-code, and 5 mixed tasks totaling 1,635 required deletion units; 2,460 total runs): first-round Mean gated F1 (0–1), pre-gate Recall, pre-gate Precision, safety Gate pass rate, tasks with any accepted hit (out of 164), and strict zero-excess Full credit tasks across 5 coding agents and 2 Vulture static pipelines."
+      },
+      "entries": [
+        {
+          "id": "rd-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 0.494,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39207v1",
+          "source_locator": "Table 2 (R 0.790, P 0.462, Gate 0.933, 16 full credit)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rd-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 0.455,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39207v1",
+          "source_locator": "Table 2 (R 0.755, P 0.425, Gate 0.902, 3-round mean 0.451)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rd-glm-5-3-flash",
+          "method": "ZCode",
+          "model": "GLM 5.3 Flash",
+          "score": 0.415,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39207v1",
+          "source_locator": "Table 2 (R 0.775, P 0.399, Gate 0.835, 3-round mean 0.406)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "ZCode",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rd-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.41,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39207v1",
+          "source_locator": "Table 2 (R 0.467, P 0.472, Gate 0.927, 32 full credit, 3-round mean 0.412)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rd-deepseek-v4-1-flash",
+          "method": "DeepSeek Harness",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 0.315,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39207v1",
+          "source_locator": "Table 2 (R 0.789, P 0.335, Gate 0.732, 3-round mean 0.319)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

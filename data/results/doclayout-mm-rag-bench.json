@@ -1,0 +1,494 @@
+{
+  "benchmark_id": "doclayout-mm-rag-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DocLayout-MM-RAG Bench 原文表 9 与表 10（80 份报告、1,849 页、25,760 参考元素、1,559 题）：主轨记录 RQ2 集合级支撑证据主指标 SCov@10（0–1），辅轨分别记录完整支撑召回 CSR@10 及 RQ3 固定 gemini-3.8-flash 生成器下的 LLM-as-a-Judge 准确率（%）；注意固定 k=10 并非等词元预算。",
+    "en": "Extracted from DocLayout-MM-RAG Bench Tables 9 and 10 (80 reports, 1,849 pages, 25,760 reference elements, 1,559 QA): primary track records RQ2 principal collection-level support coverage SCov@10 (0–1), with complete support recall CSR@10 and RQ3 fixed gemini-3.8-flash LLM-as-a-judge accuracy (%) on separate non-primary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table9-collection-scov10",
+      "primary": true,
+      "label": {
+        "zh": "表 9 主轨 · 全集 1,559 题支撑证据覆盖率 SCov@10 (0–1)",
+        "en": "Table 9 Primary · Collection-Level Support Coverage SCov@10 (0–1)"
+      },
+      "task": "Collection-level supporting-evidence recovery over 80 visually structured corporate reports projected via persistent element-level provenance.",
+      "split": "All 1,559 collection-scoped QA pairs over 80 documents / 25,760 reference elements (Table 9, k=10)",
+      "protocol_version": "arXiv:2612.38955v1 · Table 9 (k=10 fixed ranked output; 2,000-char/400-overlap default for chunked methods; full rendered pages for ColPali/ColQwen2)",
+      "metric": {
+        "id": "scov-10",
+        "family": "recall",
+        "label": "SCov@10",
+        "unit": "SCov@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表9：DocLayout-MM-RAG Bench 全部 80 份企业报告（1,849 渲染页、25,760 人工精修参考元素、1,559 道集合级问答）在预设主深度 k=10 下的集合级支撑证据检索结果；通过持久化元素级溯源将任意检索单元映射回参考支撑集，报告 MRR、SCov@1、SCov@5、主指标 SCov@10 与完整支撑召回 CSR@10（均为 0–1 范围）。",
+        "en": "Table 9: Collection-level supporting-evidence retrieval across all 80 corporate reports (1,849 rendered pages, 25,760 human-refined reference elements, 1,559 collection-scoped QA pairs) at prespecified primary depth k=10; persistent element-level provenance projects heterogeneous retrieval units onto common reference support sets, reporting MRR, SCov@1, SCov@5, primary SCov@10, and complete support recall CSR@10 (0–1 scale)."
+      },
+      "entries": [
+        {
+          "id": "dl-colqwen2-page",
+          "method": "ColQwen2 (Rendered page)",
+          "model": "ColQwen2",
+          "score": 0.827,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Page retrieval; MRR 0.648, SCov@1 0.446, SCov@5 0.722, CSR@10 0.763",
+          "model_id": null,
+          "method_name": "ColQwen2 (Rendered page)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-dense-qwen3-stream",
+          "method": "Dense Qwen3 (Element stream)",
+          "model": "Qwen3 Dense",
+          "score": 0.788,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text (2,000-char/400-overlap); MRR 0.562, SCov@1 0.327, SCov@5 0.652, CSR@10 0.710",
+          "model_id": null,
+          "method_name": "Dense Qwen3 (Element stream)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-qwen3vl-text-hier",
+          "method": "Qwen3-VL text only (Hierarchical overlap)",
+          "model": "Qwen3-VL",
+          "score": 0.773,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Element-derived multimodal (text only); MRR 0.552, SCov@1 0.329, SCov@5 0.640, CSR@10 0.686",
+          "model_id": null,
+          "method_name": "Qwen3-VL text only (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-dense-struct-hier",
+          "method": "Dense + structure metadata (Hierarchical overlap)",
+          "model": "Qwen3 Dense",
+          "score": 0.769,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Structure-aware; MRR 0.555, SCov@1 0.323, SCov@5 0.644, CSR@10 0.681",
+          "model_id": null,
+          "method_name": "Dense + structure metadata (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-qwen3vl-table-hier",
+          "method": "Qwen3-VL table-as-text (Hierarchical overlap)",
+          "model": "Qwen3-VL",
+          "score": 0.764,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Element-derived multimodal (table-as-text); MRR 0.549, SCov@1 0.324, SCov@5 0.635, CSR@10 0.670",
+          "model_id": null,
+          "method_name": "Qwen3-VL table-as-text (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-dense-struct-sec2",
+          "method": "Dense + structure metadata (Section level 2)",
+          "model": "Qwen3 Dense",
+          "score": 0.761,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Structure-aware; MRR 0.542, SCov@1 0.309, SCov@5 0.637, CSR@10 0.670",
+          "model_id": null,
+          "method_name": "Dense + structure metadata (Section level 2)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-qwen3vl-comb-hier",
+          "method": "Qwen3-VL combined (Hierarchical overlap)",
+          "model": "Qwen3-VL",
+          "score": 0.751,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Element-derived multimodal (combined); MRR 0.536, SCov@1 0.313, SCov@5 0.628, CSR@10 0.661",
+          "model_id": null,
+          "method_name": "Qwen3-VL combined (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-colpali-page",
+          "method": "ColPali (Rendered page)",
+          "model": "ColPali",
+          "score": 0.726,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Page retrieval; MRR 0.559, SCov@1 0.320, SCov@5 0.597, CSR@10 0.664",
+          "model_id": null,
+          "method_name": "ColPali (Rendered page)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-dense-qwen3-page",
+          "method": "Dense Qwen3 text (Page)",
+          "model": "Qwen3 Dense",
+          "score": 0.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Page text; MRR 0.480, SCov@1 0.266, SCov@5 0.572, CSR@10 0.611",
+          "model_id": null,
+          "method_name": "Dense Qwen3 text (Page)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-bm25-stream",
+          "method": "BM25 (Element stream)",
+          "model": "BM25",
+          "score": 0.675,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text (2,000-char/400-overlap); MRR 0.502, SCov@1 0.306, SCov@5 0.566, CSR@10 0.592",
+          "model_id": null,
+          "method_name": "BM25 (Element stream)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-dense-qwen3-single",
+          "method": "Dense Qwen3 (Single element)",
+          "model": "Qwen3 Dense",
+          "score": 0.374,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text single element; MRR 0.315, SCov@1 0.159, SCov@5 0.309, CSR@10 0.287",
+          "model_id": null,
+          "method_name": "Dense Qwen3 (Single element)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-bm25-single",
+          "method": "BM25 (Single element)",
+          "model": "BM25",
+          "score": 0.222,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text single element; MRR 0.209, SCov@1 0.106, SCov@5 0.175, CSR@10 0.149",
+          "model_id": null,
+          "method_name": "BM25 (Single element)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table9-collection-csr10",
+      "primary": false,
+      "label": {
+        "zh": "表 9 辅轨 · 完整支撑集召回率 CSR@10 (0–1)",
+        "en": "Table 9 Secondary · Complete Support Recall CSR@10 (0–1)"
+      },
+      "task": "Proportion of questions whose entire designated reference support set is recovered within top-10 retrieved units.",
+      "split": "All 1,559 collection-scoped QA pairs over 80 documents (Table 9, k=10)",
+      "protocol_version": "arXiv:2612.38955v1 · Table 9 (CSR@10)",
+      "metric": {
+        "id": "csr-10",
+        "family": "recall",
+        "label": "CSR@10",
+        "unit": "CSR@10",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "dl-csr-colqwen2-page",
+          "method": "ColQwen2 (Rendered page)",
+          "model": "ColQwen2",
+          "score": 0.763,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Page retrieval; MRR 0.648, SCov@1 0.446, SCov@5 0.722, CSR@10 0.763",
+          "model_id": null,
+          "method_name": "ColQwen2 (Rendered page)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-dense-qwen3-stream",
+          "method": "Dense Qwen3 (Element stream)",
+          "model": "Qwen3 Dense",
+          "score": 0.71,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text (2,000-char/400-overlap); MRR 0.562, SCov@1 0.327, SCov@5 0.652, CSR@10 0.710",
+          "model_id": null,
+          "method_name": "Dense Qwen3 (Element stream)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-qwen3vl-text-hier",
+          "method": "Qwen3-VL text only (Hierarchical overlap)",
+          "model": "Qwen3-VL",
+          "score": 0.686,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Element-derived multimodal (text only); MRR 0.552, SCov@1 0.329, SCov@5 0.640, CSR@10 0.686",
+          "model_id": null,
+          "method_name": "Qwen3-VL text only (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-dense-struct-hier",
+          "method": "Dense + structure metadata (Hierarchical overlap)",
+          "model": "Qwen3 Dense",
+          "score": 0.681,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Structure-aware; MRR 0.555, SCov@1 0.323, SCov@5 0.644, CSR@10 0.681",
+          "model_id": null,
+          "method_name": "Dense + structure metadata (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-qwen3vl-table-hier",
+          "method": "Qwen3-VL table-as-text (Hierarchical overlap)",
+          "model": "Qwen3-VL",
+          "score": 0.67,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Element-derived multimodal (table-as-text); MRR 0.549, SCov@1 0.324, SCov@5 0.635, CSR@10 0.670",
+          "model_id": null,
+          "method_name": "Qwen3-VL table-as-text (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-dense-struct-sec2",
+          "method": "Dense + structure metadata (Section level 2)",
+          "model": "Qwen3 Dense",
+          "score": 0.67,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Structure-aware; MRR 0.542, SCov@1 0.309, SCov@5 0.637, CSR@10 0.670",
+          "model_id": null,
+          "method_name": "Dense + structure metadata (Section level 2)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-qwen3vl-comb-hier",
+          "method": "Qwen3-VL combined (Hierarchical overlap)",
+          "model": "Qwen3-VL",
+          "score": 0.661,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Element-derived multimodal (combined); MRR 0.536, SCov@1 0.313, SCov@5 0.628, CSR@10 0.661",
+          "model_id": null,
+          "method_name": "Qwen3-VL combined (Hierarchical overlap)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-colpali-page",
+          "method": "ColPali (Rendered page)",
+          "model": "ColPali",
+          "score": 0.664,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Page retrieval; MRR 0.559, SCov@1 0.320, SCov@5 0.597, CSR@10 0.664",
+          "model_id": null,
+          "method_name": "ColPali (Rendered page)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-dense-qwen3-page",
+          "method": "Dense Qwen3 text (Page)",
+          "model": "Qwen3 Dense",
+          "score": 0.611,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Page text; MRR 0.480, SCov@1 0.266, SCov@5 0.572, CSR@10 0.611",
+          "model_id": null,
+          "method_name": "Dense Qwen3 text (Page)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-bm25-stream",
+          "method": "BM25 (Element stream)",
+          "model": "BM25",
+          "score": 0.592,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text (2,000-char/400-overlap); MRR 0.502, SCov@1 0.306, SCov@5 0.566, CSR@10 0.592",
+          "model_id": null,
+          "method_name": "BM25 (Element stream)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-dense-qwen3-single",
+          "method": "Dense Qwen3 (Single element)",
+          "model": "Qwen3 Dense",
+          "score": 0.287,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text single element; MRR 0.315, SCov@1 0.159, SCov@5 0.309, CSR@10 0.287",
+          "model_id": null,
+          "method_name": "Dense Qwen3 (Single element)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-csr-bm25-single",
+          "method": "BM25 (Single element)",
+          "model": "BM25",
+          "score": 0.149,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 9",
+          "conditions": "Flat text single element; MRR 0.209, SCov@1 0.106, SCov@5 0.175, CSR@10 0.149",
+          "model_id": null,
+          "method_name": "BM25 (Single element)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table10-rq3-generation-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 10 辅轨 · RQ3 固定生成器回答准确率（gemini-3.8-flash / gpt-5.6-luna 裁判）",
+        "en": "Table 10 Secondary · RQ3 Controlled Generation Accuracy (fixed gemini-3.8-flash)"
+      },
+      "task": "Downstream answer generation accuracy across retrieved evidence conditions, no-evidence control, and reference-support oracle under fixed gemini-3.8-flash.",
+      "split": "All 1,559 QA pairs (Table 10; deterministic T/F + gpt-5.6-luna semantic judge)",
+      "protocol_version": "arXiv:2612.38955v1 · Table 10 (fixed gemini-3.8-flash generator, gpt-5.6-luna judge)",
+      "metric": {
+        "id": "llm-judge-accuracy",
+        "family": "accuracy",
+        "label": "LLM-as-a-Judge Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "dl-rq3-oracle",
+          "method": "Reference-support oracle",
+          "model": "Gemini 3.8 Flash",
+          "score": 92.82,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 10",
+          "conditions": "Oracle control; SupSCov 1.0000",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Reference-support oracle",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-rq3-page-image",
+          "method": "Direct page image (ColQwen2)",
+          "model": "Gemini 3.8 Flash",
+          "score": 87.24,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 10",
+          "conditions": "SupSCov 0.8267",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Direct page image (ColQwen2)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-rq3-dense-stream",
+          "method": "Dense element stream (Qwen3 Dense)",
+          "model": "Gemini 3.8 Flash",
+          "score": 82.23,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 10",
+          "conditions": "SupSCov 0.7884",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Dense element stream (Qwen3 Dense)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-rq3-dense-hier",
+          "method": "Dense hierarchical overlap (Qwen3 Dense)",
+          "model": "Gemini 3.8 Flash",
+          "score": 81.85,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 10",
+          "conditions": "SupSCov 0.7686",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Dense hierarchical overlap (Qwen3 Dense)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-rq3-mm-hier",
+          "method": "Multimodal hierarchical (Qwen3-VL)",
+          "model": "Gemini 3.8 Flash",
+          "score": 81.01,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 10",
+          "conditions": "SupSCov 0.7516",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Multimodal hierarchical (Qwen3-VL)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-rq3-bm25-stream",
+          "method": "Lexical element stream (BM25)",
+          "model": "Gemini 3.8 Flash",
+          "score": 74.86,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 10",
+          "conditions": "SupSCov 0.6753",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Lexical element stream (BM25)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dl-rq3-no-evidence",
+          "method": "No evidence (question only)",
+          "model": "Gemini 3.8 Flash",
+          "score": 22.19,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.38955v1",
+          "source_locator": "Table 10",
+          "conditions": "Generator-only parametric control; SupSCov 0.0000",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "No evidence (question only)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

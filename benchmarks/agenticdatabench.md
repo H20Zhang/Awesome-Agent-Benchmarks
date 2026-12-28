@@ -26,7 +26,7 @@
   <img alt="AgenticDataBench 主轨道成绩对比图（TestSet accuracy）" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
 </picture>
 
-<sub>TestSet accuracy (%) · 41 条已记录结果 · 5 个骨干模型 · 已记录最佳：48.29%（AiWork / GLM-5.3-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agenticdatabench.json)</sub>
+<sub>TestSet accuracy (%) · 69 条已记录结果 · 5 个骨干模型 · 已记录最佳：45.71%（AiWork / GLM-5.3-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/agenticdatabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

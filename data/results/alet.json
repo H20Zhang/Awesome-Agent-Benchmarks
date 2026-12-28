@@ -1,0 +1,360 @@
+{
+  "benchmark_id": "alet",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 ALET 原文表 2（100 段多轮土耳其语对话、17 组 TFCL 核心配置）：主轨为排除 192 个简单停止位后的 298 个动作决策位准确率 Decision（%）；辅轨为 26 段难对话 72 个决策位准确率 Hard（%）。注：TFCL 配置间推理模式、量化精度与生成上限存在差异。",
+    "en": "Extracted from ALET Table 2 (100 multi-turn Turkish dialogues, 17 core TFCL configurations): primary track records Decision accuracy (%) over 298 non-stop action positions; secondary track records Hard accuracy (%) over 26 hard dialogues (72 decisions). Note that reasoning modes, precisions, and token caps vary across TFCL configs."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-tfcl-decision-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 土耳其语多轮动作决策准确率 Decision（%，298 位）",
+        "en": "Table 2 Primary · Turkish Multi-Turn Decision Accuracy (%, 298 positions)"
+      },
+      "task": "Offline fixed-prefix exact-match tool calling and abstention decisions across 100 multi-turn Turkish dialogues.",
+      "split": "100 active Turkish dialogues, 298 Decision positions excluding 192 post-result stops (Table 2, 17 TFCL configs)",
+      "protocol_version": "arXiv:2612.39880v1 · Table 2 (TFCL fixed-prefix exact match, Decision %)",
+      "metric": {
+        "id": "decision-accuracy",
+        "family": "accuracy",
+        "label": "Decision Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：ALET（Turkish Function Calling Leaderboard, TFCL）17 组核心配置在 100 段多轮土耳其语对话（11 领域、490 个助手位）上的离线固定前缀精确匹配结果，主指标为排除 192 个简单工具后停止位后的 Decision 准确率（298 个动作决策位，%），并列展示 Main（240 个中/难决策位）、Full（全部 490 位）与 Hard（26 段难对话 72 个决策位）准确率（%）。",
+        "en": "Table 2: ALET (Turkish Function Calling Leaderboard, TFCL) 17 core configurations evaluated via fixed-prefix offline exact-match replay across 100 multi-turn Turkish dialogues (11 domains, 490 assistant positions), reporting primary Decision accuracy (298 action positions excluding 192 trivial post-result stops, %) alongside Main (240 medium/hard), Full (all 490), and Hard (26 hard dialogues, 72 decisions) accuracy (%)."
+      },
+      "entries": [
+        {
+          "id": "alet-gemma4-26b-on",
+          "method": "Reasoning On · BF16 · cap 8192",
+          "model": "Gemma 4 26B",
+          "score": 90.94,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [87.3, 94.2], Main 88.75%, Full 92.86%, Hard 68.06%, Perfect 56/80",
+          "model_id": "gemma-4-26b",
+          "method_name": "Reasoning On · BF16 · cap 8192",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-nemotron35-vl",
+          "method": "Reasoning On · FP4 · cap 4096",
+          "model": "Nemotron-3.5-Super-VL",
+          "score": 89.93,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [86.0, 93.4], Main 87.50%, Full 91.63%, Hard 68.06%, Perfect 52/80",
+          "model_id": "nemotron-3-5-super-vl",
+          "method_name": "Reasoning On · FP4 · cap 4096",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-mimo-v26-pro",
+          "method": "Reasoning On · FP8 · cap 4096",
+          "model": "MiMo-V2.6-Pro",
+          "score": 89.26,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [85.2, 92.8], Main 86.67%, Full 91.43%, Hard 72.22%, Perfect 51/80",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "Reasoning On · FP8 · cap 4096",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-muse-glimmer-15",
+          "method": "Reasoning On · BF16 · cap 8192",
+          "model": "Muse-Glimmer-1.5-30B",
+          "score": 87.92,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [83.3, 91.8], Main 85.42%, Full 91.02%, Hard 70.83%, Perfect 49/80",
+          "model_id": "muse-glimmer-1-5-30b",
+          "method_name": "Reasoning On · BF16 · cap 8192",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-qwen35-27b",
+          "method": "Reasoning Off · BF16 · cap 1024",
+          "model": "Qwen3.5-27B",
+          "score": 87.92,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [83.6, 91.7], Main 85.00%, Full 91.84%, Hard 66.67%, Perfect 47/80",
+          "model_id": "qwen3-5-27b",
+          "method_name": "Reasoning Off · BF16 · cap 1024",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-gpt56-terra",
+          "method": "Reasoning Low · cap 8000",
+          "model": "GPT-5.6 Terra",
+          "score": 87.92,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [83.8, 91.6], Main 85.00%, Full 91.43%, Hard 63.89%, Perfect 47/80",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Reasoning Low · cap 8000",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-gemma4-31b-turbo",
+          "method": "Reasoning Off · FP4 turbo · cap 4096",
+          "model": "Gemma 4 31B",
+          "score": 87.58,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [83.3, 91.4], Main 84.58%, Full 92.04%, Hard 65.28%, Perfect 47/80",
+          "model_id": "gemma-4-31b",
+          "method_name": "Reasoning Off · FP4 turbo · cap 4096",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-gemma4-31b-bf16",
+          "method": "Reasoning Off · BF16 · cap 1024",
+          "model": "Gemma 4 31B",
+          "score": 87.58,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [83.1, 91.5], Main 84.58%, Full 92.04%, Hard 62.50%, Perfect 48/80",
+          "model_id": "gemma-4-31b",
+          "method_name": "Reasoning Off · BF16 · cap 1024",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-qwen38-27b",
+          "method": "Reasoning Off · BF16 · cap 1024",
+          "model": "Qwen3.8-27B",
+          "score": 87.58,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [83.2, 91.4], Main 84.58%, Full 91.02%, Hard 66.67%, Perfect 47/80",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Reasoning Off · BF16 · cap 1024",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-magibu-melez",
+          "method": "Reasoning On · W4A16 · cap 8192",
+          "model": "MAGİBU Melez",
+          "score": 85.91,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [81.1, 90.2], Main 82.50%, Full 89.59%, Hard 59.72%, Perfect 43/80",
+          "model_id": "magibu-melez",
+          "method_name": "Reasoning On · W4A16 · cap 8192",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-inkling2-mini",
+          "method": "Reasoning On · NVFP4 · cap 8192",
+          "model": "Inkling 2 Mini",
+          "score": 85.57,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [81.3, 89.5], Main 82.50%, Full 88.78%, Hard 68.06%, Perfect 42/80",
+          "model_id": "inkling-2-mini",
+          "method_name": "Reasoning On · NVFP4 · cap 8192",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-gemma4-26b-off",
+          "method": "Reasoning Off · BF16 · cap 1024",
+          "model": "Gemma 4 26B",
+          "score": 84.56,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [79.2, 89.3], Main 80.83%, Full 90.20%, Hard 55.56%, Perfect 43/80",
+          "model_id": "gemma-4-26b",
+          "method_name": "Reasoning Off · BF16 · cap 1024",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-qwen35-9b",
+          "method": "Reasoning Off · BF16 · cap 1024",
+          "model": "Qwen3.5-9B",
+          "score": 83.89,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [79.1, 88.2], Main 80.00%, Full 88.78%, Hard 62.50%, Perfect 37/80",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Reasoning Off · BF16 · cap 1024",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-ds41-flash",
+          "method": "Reasoning On · FP8 · cap 4096",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 82.89,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [77.5, 87.5], Main 80.83%, Full 84.69%, Hard 68.06%, Perfect 41/80",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Reasoning On · FP8 · cap 4096",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-qwen35-2b",
+          "method": "Reasoning Off · BF16 · cap 1024",
+          "model": "Qwen3.5-2B",
+          "score": 66.78,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [60.2, 72.9], Main 62.08%, Full 76.94%, Hard 50.00%, Perfect 19/80",
+          "model_id": "qwen3-5-2b",
+          "method_name": "Reasoning Off · BF16 · cap 1024",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-gemma4-e4b",
+          "method": "Reasoning Off · BF16 · cap 1024",
+          "model": "Gemma 4 E4B",
+          "score": 66.44,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [61.5, 71.3], Main 61.25%, Full 78.57%, Hard 50.00%, Perfect 13/80",
+          "model_id": "gemma-4-e4b",
+          "method_name": "Reasoning Off · BF16 · cap 1024",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-qwen35-08b",
+          "method": "Reasoning Off · BF16 · cap 1024 (pilot screener)",
+          "model": "Qwen3.5-0.8B",
+          "score": 51.34,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [44.4, 57.8], Main 47.50%, Full 67.35%, Hard 31.94%, Perfect 9/80; pilot-screened model",
+          "model_id": "qwen3-5-0-8b",
+          "method_name": "Reasoning Off · BF16 · cap 1024 (pilot screener)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-tfcl-hard-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 难对话子集准确率 Hard（%，26 对话 72 决策位）",
+        "en": "Table 2 Secondary · Hard Dialogue Subset Accuracy (%, 26 dialogues, 72 decisions)"
+      },
+      "task": "Decision accuracy on the 26 hardest multi-turn Turkish dialogues (72 action positions).",
+      "split": "26 Hard dialogues (72 decision positions; Table 2)",
+      "protocol_version": "arXiv:2612.39880v1 · Table 2 (Hard %)",
+      "metric": {
+        "id": "hard-decision-accuracy",
+        "family": "accuracy",
+        "label": "Hard Decision Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "alet-h-mimo-v26-pro",
+          "method": "Reasoning On · FP8 · cap 4096",
+          "model": "MiMo-V2.6-Pro",
+          "score": 72.22,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "model_id": "mimo-v2-6-pro",
+          "method_name": "Reasoning On · FP8 · cap 4096",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-h-muse-glimmer-15",
+          "method": "Reasoning On · BF16 · cap 8192",
+          "model": "Muse-Glimmer-1.5-30B",
+          "score": 70.83,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "model_id": "muse-glimmer-1-5-30b",
+          "method_name": "Reasoning On · BF16 · cap 8192",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-h-gemma4-26b-on",
+          "method": "Reasoning On · BF16 · cap 8192",
+          "model": "Gemma 4 26B",
+          "score": 68.06,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "model_id": "gemma-4-26b",
+          "method_name": "Reasoning On · BF16 · cap 8192",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-h-nemotron35-vl",
+          "method": "Reasoning On · FP4 · cap 4096",
+          "model": "Nemotron-3.5-Super-VL",
+          "score": 68.06,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "model_id": "nemotron-3-5-super-vl",
+          "method_name": "Reasoning On · FP4 · cap 4096",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-h-inkling2-mini",
+          "method": "Reasoning On · NVFP4 · cap 8192",
+          "model": "Inkling 2 Mini",
+          "score": 68.06,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "model_id": "inkling-2-mini",
+          "method_name": "Reasoning On · NVFP4 · cap 8192",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "alet-h-ds41-flash",
+          "method": "Reasoning On · FP8 · cap 4096",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 68.06,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39880v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Reasoning On · FP8 · cap 4096",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

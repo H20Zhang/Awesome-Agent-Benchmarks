@@ -18,7 +18,7 @@
 | **Core Focus** | Live-web multimodal browser agent benchmark of 643 real-world non-login tasks across 15 popular websites (Amazon, Booking, GitHub, Google Flights/Maps, ArXiv, etc.), introducing Set-of-Marks live browsing and GPT-4V trajectory auto-evaluation. |
 | **Evaluation Facets** | `Web action execution` · `Visual grounding and element localization` · `Dynamic UI and safety robustness` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `LLM judge` · `Human evaluation` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.13919) · [💻 Code](https://github.com/MinorJerry/WebVoyager) · [📊 Results JSON](../data/results/webvoyager.json) · [📚 Citations: 593](https://www.semanticscholar.org/paper/19261c6ad20c6c1e5585a8afcb88196173cbc8a6) |
-| **Related Benchmarks** | [Online-Mind2Web](online-mind2web.en.md) · [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [IGG](igg.en.md) · [VisualWebArena](visualwebarena.en.md) |
+| **Related Benchmarks** | [Online-Mind2Web](online-mind2web.en.md) · [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [IGG](igg.en.md) · [QuickGameBench](quickgamebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="WebVoyager primary-track score comparison chart (Human-Evaluated SR (%))" src="../assets/charts/webvoyager-light.svg" width="100%" />
 </picture>
 
-<sub>Human-Evaluated SR (%) · 7 recorded entries · 4 backbone models · Best recorded: 59.1% (WebVoyager (Multimodal SoM) / GPT-4V) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/webvoyager.json)</sub>
+<sub>Human-Evaluated SR (%) · 8 recorded entries · 5 backbone models · Best recorded: 73.1% (Agent-E (Hierarchical DOM Distillation) / GPT-4-Turbo) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/webvoyager.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

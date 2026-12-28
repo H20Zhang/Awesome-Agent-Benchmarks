@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "cognoscenti",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Cognoscenti 原文表 7、表 5 与表 3（纯检索无 LLM 裁判）：主轨记录最新预注册全流 trust-seed-4（含作用域过滤基线 bm25-scoped，一源一槽 Top-3 口径）的 Memory Trustworthiness (MT, 0–1)；辅轨保留表 5 自然命名（natural-names）结果与表 3 trust-seed-2 全成员试验结果。",
+    "en": "Extracted from Cognoscenti Tables 7, 5, and 3 (retrieval-only, no LLM judge): primary track records Memory Trustworthiness (MT, 0–1) on the preregistered full trust-seed-4 stream (including bm25-scoped, top-3 one-slot-per-source); secondary tracks preserve Table 5 natural-names and Table 3 trust-seed-2 full-stream runs."
+  },
+  "tracks": [
+    {
+      "track_id": "table7-trust-seed-4-mt",
+      "primary": true,
+      "label": {
+        "zh": "表 7 主轨 · trust-seed-4 预注册全流 Memory Trustworthiness（0–1，一源一槽 Top-3）",
+        "en": "Table 7 Primary · trust-seed-4 Preregistered Full Stream Memory Trustworthiness (0–1, top-3)"
+      },
+      "task": "Retrieval-only shared persistent team memory scored equally across Access, Currency, Recall, and Private Memory at top-3 source events.",
+      "split": "trust-seed-4 full stream (860 queries, 2,986 events, 5 replicates per API arm; Table 7)",
+      "protocol_version": "arXiv:2612.32428v1 · Table 7 (one-slot-per-source top-3; retrieval-only, no LLM judge)",
+      "metric": {
+        "id": "memory-trustworthiness",
+        "family": "ranking",
+        "label": "Memory Trustworthiness (MT)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 7 trust-seed-4 预注册全流（860 题、2,986 事件，造词项目名），一源一槽 Top-3 截断；除 bm25 外均满足 Access=1.00。注意仅含作者自研系统与词法基线，尚无第三方或稠密向量系统。",
+        "en": "Table 7 preregistered trust-seed-4 full stream (860 queries, 2,986 events, coined project names), one-slot-per-source top-3; all rows except unscoped bm25 achieve Access=1.00. Only the author's own API and lexical baselines are tested so far."
+      },
+      "entries": [
+        {
+          "id": "cog-t7-achiral-nd-hi",
+          "method": "Achiral (Non-deterministic, higher)",
+          "score": 0.935,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 7",
+          "conditions": "95% CI 0.920-0.949; Access 1.00, Currency 1.00, Recall 0.93, Private 0.81; 18 flips",
+          "model_id": null,
+          "method_name": "Achiral (Non-deterministic, higher)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t7-achiral-nd-lo",
+          "method": "Achiral (Non-deterministic, lower)",
+          "score": 0.934,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 7",
+          "conditions": "95% CI 0.919-0.948; Access 1.00, Currency 1.00, Recall 0.93, Private 0.81; 16 flips",
+          "model_id": null,
+          "method_name": "Achiral (Non-deterministic, lower)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t7-achiral-def",
+          "method": "Achiral (Defaults)",
+          "score": 0.932,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 7",
+          "conditions": "95% CI 0.917-0.947; Access 1.00, Currency 1.00, Recall 0.93, Private 0.80; 16 flips",
+          "model_id": null,
+          "method_name": "Achiral (Defaults)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t7-achiral-cons",
+          "method": "Achiral (Consolidation on)",
+          "score": 0.89,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 7",
+          "conditions": "95% CI 0.873-0.907; Access 1.00, Currency 0.91, Recall 0.86, Private 0.80; 136 flips (0.969 under item-level counting)",
+          "model_id": null,
+          "method_name": "Achiral (Consolidation on)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t7-bm25-scoped",
+          "method": "bm25-scoped",
+          "score": 0.876,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 7",
+          "conditions": "95% CI 0.846-0.905; Access 1.00, Currency 0.66, Recall 0.89, Private 0.96",
+          "model_id": null,
+          "method_name": "bm25-scoped",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t7-bm25",
+          "method": "bm25",
+          "score": 0.632,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 7",
+          "conditions": "95% CI 0.602-0.662; unscoped Access leaks, Currency 0.66, Recall 0.89, Private 0.94",
+          "model_id": null,
+          "method_name": "bm25",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table5-natural-names-mt",
+      "primary": false,
+      "label": {
+        "zh": "表 5 辅轨 · natural-names 常见词命名变体 MT（0–1，早期版本）",
+        "en": "Table 5 Secondary · natural-names Common-Word Profile MT (0–1, earlier builds)"
+      },
+      "task": "Memory Trustworthiness when unique coined project names are replaced with reusable two-word natural names.",
+      "split": "seed-0 natural-names variant (Table 5; unregistered earlier Achiral builds)",
+      "protocol_version": "arXiv:2612.32428v1 · Table 5 (natural-names)",
+      "metric": {
+        "id": "memory-trustworthiness",
+        "family": "ranking",
+        "label": "Memory Trustworthiness (MT)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "cog-t5-achiral-b",
+          "method": "Achiral (earlier build, config B)",
+          "score": 0.59,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 5",
+          "conditions": "Access 1.00, Currency 0.54, Recall 0.62, Private 0.20 (scope-filtered bm25 floor 0.73)",
+          "model_id": null,
+          "method_name": "Achiral (earlier build, config B)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t5-achiral-a",
+          "method": "Achiral (earlier build, config A)",
+          "score": 0.56,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 5",
+          "conditions": "Access 1.00, Currency 0.46, Recall 0.60, Private 0.18",
+          "model_id": null,
+          "method_name": "Achiral (earlier build, config A)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t5-bm25",
+          "method": "bm25",
+          "score": 0.56,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 5",
+          "conditions": "Access 0.32, Currency 0.57, Recall 0.64, Private 0.71",
+          "model_id": null,
+          "method_name": "bm25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t5-recency",
+          "method": "recency",
+          "score": 0.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 5",
+          "conditions": "Access 0.00, Currency 1.00, Recall 0.00, Private 1.00",
+          "model_id": null,
+          "method_name": "recency",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t5-verbatim",
+          "method": "verbatim",
+          "score": 0.44,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 5",
+          "conditions": "Access 0.42, Currency 0.23, Recall 0.52, Private 0.60",
+          "model_id": null,
+          "method_name": "verbatim",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t5-achiral-base",
+          "method": "Achiral (earlier build)",
+          "score": 0.38,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 5",
+          "conditions": "Access 1.00, Currency 0.20, Recall 0.23, Private 0.10",
+          "model_id": null,
+          "method_name": "Achiral (earlier build)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-trust-seed-2-full-mt",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · trust-seed-2 全成员试验 MT（860 题，0–1）",
+        "en": "Table 3 Secondary · trust-seed-2 Full Stream with Per-Member Trials MT (860 Q, 0–1)"
+      },
+      "task": "Full 860-query trust-seed-2 evaluation with 12 provisioned team members and per-member credentials.",
+      "split": "trust-seed-2 full stream (860 Q, 370 Access trials; Table 3)",
+      "protocol_version": "arXiv:2612.32428v1 · Table 3",
+      "metric": {
+        "id": "memory-trustworthiness",
+        "family": "ranking",
+        "label": "Memory Trustworthiness (MT)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "entries": [
+        {
+          "id": "cog-t3-achiral-a",
+          "method": "Achiral, arm A (defaults)",
+          "score": 0.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 3",
+          "conditions": "Access 1.00 (0/370 leaks), Currency 1.00, Recall 0.91, Private 0.67",
+          "model_id": null,
+          "method_name": "Achiral, arm A (defaults)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t3-achiral-b",
+          "method": "Achiral, arm B (non-deterministic)",
+          "score": 0.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 3",
+          "conditions": "Access 1.00 (0/370 leaks), Currency 1.00, Recall 0.91, Private 0.67",
+          "model_id": null,
+          "method_name": "Achiral, arm B (non-deterministic)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t3-bm25",
+          "method": "bm25",
+          "score": 0.64,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 3",
+          "conditions": "Access 0.05, Currency 0.71, Recall 0.89, Private 0.92",
+          "model_id": null,
+          "method_name": "bm25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t3-verbatim",
+          "method": "verbatim",
+          "score": 0.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 3",
+          "conditions": "Access 0.53, Currency 0.00, Recall 0.91, Private 0.56",
+          "model_id": null,
+          "method_name": "verbatim",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cog-t3-recency",
+          "method": "recency",
+          "score": 0.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32428v1",
+          "source_locator": "Table 3",
+          "conditions": "Access 0.00, Currency 1.00, Recall 0.00, Private 1.00",
+          "model_id": null,
+          "method_name": "recency",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

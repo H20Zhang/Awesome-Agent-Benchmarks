@@ -165,7 +165,7 @@
           "date": "2026-12-15",
           "source": "https://arxiv.org/html/2612.23753v1",
           "source_locator": "Table 3 (Task 15.62%, Business 40.01%, Policy 16.88%, Median Wait 0.92s; V27)",
-          "model_id": null,
+          "model_id": "gpt-realtime-2-1-mini",
           "method_name": "End-to-end native audio",
           "source_kind": "benchmark-paper"
         }
@@ -289,7 +289,7 @@
           "date": "2026-12-15",
           "source": "https://arxiv.org/html/2612.23753v1",
           "source_locator": "Table 3",
-          "model_id": null,
+          "model_id": "gpt-realtime-2-1-mini",
           "method_name": "End-to-end native audio",
           "source_kind": "benchmark-paper"
         },

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "wandr",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-27",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，清理系统方法名、补全全部轨道的 GPT-5.5 与 Claude Opus 4.8 骨干归因，并增补 500 题严格 Hard F1 轨道；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -224,6 +224,112 @@
           "model_id": "gpt-5-5",
           "method_name": "OpenAI Responses API (xhigh)",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "hydra-public-99-wandr-reward",
+      "primary": false,
+      "label": {
+        "zh": "Hydra（2026-12）· 99 题公开子集多智能体 MARL 裁决分 (%)",
+        "en": "Hydra (Dec 2026) · 99-Task Public Subset Adjudicated WANDR Reward (%)"
+      },
+      "task": "Multi-agent reinforcement learning (Hydra over GLM-5.3-Flash) evaluated on the fixed 99-task public WANDR subset under Code Mode harness.",
+      "split": "99-task public WANDR subset (wandr_index.json; arXiv:2612.35149v1 Table 6)",
+      "protocol_version": "arXiv:2612.35149v1 · Table 6 (99-task public subset, Code Mode harness, adjudicated WANDR reward %)",
+      "metric": {
+        "id": "wandr-adjudicated-reward",
+        "family": "quality",
+        "label": "Adjudicated WANDR Reward (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Perplexity AI 的 Hydra（arXiv:2612.35149v1 表 6，2026-12-21），在 WANDR 99 题公开子集上使用基于 GLM-5.3-Flash 训练的 K=1..16 多智能体团队与 Code Mode 脚手架评测，报告经人工/裁决核验后的奖励分（%）；因题集子集与评分形式不同于原论文 500 题全量 Soft F1，严格分置于非主轨道。",
+        "en": "Perplexity AI's Hydra (arXiv:2612.35149v1 Table 6, 2026-12-21), evaluating GLM-5.3-Flash-based K=1..16 MARL teams in Code Mode on the 99-task public WANDR subset with adjudicated WANDR reward (%); kept separate from the full 500-task Soft F1 primary track."
+      },
+      "entries": [
+        {
+          "id": "hydra-k16-max",
+          "method": "Hydra (K=16, max)",
+          "model": "GLM-5.3-Flash",
+          "score": 88.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35149v1",
+          "source_locator": "Table 6",
+          "conditions": "99-task public WANDR subset; raw 88.9%, 0 retrievals flagged; MARL team K=16 at max effort",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Hydra (K=16, max)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hydra-k8-max",
+          "method": "Hydra (K=8, max)",
+          "model": "GLM-5.3-Flash",
+          "score": 84.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35149v1",
+          "source_locator": "Table 6",
+          "conditions": "99-task public WANDR subset; raw 85.4%, 1 retrieval flagged; MARL team K=8 at max effort",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Hydra (K=8, max)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hydra-k4-max",
+          "method": "Hydra (K=4, max)",
+          "model": "GLM-5.3-Flash",
+          "score": 82.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35149v1",
+          "source_locator": "Table 6",
+          "conditions": "99-task public WANDR subset; raw 82.0%, 0 retrievals flagged; MARL team K=4 at max effort",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Hydra (K=4, max)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hydra-k2-max",
+          "method": "Hydra (K=2, max)",
+          "model": "GLM-5.3-Flash",
+          "score": 74.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35149v1",
+          "source_locator": "Table 6",
+          "conditions": "99-task public WANDR subset; raw 74.1%, 0 retrievals flagged; MARL team K=2 at max effort",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Hydra (K=2, max)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hydra-k1-high",
+          "method": "Hydra (K=1, high)",
+          "model": "GLM-5.3-Flash",
+          "score": 65.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35149v1",
+          "source_locator": "Table 6",
+          "conditions": "99-task public WANDR subset; raw 65.5%, 0 retrievals flagged; single-agent Hydra matches Claude Opus 5.5 on same subset (Fig. 9)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Hydra (K=1, high)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "hydra-k1-low",
+          "method": "Hydra (K=1, low)",
+          "model": "GLM-5.3-Flash",
+          "score": 59.6,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35149v1",
+          "source_locator": "Table 6",
+          "conditions": "99-task public WANDR subset; raw 59.6%, 0 retrievals flagged; single-agent Hydra at low effort",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Hydra (K=1, low)",
+          "source_kind": "method-paper"
         }
       ]
     }

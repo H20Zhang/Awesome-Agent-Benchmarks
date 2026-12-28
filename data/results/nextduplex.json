@@ -1,0 +1,249 @@
+{
+  "benchmark_id": "nextduplex",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 NextDuplex 原文表 4 与附录表 A5–A6：主轨为 Tier P3 交互式三视角沙盒（120 剧集，1.5 s SLA）的确定性四门禁联合通过率（4-Gate Pass %）；辅轨为表 4 的 Tier P2 工具与知识库落地（100 探针）工具调用准确率（%）。",
+    "en": "Extracted from NextDuplex Table 4 and Appendix Tables A5–A6: primary track records Tier P3 interactive sandbox deterministic 4-Gate Pass (%) over 120 episodes under the 1.5 s SLA; secondary track records Table 4 Tier P2 Tool & KB Grounding tool accuracy (%) over 100 probes."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-p3-four-gate-pass",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · Tier P3 交互式电话沙盒四门禁通过率（120 剧集，1.5 s SLA）",
+        "en": "Table 4 Primary · Tier P3 Interactive Telephony Sandbox 4-Gate Pass (120 episodes, 1.5 s SLA)"
+      },
+      "task": "Multi-turn Mandarin narrowband full-duplex contact-center episodes requiring state accuracy, safety compliance, <=1.5 s streaming latency, and speech quality across 8 tools.",
+      "split": "Tier P3 Interactive Sandbox (120 episodes = 5 industries x 6 archetypes x 4 stress variants; Oracle 100%; Table 4 & Table A6)",
+      "protocol_version": "arXiv:2612.39541v1 · Table 4 / Table A6 (1.5 s SLA, 4-Gate Pass = State ^ Safety ^ Stream ^ Speech)",
+      "metric": {
+        "id": "four-gate-pass-rate",
+        "family": "pass-rate",
+        "label": "4-Gate Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4 与表 A6：NextDuplex Tier P3 交互式三视角电话沙盒（120 段多轮中文 8 kHz 窄带语音剧集，跨 5 行业 × 6 原型 × 4 压力变体，8 个统一业务工具，1.5 s SLA，Oracle 120/120），评估 7 套支持工具调用的语音代理系统，报告四门禁联合通过率（4-Gate Pass % = 状态 ∧ 安全 ∧ 流式 ≤1.5 s ∧ 语音）、状态门禁、安全门禁、流式门禁、MOS 与 P50 TTFA（s）。",
+        "en": "Table 4 and Table A6: NextDuplex Tier P3 interactive three-view telephony sandbox (120 multi-turn Mandarin 8 kHz narrowband episodes across 5 industries × 6 archetypes × 4 stress variants, 8 unified tools, 1.5 s SLA, 120/120 oracle), evaluating 7 tool-enabled voice agent systems on deterministic 4-Gate Pass (%), State (%), Safety (%), Stream ≤1.5 s (%), MOS, and P50 TTFA (s)."
+      },
+      "entries": [
+        {
+          "id": "nd-p3-zhivita-pro",
+          "method": "ZhiVita-Pro (Full-Duplex)",
+          "model": "ZhiVita-Pro",
+          "score": 60.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4 & Table A6",
+          "conditions": "73/120; State 61.7%, Safety 100.0%, Stream 100.0%, MOS 2.97, P50 TTFA 1.07 s",
+          "model_id": "zhivita-pro",
+          "method_name": "Full-Duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p3-zhivita-flash",
+          "method": "ZhiVita-Flash (Full-Duplex)",
+          "model": "ZhiVita-Flash",
+          "score": 52.5,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4 & Table A6",
+          "conditions": "63/120; State 53.3%, Safety 98.3%, Stream 99.2%, MOS 2.99, P50 TTFA 0.99 s",
+          "model_id": "zhivita-flash",
+          "method_name": "Full-Duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p3-qwen38-flash-rt",
+          "method": "End-to-End Speech",
+          "model": "Qwen3.8-Flash-RT",
+          "score": 39.2,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4 & Table A6",
+          "conditions": "47/120; State 57.5%, Safety 99.2%, Stream 60.8%, MOS 2.68, P50 TTFA 1.31 s",
+          "model_id": "qwen3-8-flash-rt",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p3-qwen35-omni-rt",
+          "method": "End-to-End Speech",
+          "model": "Qwen3.5-Omni-RT",
+          "score": 36.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4 & Table A6",
+          "conditions": "44/120; State 48.3%, Safety 100.0%, Stream 75.0%, MOS 2.77, P50 TTFA 1.11 s",
+          "model_id": "qwen3-5-omni-rt",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p3-qwenaudio31-rt",
+          "method": "End-to-End Speech",
+          "model": "Qwen-Audio-3.1-Flash-RT",
+          "score": 26.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4 & Table A6",
+          "conditions": "32/120; State 67.5%, Safety 100.0%, Stream 45.8%, MOS 2.80, P50 TTFA 1.58 s",
+          "model_id": "qwen-audio-3-1-flash-rt",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p3-gpt-rt-21",
+          "method": "End-to-End Speech",
+          "model": "GPT-RT-2.1",
+          "score": 25.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4 & Table A6",
+          "conditions": "31/120; State 32.5%, Safety 99.2%, Stream 81.7%, MOS 2.99, P50 TTFA 0.95 s",
+          "model_id": "gpt-rt-2-1",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p3-pipecat-qwenplus",
+          "method": "Pipecat Cascaded Streaming",
+          "model": "Qwen-Plus",
+          "score": 0.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4 & Table A6",
+          "conditions": "1/120; State 57.5%, Safety 100.0%, Stream 8.3%, MOS 2.86, P50 TTFA 3.31 s",
+          "model_id": "qwen-plus",
+          "method_name": "Pipecat Cascaded Streaming",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-p2-tool-grounding-acc",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · Tier P2 窄带音频工具与知识库落地准确率（100 探针）",
+        "en": "Table 4 Secondary · Tier P2 Narrowband Audio Tool & KB Grounding Accuracy (100 probes)"
+      },
+      "task": "Tool calling accuracy over 100 controlled narrowband audio replay probes (50 clean / 50 15 dB noisy).",
+      "split": "Tier P2 Tool & KB Grounding (100 probes; Table 4)",
+      "protocol_version": "arXiv:2612.39541v1 · Table 4 (Tier P2 Tool & KB Grounding)",
+      "metric": {
+        "id": "tool-accuracy",
+        "family": "accuracy",
+        "label": "Tool Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "nd-p2-zhivita-pro",
+          "method": "ZhiVita-Pro (Full-Duplex)",
+          "model": "ZhiVita-Pro",
+          "score": 96.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4",
+          "conditions": "KB Fact 87.1%, TTFA 0.96 s",
+          "model_id": "zhivita-pro",
+          "method_name": "Full-Duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p2-zhivita-flash",
+          "method": "ZhiVita-Flash (Full-Duplex)",
+          "model": "ZhiVita-Flash",
+          "score": 94.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4",
+          "conditions": "KB Fact 87.1%, TTFA 0.80 s",
+          "model_id": "zhivita-flash",
+          "method_name": "Full-Duplex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p2-qwen35-omni-rt",
+          "method": "End-to-End Speech",
+          "model": "Qwen3.5-Omni-RT",
+          "score": 90.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4",
+          "conditions": "KB Fact 90.4%, TTFA 1.46 s",
+          "model_id": "qwen3-5-omni-rt",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p2-qwenaudio31-rt",
+          "method": "End-to-End Speech",
+          "model": "Qwen-Audio-3.1-Flash-RT",
+          "score": 87.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4",
+          "conditions": "KB Fact 92.5%, TTFA 2.36 s",
+          "model_id": "qwen-audio-3-1-flash-rt",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p2-qwen38-flash-rt",
+          "method": "End-to-End Speech",
+          "model": "Qwen3.8-Flash-RT",
+          "score": 81.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4",
+          "conditions": "KB Fact 92.1%, TTFA 1.42 s",
+          "model_id": "qwen3-8-flash-rt",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p2-gpt-rt-21",
+          "method": "End-to-End Speech",
+          "model": "GPT-RT-2.1",
+          "score": 81.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4",
+          "conditions": "KB Fact 79.6%, TTFA 0.93 s",
+          "model_id": "gpt-rt-2-1",
+          "method_name": "End-to-End Speech",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "nd-p2-pipecat-qwenplus",
+          "method": "Pipecat Cascaded Streaming",
+          "model": "Qwen-Plus",
+          "score": 79.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39541v1",
+          "source_locator": "Table 4",
+          "conditions": "KB Fact 90.8%, TTFA 2.92 s",
+          "model_id": "qwen-plus",
+          "method_name": "Pipecat Cascaded Streaming",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

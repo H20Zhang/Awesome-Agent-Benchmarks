@@ -1,14 +1,14 @@
 {
   "benchmark_id": "thinkingbox",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-23",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "提取自 Thinkingbox 原文表 4（507 题 × N=20 微平均 pass@1）与表 11（严格 20/20 可靠性 pass^20），按指标严格分轨。",
-    "en": "Extracted verbatim from Thinkingbox Table 4 (507 tasks × N=20 micro-averaged pass@1) and Table 11 (strict 20/20 reliability pass^20), separated into distinct tracks."
+    "zh": "提取自 Thinkingbox 原文 v1 表 4/11 与 v5（arXiv:2608.19741v5，2026-10-31）表 4/15（同一 507 题 × N=20 微平均 pass@1 与严格 20/20 全通过率，GPT-5.4/GPT-5.2/DeepSeek-V4-Pro/GLM-5.1/Grok-4.3/Mistral-Large-3 锚点分数完全一致），按指标严格分轨。",
+    "en": "Extracted verbatim from Thinkingbox v1 Tables 4/11 and v5 (arXiv:2608.19741v5, 2026-10-31) Tables 4/15 (identical 507 tasks × N=20 micro-averaged pass@1 and strict 20/20 task reliability, verified by identical anchor scores across GPT-5.4, GPT-5.2, DeepSeek-V4-Pro, GLM-5.1, Grok-4.3, and Mistral-Large-3), separated into distinct tracks."
   },
   "tracks": [
     {
@@ -41,6 +41,18 @@
         "en": "o3-pro excludes 636 harness-error trials; separate from pass^20 reliability track."
       },
       "entries": [
+        {
+          "id": "tb-v5-claude-opus-5",
+          "method": "Thinkingbox Sandbox",
+          "model": "Claude Opus 5",
+          "score": 66.5,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Thinkingbox Sandbox"
+        },
         {
           "id": "tb-gpt-5-4",
           "method": "Thinkingbox Sandbox",
@@ -184,6 +196,102 @@
           "source_kind": "benchmark-paper",
           "model_id": "mistral-large-3",
           "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-v5-gpt-5-6-sol",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-5.6-sol",
+          "score": 61.91,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-v5-qwen3-8-27b-rl-full",
+          "method": "Thinkingbox Sandbox (GRPO Full-Param RL)",
+          "model": "Qwen3.8-27B",
+          "score": 60.78,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (RL fine-tuned, full-parameter)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Thinkingbox Sandbox (GRPO Full-Param RL)"
+        },
+        {
+          "id": "tb-v5-gpt-6-astra",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-6 Astra",
+          "score": 58.31,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-v5-kimi-k3",
+          "method": "Thinkingbox Sandbox",
+          "model": "Kimi-K3",
+          "score": 57.37,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-v5-qwen3-6-27b-rl-lora",
+          "method": "Thinkingbox Sandbox (GRPO LoRA RL)",
+          "model": "Qwen3.6-27B",
+          "score": 53.17,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (RL fine-tuned, LoRA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-6-27b",
+          "method_name": "Thinkingbox Sandbox (GRPO LoRA RL)"
+        },
+        {
+          "id": "tb-v5-qwen3-8-27b",
+          "method": "Thinkingbox Sandbox",
+          "model": "Qwen3.8-27B",
+          "score": 51.7,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb-v5-qwen3-5-9b-rl-lora",
+          "method": "Thinkingbox Sandbox (GRPO LoRA RL)",
+          "model": "Qwen3.5-9B",
+          "score": 13.33,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 4 (RL fine-tuned, LoRA)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Thinkingbox Sandbox (GRPO LoRA RL)"
+        },
+        {
+          "id": "tb-v5-minimax-m2-5",
+          "method": "Thinkingbox Sandbox",
+          "model": "MiniMax-M2.5",
+          "score": 0.19,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 15 (pass@1)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-5",
+          "method_name": "Thinkingbox Sandbox"
         }
       ]
     },
@@ -217,6 +325,30 @@
         "en": "Strict 20/20 reliability metric; separate from pass@1."
       },
       "entries": [
+        {
+          "id": "tb20-v5-claude-opus-5",
+          "method": "Thinkingbox Sandbox",
+          "model": "Claude Opus 5",
+          "score": 47.53,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 15 (241/507 strict 20/20 tasks; pass^20 47.53%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-v5-gpt-6-astra",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-6 Astra",
+          "score": 45.56,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 15 (231/507 strict 20/20 tasks; pass^20 46.89%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Thinkingbox Sandbox"
+        },
         {
           "id": "tb20-gpt-5-4",
           "method": "Thinkingbox Sandbox",
@@ -359,6 +491,54 @@
           "source_locator": "arXiv:2608.19741v1 · Table 11 (pass^20)",
           "source_kind": "benchmark-paper",
           "model_id": "mistral-large-3",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-v5-gpt-5-6-sol",
+          "method": "Thinkingbox Sandbox",
+          "model": "GPT-5.6-sol",
+          "score": 16.17,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 15 (82/507 strict 20/20 tasks; pass^20 22.00%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-v5-kimi-k3",
+          "method": "Thinkingbox Sandbox",
+          "model": "Kimi-K3",
+          "score": 13.41,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 15 (68/507 strict 20/20 tasks; pass^20 17.60%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-v5-qwen3-8-27b",
+          "method": "Thinkingbox Sandbox",
+          "model": "Qwen3.8-27B",
+          "score": 7.5,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 15 (38/507 strict 20/20 tasks; pass^20 10.93%)",
+          "source_kind": "benchmark-paper",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Thinkingbox Sandbox"
+        },
+        {
+          "id": "tb20-v5-minimax-m2-5",
+          "method": "Thinkingbox Sandbox",
+          "model": "MiniMax-M2.5",
+          "score": 0.0,
+          "date": "2026-10-31",
+          "source": "https://arxiv.org/html/2608.19741v5",
+          "source_locator": "arXiv:2608.19741v5 · Table 15 (0/507 strict 20/20 tasks)",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-5",
           "method_name": "Thinkingbox Sandbox"
         }
       ]

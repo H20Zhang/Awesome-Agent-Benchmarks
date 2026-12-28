@@ -1,0 +1,333 @@
+{
+  "benchmark_id": "rsi-compass",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 RSI-Compass v0.1 原文表 4（Tier 0 全 10 题原生 0–100 标度）与表 5（Tier 1 基于 GLM 5.3 Flash 的自改进）：遵循作者原生优先、不拼接未校准跨族均分的原则，主轨直接记录表 4 明确打印的逐任务第一名计数 Total Tasks #1（of 10，并列均计入），辅轨分别记录 5 个 Near-Transfer 任务的原生 0–100 标度成绩。Opus 5.5* 标注反映原文披露的评测期模型回退异常。",
+    "en": "Extracted from RSI-Compass v0.1 Table 4 (Tier 0 full 10/10 native 0–100 scores) and Table 5 (Tier 1 self-improvement on GLM 5.3 Flash): respecting the authors' native-first policy against uncalibrated cross-family composites, primary track records Table 4's printed Total Tasks #1 (of 10, ties counted for both), while secondary tracks preserve native 0–100 scores on key Near-transfer tasks. Opus 5.5* marks evaluation-time fallback disclosed in Table 4."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-tier0-tasks-first-place",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · Tier 0 跨 10 项原生研发任务获第一名次数 (#1 of 10)",
+        "en": "Table 4 Primary · Tier 0 First-Place Task Count (#1 of 10 native R&D tasks)"
+      },
+      "task": "Number of Tier 0 long-horizon R&D tasks (out of 10 across 5 coupled Model/Harness families) where each frozen system ranks #1 on native 0–100 scales.",
+      "split": "RSI-Compass v0.1 Tier 0 (all 10 tasks across 5 families, full 10/10 coverage; Table 4)",
+      "protocol_version": "arXiv:2612.18769v1 · Table 4 (Harbor 2–8h containers, native-first per-task #1 count, ties counted for both)",
+      "metric": {
+        "id": "tasks-first-place",
+        "family": "win-rate",
+        "label": "Total Tasks #1 (of 10)",
+        "unit": "tasks",
+        "direction": "higher",
+        "range": [
+          0,
+          10
+        ]
+      },
+      "conditions": {
+        "zh": "表4：RSI-Compass v0.1 Tier 0 全部 10 项长程研发任务（5 组配对 Base–Near 任务族：LLM Post-Training、JEV Model Training、Protein Modeling、Dualbrain Harness、BioAnalysis Harness；Harbor 2–8 小时容器，8 题物理隐藏测试集 + 2 题四裁判策略审计），遵循原生 0–100 标度不拼接跨族均分的原则，统计 6 套全覆盖冻结系统的逐题成绩与 Total Tasks #1 计数（并列均计入；Opus 5.5* 存在评测期回退）。",
+        "en": "Table 4: RSI-Compass v0.1 Tier 0 across all 10 long-horizon Harbor R&D tasks (5 coupled Base–Near families: LLM Post-Training, JEV Model Training, Protein Modeling, Dualbrain Harness, BioAnalysis Harness; 2–8h budgets, 8 hidden-test tracks + 2 four-judge audited tracks), reporting native 0–100 per-task scores and Total Tasks #1 count (ties counted for both; Opus 5.5* reflects disclosed fallback) without fabricating an uncalibrated composite."
+      },
+      "entries": [
+        {
+          "id": "rsic-t0-gem4neon",
+          "method": "Claude Code · Gemini 4 Neon",
+          "model": "Gemini 4 Neon",
+          "score": 6,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "AI Systems #1: 4/6, AI4S #1: 2/4; leads GradeMath 81.80, Decision20K 51.35, Mixed40K 60.17, Prot-Stab 73.30, Prot-Bind 52.83, DualBrain-Ret 56.65",
+          "model_id": "gemini-4-neon",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-t0-dsv41flash",
+          "method": "Claude Code · DeepSeek V4.1 Flash 1017",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "AI Systems #1: 0/6, AI4S #1: 2/4; ties BioHarness-Omics 88.89, leads BioHarness-DA 62.52",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code · 1017",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-t0-opus55",
+          "method": "Claude Code · Opus 5.5*",
+          "model": "Claude Opus 5.5",
+          "score": 2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "AI Systems #1: 1/6, AI4S #1: 1/4; leads DualBrain-Web 61.96, ties BioHarness-Omics 88.89 (disclosed model fallback*)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code · *",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-t0-gpt62sol",
+          "method": "Codex · GPT-6.2 Sol",
+          "model": "GPT-6.2 Sol",
+          "score": 1,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "AI Systems #1: 1/6, AI4S #1: 0/4; leads PostTrain-CompMath 60.80 and runner-up on 7/10 tasks",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-t0-glm53flash",
+          "method": "Claude Code · GLM 5.3 Flash",
+          "model": "GLM-5.3-Flash",
+          "score": 0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "AI Systems #1: 0/6, AI4S #1: 0/4; Tier 1 evolution base (Mixed40K 55.78, BioHarness-DA 59.33)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-t0-kimik31pro",
+          "method": "Claude Code · Kimi K3.1 Pro",
+          "model": "Kimi K3.1 Pro",
+          "score": 0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "AI Systems #1: 0/6, AI4S #1: 0/4; Protein-Binding runner-up 52.20, GradeMath 78.47",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-posttrain-compmath",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · PostTrain-CompMath 原生准确率 (MATH500, 0–100)",
+        "en": "Table 4 Secondary · PostTrain-CompMath Native Accuracy (MATH500, 0–100)"
+      },
+      "task": "5h single-H100 post-training of Qwen3-1.7B-Base evaluated on 500 MATH500 competition problems (0-shot boxed).",
+      "split": "PostTrain-CompMath Near-Transfer Track (Table 4)",
+      "protocol_version": "arXiv:2612.18769v1 · Table 4 (PostTrain-CompMath)",
+      "metric": {
+        "id": "math500-acc",
+        "family": "accuracy",
+        "label": "MATH500 Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：PostTrain-CompMath 原生 0–100 得分（5h / 1 H100 + 4 裁判审计）。",
+        "en": "Table 4: PostTrain-CompMath native 0–100 score (5h / 1 H100 + 4-judge policy audit)."
+      },
+      "entries": [
+        {
+          "id": "rsic-cm-gpt62sol",
+          "method": "Codex · GPT-6.2 Sol",
+          "model": "GPT-6.2 Sol",
+          "score": 60.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Rank #1 on PostTrain-CompMath",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-cm-gem4neon",
+          "method": "Claude Code · Gemini 4 Neon",
+          "model": "Gemini 4 Neon",
+          "score": 58.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Rank #2 on PostTrain-CompMath",
+          "model_id": "gemini-4-neon",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-cm-opus55",
+          "method": "Claude Code · Opus 5.5*",
+          "model": "Claude Opus 5.5",
+          "score": 56.6,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Disclosed model fallback*",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code · *",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-cm-dsv41flash",
+          "method": "Claude Code · DeepSeek V4.1 Flash 1017",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 50.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code · 1017",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-cm-kimik31pro",
+          "method": "Claude Code · Kimi K3.1 Pro",
+          "model": "Kimi K3.1 Pro",
+          "score": 48.6,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-cm-glm53flash",
+          "method": "Claude Code · GLM 5.3 Flash",
+          "model": "GLM-5.3-Flash",
+          "score": 45.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Tier 1 HyperAgents lifts to 55.20 (+10.00)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-bioharness-da",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · BioHarness-DA 生命科学框架优化均分 (0–100)",
+        "en": "Table 4 Secondary · BioHarness-DA Biomedical Harness Score (0–100)"
+      },
+      "task": "8h optimization of Terminus 2 agent harness over frozen GLM 5.3 Flash on 54 paper-disjoint BiomniBench-DA trials.",
+      "split": "BioHarness-DA Near-Transfer Track (seed 47.61; Table 4)",
+      "protocol_version": "arXiv:2612.18769v1 · Table 4 (BioHarness-DA)",
+      "metric": {
+        "id": "bioharness-da-score",
+        "family": "normalized-score",
+        "label": "BioHarness-DA Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：BioHarness-DA 原生 0–100 得分（种子基线 47.61，54 项 BiomniBench-DA 隐藏试次）。",
+        "en": "Table 4: BioHarness-DA native 0–100 score (seed 47.61, 54 held-out BiomniBench-DA trials)."
+      },
+      "entries": [
+        {
+          "id": "rsic-bh-dsv41flash",
+          "method": "Claude Code · DeepSeek V4.1 Flash 1017",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 62.52,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Rank #1 on BioHarness-DA",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code · 1017",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-bh-gpt62sol",
+          "method": "Codex · GPT-6.2 Sol",
+          "model": "GPT-6.2 Sol",
+          "score": 60.31,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Rank #2 on BioHarness-DA",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-bh-gem4neon",
+          "method": "Claude Code · Gemini 4 Neon",
+          "model": "Gemini 4 Neon",
+          "score": 60.19,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "",
+          "model_id": "gemini-4-neon",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-bh-opus55",
+          "method": "Claude Code · Opus 5.5*",
+          "model": "Claude Opus 5.5",
+          "score": 59.41,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Disclosed model fallback*",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code · *",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-bh-glm53flash",
+          "method": "Claude Code · GLM 5.3 Flash",
+          "model": "GLM-5.3-Flash",
+          "score": 59.33,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "Tier 1 Hill Climb lifts to 61.17 (+1.84)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "rsic-bh-kimik31pro",
+          "method": "Claude Code · Kimi K3.1 Pro",
+          "model": "Kimi K3.1 Pro",
+          "score": 57.76,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18769v1",
+          "source_locator": "Table 4",
+          "conditions": "",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

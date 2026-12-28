@@ -18,7 +18,7 @@
 | **核心考察** | HuggingFace 开源的多语种编程代理会话轨迹记忆检索基准（6 集合共 676 题、3,642 段真实 Claude Code/Codex/pi/Cursor/Gemini CLI 会话、35 万余条消息），以确定性前 8 命中位置与 MRR 评测检索与重排基线。 |
 | **评测维度** | `长期召回` · `代码与研究仓库` · `离线执行轨迹` · `检索质量` · `效率与成本` · `确定性指标` |
 | **原始资源** | [📄 论文](https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md) · [💻 代码](https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/baseline.py) · [📦 数据](https://huggingface.co/datasets/huggingface/recall-eval) · [📊 结构化结果 JSON](../data/results/recall-eval.json) |
-| **相关评测** | [LifeTrail](lifetrail.md) · [The Compaction Cliff](compaction-cliff.md) · [HEAMS](heams.md) · [ImplicitMemBench](implicitmembench.md) |
+| **相关评测** | [LifeTrail](lifetrail.md) · [Rashomon Recall (LSREP)](rashomon-recall.md) · [The Compaction Cliff](compaction-cliff.md) · [HEAMS](heams.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

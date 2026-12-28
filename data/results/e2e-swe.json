@@ -1,10 +1,10 @@
 {
   "benchmark_id": "e2e-swe",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-23",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 E2E-SWE 原文表 2（arXiv:2609.38335v1，186 题 × 4 轮聚合 Pass@1 %，统一极简 ReAct 智能体与 4 小时离线预算）。需结合表 3 的 12-gram 包含度审计解读（Opus 5 / Fable 5 / Opus 4.8 分别有 25/30/24 题超 50% 包含度，而 GPT-5.6 Sol 等为 0 题）。表 4 的 NL2Repo-Bench 对照单独置于辅助轨道。",

@@ -1,14 +1,14 @@
 {
   "benchmark_id": "terminal-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "tbench-ai-live-and-paper-table2",
   "comparability_notes": {
-    "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-12 多轮平均解决率与 95% CI，含 2026-12-11 Codex + GPT-6.3 Astra 68.18%、2026-12-18 Antigravity CLI + Gemini Helium 60.61% 与 2026-12-14 Claude Code + DeepSeek V4.1 Flash 1214 56.97%）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",
-    "en": "Strictly version-partitioned: the primary track captures the live official tbench.ai Terminal-Bench 4.1 leaderboard (Sep–Dec 2026 multi-trial accuracy with 95% CIs, including Dec 11 Codex + GPT-6.3 Astra 68.18%, Dec 18 Antigravity CLI + Gemini Helium 60.61%, and Dec 14 Claude Code + DeepSeek V4.1 Flash 1214 56.97%); formal paper Table 2 results on Terminal-Bench 2.0 (89 tasks, 32,155 trials) remain on a separate secondary track."
+    "zh": "严格按基准大版本拆分轨道：主轨道收录 tbench.ai 当前官方实时主榜 Terminal-Bench 4.1（2026-09 至 2026-12 多轮平均解决率与 95% CI，含 2026-12-21 新登榜 #2 Claude Code + Claude Opus 5.6 (max) 70.3% 与 #3 Claude Code + Claude Sonnet 5.6 (max) 69.39%，仅次于 #1 GitHub Copilot + Copilot Fusion 71.21%）；正式论文 arXiv:2601.11868v1 表 2 的 Terminal-Bench 2.0（89 题，32,155 次试验）完整保留在独立辅助轨道，杜绝跨版本混排。",
+    "en": "Strictly version-partitioned: the primary track captures the live official tbench.ai Terminal-Bench 4.1 leaderboard (Sep–Dec 2026 multi-trial accuracy with 95% CIs, adding Dec 21 #2 Claude Code + Claude Opus 5.6 (max) 70.3% and #3 Claude Code + Claude Sonnet 5.6 (max) 69.39% behind #1 GitHub Copilot + Copilot Fusion 71.21%); formal paper Table 2 results on Terminal-Bench 2.0 (89 tasks, 32,155 trials) remain on a separate secondary track."
   },
   "tracks": [
     {
@@ -47,6 +47,30 @@
           "source_locator": "Terminal-Bench 4.1 (#1, ±2.9%)",
           "model_id": "copilot-fusion",
           "method_name": "GitHub Copilot",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-opus56",
+          "method": "Claude Code + Claude Opus 5.6 (max)",
+          "model": "Claude Opus 5.6",
+          "score": 70.3,
+          "date": "2026-12-21",
+          "source": "https://www.tbench.ai/",
+          "source_locator": "Terminal-Bench 4.1 (#2, ±2.34%, 232/330 trials, $3,719.35)",
+          "model_id": "claude-opus-5-6",
+          "method_name": "Claude Code + (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "tb41-cc-sonnet56",
+          "method": "Claude Code + Claude Sonnet 5.6 (max)",
+          "model": "Claude Sonnet 5.6",
+          "score": 69.39,
+          "date": "2026-12-21",
+          "source": "https://www.tbench.ai/",
+          "source_locator": "Terminal-Bench 4.1 (#3, ±2.66%, 229/330 trials, $1,671.00)",
+          "model_id": "claude-sonnet-5-6",
+          "method_name": "Claude Code + (max)",
           "source_kind": "official-leaderboard"
         },
         {

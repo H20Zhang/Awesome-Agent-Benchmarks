@@ -1,0 +1,376 @@
+{
+  "benchmark_id": "duplexcua-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 DuplexCUA-Bench（arXiv:2612.32416v2）表 3 与表 4（真人录音评测）：主轨记录全部 9 套受测系统均完整运行的英文 Web 全集 421 题总通过率（%），副轨分别记录英文 macOS 原生应用 274 题与中文 Web 421 题（5 套支持中文系统）。第 5 节 Skydive 仅评测 589/695 项保留子集且使用原生界面，不混入主轨。",
+    "en": "Extracted verbatim from DuplexCUA-Bench (arXiv:2612.32416v2) Tables 3 and 4 (human recordings): primary track records Overall Pass Rate (%) on the 421 English Web items evaluated across all 9 systems; secondary tracks record 274 English macOS native-app items and 421 Chinese Web items (5 Mandarin-evaluated systems). Section 5 Skydive results on a 589/695 retained native-interface subset are excluded from the primary track."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-web-en-human-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 英文 Web 真人录音（421 题）· 总通过率（%）",
+        "en": "Table 3 Primary · English Web Human Recordings (421 Items) · Overall Pass Rate (%)"
+      },
+      "task": "Full-duplex spoken computer-use across 15 self-hosted web apps under disfluencies, mid-execution goal changes, side-talk, and stop interruptions using human recordings.",
+      "split": "English Web human recordings (421 items across 6 groups / 111 base tasks; Tables 3–4)",
+      "protocol_version": "arXiv:2612.32416v2 · Table 3 & Table 4 (Web EN Human, AX-tree GUI)",
+      "metric": {
+        "id": "overall-pass-rate",
+        "family": "task-success",
+        "label": "Overall Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与表 4：DuplexCUA-Bench 英文 Web 真人录音全集（421 题、15 个自托管 Web 应用、6 大打断与干扰组，基于无障碍树元素级动作与状态触发播音），报告总通过率（%）、无辅助通过率与动作调整率。",
+        "en": "Tables 3 & 4: DuplexCUA-Bench English Web human-recording split (421 items across 15 self-hosted web apps and 6 interruption groups, element-level AX-tree GUI actions and state-triggered playback), reporting Overall Pass Rate (%), Unassisted Pass Rate, and Action Adjustment."
+      },
+      "entries": [
+        {
+          "id": "dcua-web-en-gemini-4-live",
+          "method": "Full-Duplex Live Voice",
+          "model": "Gemini 4 Live",
+          "score": 51.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 33.5%, Action Adj 58.9%, Side-talk 48.3%, Stop 86.7%",
+          "model_id": "gemini-4-live",
+          "method_name": "Full-Duplex Live Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-qwen3-8-omni-flash",
+          "method": "Full-Duplex Realtime Voice",
+          "model": "Qwen3.8-Omni-Flash-Realtime",
+          "score": 47.3,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 40.1%, Action Adj 50.6%, Side-talk 6.7%, Stop 83.3%",
+          "model_id": "qwen3-8-omni-flash",
+          "method_name": "Full-Duplex Realtime Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-gpt-live-1-1-astra",
+          "method": "GPT-Live 1.1",
+          "model": "GPT-Live 1.1 (Astra)",
+          "score": 46.6,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 32.1%, Action Adj 16.1%, Side-talk 71.7%, Stop 13.3%",
+          "model_id": "gpt-live-1-1-astra",
+          "method_name": "GPT-Live 1.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-gpt-realtime-2-1",
+          "method": "GPT-Realtime 2.1",
+          "model": "GPT-Realtime 2.1",
+          "score": 45.6,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 41.6%, Action Adj 57.2%, Side-talk 20.0%, Stop 86.7%",
+          "model_id": "gpt-realtime-2-1",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-cascade-qwen3-8-27b",
+          "method": "Cascade (ASR + Qwen3.8-27B + TTS)",
+          "model": "Qwen3.8-27B",
+          "score": 44.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 44.4% (highest), Action Adj 60.0% (highest), Side-talk 30.0%, Stop 93.3%",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Cascade (ASR + TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-grok-voice-3-0",
+          "method": "Full-Duplex Voice",
+          "model": "Grok Voice 3.0",
+          "score": 43.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 40.9%, Action Adj 53.3%, Side-talk 20.0%, Stop 76.7%",
+          "model_id": "grok-voice-3-0",
+          "method_name": "Full-Duplex Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-gpt-live-1-1-luna",
+          "method": "GPT-Live 1.1",
+          "model": "GPT-Live 1.1 (Luna)",
+          "score": 37.1,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 34.4%, Action Adj 4.4%, Side-talk 60.0%, Stop 3.3%",
+          "model_id": "gpt-live-1-1-luna",
+          "method_name": "GPT-Live 1.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-seeduplex",
+          "method": "Full-Duplex Voice",
+          "model": "Seeduplex",
+          "score": 27.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 23.8%, Action Adj 25.6%, Side-talk 21.7%, Stop 63.3%",
+          "model_id": "seeduplex",
+          "method_name": "Full-Duplex Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-web-en-omni-qwen3-omni-30b",
+          "method": "Omni Route",
+          "model": "Qwen3-Omni-30B",
+          "score": 12.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 & Table 4 (Web EN Human)",
+          "conditions": "Unassisted 11.6%, Action Adj 7.2%, Side-talk 13.3%, Stop 16.7%",
+          "model_id": "qwen3-omni-30b",
+          "method_name": "Omni Route",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-macos-en-human-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 3 副轨 · 英文 macOS 原生应用真人录音（274 题）· 总通过率（%）",
+        "en": "Table 3 Secondary · English macOS Native Apps Human Recordings (274 Items) · Pass Rate (%)"
+      },
+      "task": "Full-duplex spoken control across 14 native macOS applications (274 items from 91 base tasks) using human recordings.",
+      "split": "English macOS human recordings (274 items; Table 3)",
+      "protocol_version": "arXiv:2612.32416v2 · Table 3 (macOS EN Human)",
+      "metric": {
+        "id": "macos-pass-rate",
+        "family": "task-success",
+        "label": "macOS Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "dcua-mac-gpt-live-1-1-astra",
+          "method": "GPT-Live 1.1",
+          "model": "GPT-Live 1.1 (Astra)",
+          "score": 47.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "gpt-live-1-1-astra",
+          "method_name": "GPT-Live 1.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-gpt-live-1-1-luna",
+          "method": "GPT-Live 1.1",
+          "model": "GPT-Live 1.1 (Luna)",
+          "score": 33.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "gpt-live-1-1-luna",
+          "method_name": "GPT-Live 1.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-cascade-qwen3-8-27b",
+          "method": "Cascade (ASR + Qwen3.8-27B + TTS)",
+          "model": "Qwen3.8-27B",
+          "score": 27.4,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Cascade (ASR + TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-qwen3-8-omni-flash",
+          "method": "Full-Duplex Realtime Voice",
+          "model": "Qwen3.8-Omni-Flash-Realtime",
+          "score": 23.0,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "qwen3-8-omni-flash",
+          "method_name": "Full-Duplex Realtime Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-grok-voice-3-0",
+          "method": "Full-Duplex Voice",
+          "model": "Grok Voice 3.0",
+          "score": 17.2,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "grok-voice-3-0",
+          "method_name": "Full-Duplex Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-gpt-realtime-2-1",
+          "method": "GPT-Realtime 2.1",
+          "model": "GPT-Realtime 2.1",
+          "score": 14.6,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "gpt-realtime-2-1",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-gemini-4-live",
+          "method": "Full-Duplex Live Voice",
+          "model": "Gemini 4 Live",
+          "score": 11.3,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "gemini-4-live",
+          "method_name": "Full-Duplex Live Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-seeduplex",
+          "method": "Full-Duplex Voice",
+          "model": "Seeduplex",
+          "score": 10.2,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "seeduplex",
+          "method_name": "Full-Duplex Voice",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-mac-omni-qwen3-omni-30b",
+          "method": "Omni Route",
+          "model": "Qwen3-Omni-30B",
+          "score": 3.6,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (macOS EN Human)",
+          "model_id": "qwen3-omni-30b",
+          "method_name": "Omni Route",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-web-zh-human-pass-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 3 副轨 · 中文 Web 真人录音（421 题）· 总通过率（%）",
+        "en": "Table 3 Secondary · Chinese Web Human Recordings (421 Items) · Overall Pass Rate (%)"
+      },
+      "task": "Mandarin Chinese spoken full-duplex control across 15 self-hosted web apps (421 items) using 6 Mandarin human speakers.",
+      "split": "Chinese Web human recordings (421 items; Table 3)",
+      "protocol_version": "arXiv:2612.32416v2 · Table 3 (Web ZH Human)",
+      "metric": {
+        "id": "web-zh-pass-rate",
+        "family": "task-success",
+        "label": "Chinese Web Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "dcua-zh-cascade-qwen3-8-27b",
+          "method": "Cascade (ASR + Qwen3.8-27B + TTS)",
+          "model": "Qwen3.8-27B",
+          "score": 42.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (Web ZH Human)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Cascade (ASR + TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-zh-gpt-realtime-2-1",
+          "method": "GPT-Realtime 2.1",
+          "model": "GPT-Realtime 2.1",
+          "score": 42.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (Web ZH Human)",
+          "model_id": "gpt-realtime-2-1",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-zh-gpt-live-1-1-astra",
+          "method": "GPT-Live 1.1",
+          "model": "GPT-Live 1.1 (Astra)",
+          "score": 39.7,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (Web ZH Human)",
+          "model_id": "gpt-live-1-1-astra",
+          "method_name": "GPT-Live 1.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-zh-gpt-live-1-1-luna",
+          "method": "GPT-Live 1.1",
+          "model": "GPT-Live 1.1 (Luna)",
+          "score": 27.6,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (Web ZH Human)",
+          "model_id": "gpt-live-1-1-luna",
+          "method_name": "GPT-Live 1.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dcua-zh-omni-qwen3-omni-30b",
+          "method": "Omni Route",
+          "model": "Qwen3-Omni-30B",
+          "score": 14.3,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32416v2",
+          "source_locator": "Table 3 (Web ZH Human)",
+          "model_id": "qwen3-omni-30b",
+          "method_name": "Omni Route",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

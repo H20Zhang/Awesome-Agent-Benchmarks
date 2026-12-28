@@ -1,0 +1,259 @@
+{
+  "benchmark_id": "websitebench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 WebsiteBench 原文表 2（arXiv:2612.39766v1，70 个全栈参考网站、46,916 项确定性隐藏测试，16 小时黑盒浏览与离线重建预算，Harbor 0.25.0，max 推理档位）。主轨道记录测试池化总分 Overall Mc (%)（最高 Claude Opus 5.5 26.1%），辅助轨道记录最严苛的 Browser T2 交互与视觉通过率（%）（双执行器 + SSIM ≥ 0.99，最高 21.8%）。",
+    "en": "Extracted verbatim from WebsiteBench Table 2 (arXiv:2612.39766v1; 70 full-stack reference websites, 46,916 deterministic hidden tests, 16-hour black-box browser exploration & offline rebuild in Harbor 0.25.0 at max effort). Primary track records test-pooled Overall Mc (%) (top Claude Opus 5.5 26.1%); secondary track records strict T2 Browser pass rate (%) (dual executor + SSIM >= 0.99, top 21.8%)."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-70-sites-pooled-mc",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 70 站测试池化总分 Overall Mc (%)",
+        "en": "Main Table 2 · 70-Site Test-Pooled Overall Mc (%)"
+      },
+      "task": "Explore 70 self-hosted reference websites through a restricted browser gateway for up to 16 hours and rebuild offline runnable full-stack implementations verified on 46,916 hidden deterministic tests.",
+      "split": "70 websites (67–70 eligible sites per model; 46,916 hidden tests)",
+      "protocol_version": "arXiv:2612.39766v1 · Table 2 (16h Harbor 0.25.0, max effort, SSIM>=0.99)",
+      "metric": {
+        "id": "overall-mc",
+        "family": "pass-rate",
+        "label": "Overall Mc (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.39766v1，70 个本地自托管全栈网站、46,916 项隐藏测试，每站 16 小时探索与构建预算，Harbor 0.25.0 隔离环境，max 推理档位；7 款模型用 Claude Code 2.1.268、GPT-6.1 Sol 用 Codex CLI）：8 款前沿模型在各自有效网站集（67–70 站）上的测试池化总分 Overall Mc（%）、T1 Request / T2 Browser（Playwright + Browser Use 双执行器且 SSIM ≥ 0.99）/ T3 System 三层通过率（%）以及单站平均费用、词元与轮次。",
+        "en": "Table 2 (arXiv:2612.39766v1; 70 self-hosted full-stack websites, 46,916 hidden tests, 16-hour exploration-and-build budget in Harbor 0.25.0 at max effort; Claude Code 2.1.268 for 7 models and Codex CLI for GPT-6.1 Sol): test-pooled Overall Mc (%) across 67–70 eligible sites, Request (T1) / Browser (T2, dual Playwright + Browser Use with SSIM >= 0.99) / System (T3) pass rates (%), and mean per-task API cost, tokens, and turns across 8 frontier models."
+      },
+      "entries": [
+        {
+          "id": "wb-claude-opus-5-5",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5.5",
+          "score": 26.1,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 71.2%, T2 21.8%, T3 35.7%, $305.1/task, 70 sites)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-gpt-6-1-sol",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6.1 Sol",
+          "score": 20.2,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 59.7%, T2 15.9%, T3 31.8%, $35.8/task, 68 sites)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-claude-opus-5",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5",
+          "score": 17.1,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 58.8%, T2 12.9%, T3 28.8%, $202.0/task, 69 sites)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-glm-5-3-flash",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.3-Flash",
+          "score": 14.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 42.6%, T2 11.4%, T3 26.2%, $4.9/task, 70 sites)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-deepseek-v4-1-flash",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 13.5,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 39.9%, T2 9.8%, T3 29.7%, $4.6/task, 67 sites)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-grok-4-6",
+          "method": "Claude Code (max)",
+          "model": "Grok 4.6",
+          "score": 12.1,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 39.3%, T2 8.3%, T3 29.5%, $75.0/task, 70 sites)",
+          "model_id": "grok-4-6",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-kimi-k3",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3",
+          "score": 10.6,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 41.0%, T2 6.8%, T3 25.6%, $36.1/task, 68 sites)",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-qwen3-8-max",
+          "method": "Claude Code (max)",
+          "model": "Qwen3.8-Max",
+          "score": 7.3,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 (T1 28.7%, T2 4.1%, T3 22.8%, $9.6/task, 69 sites)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "browser-t2-stateful-visual",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · Browser T2 状态化与视觉检查通过率 (%)",
+        "en": "Table 2 Secondary · Browser T2 Stateful & Visual Pass Rate (%)"
+      },
+      "task": "Browser workflow pass rate requiring both Playwright and Browser Use executors to pass alongside baseline-normalized SSIM >= 0.99 on visual checkpoints.",
+      "split": "70 websites (Browser T2 tests; median 489.5/site)",
+      "protocol_version": "arXiv:2612.39766v1 · Table 2 (Browser T2)",
+      "metric": {
+        "id": "browser-t2-pass-rate",
+        "family": "pass-rate",
+        "label": "Browser T2 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "wb-claude-opus-5-5-t2",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5.5",
+          "score": 21.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 71.2%, T2 21.8%, T3 35.7%, $305.1/task, 70 sites)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-gpt-6-1-sol-t2",
+          "method": "Codex CLI (max)",
+          "model": "GPT-6.1 Sol",
+          "score": 15.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 59.7%, T2 15.9%, T3 31.8%, $35.8/task, 68 sites)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-claude-opus-5-t2",
+          "method": "Claude Code (max)",
+          "model": "Claude Opus 5",
+          "score": 12.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 58.8%, T2 12.9%, T3 28.8%, $202.0/task, 69 sites)",
+          "model_id": "claude-opus-5",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-glm-5-3-flash-t2",
+          "method": "Claude Code (max)",
+          "model": "GLM-5.3-Flash",
+          "score": 11.4,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 42.6%, T2 11.4%, T3 26.2%, $4.9/task, 70 sites)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-deepseek-v4-1-flash-t2",
+          "method": "Claude Code (max)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 9.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 39.9%, T2 9.8%, T3 29.7%, $4.6/task, 67 sites)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-grok-4-6-t2",
+          "method": "Claude Code (max)",
+          "model": "Grok 4.6",
+          "score": 8.3,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 39.3%, T2 8.3%, T3 29.5%, $75.0/task, 70 sites)",
+          "model_id": "grok-4-6",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-kimi-k3-t2",
+          "method": "Claude Code (max)",
+          "model": "Kimi K3",
+          "score": 6.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 41.0%, T2 6.8%, T3 25.6%, $36.1/task, 68 sites)",
+          "model_id": "kimi-k3",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "wb-qwen3-8-max-t2",
+          "method": "Claude Code (max)",
+          "model": "Qwen3.8-Max",
+          "score": 4.1,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39766v1",
+          "source_locator": "Table 2 Browser T2 (T1 28.7%, T2 4.1%, T3 22.8%, $9.6/task, 69 sites)",
+          "model_id": "qwen3-8-max",
+          "method_name": "Claude Code (max)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

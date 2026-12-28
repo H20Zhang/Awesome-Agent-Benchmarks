@@ -16,7 +16,7 @@
 | **Core Focus** | Small executable diagnostic for whether a memory store ranks the current fact above a forbidden superseded fact while resisting abstention and label leakage. |
 | **Evaluation Facets** | `State update` · `Conversation and long histories` · `Databases and tables` · `Retrieval quality` · `Execution success` · `Executable verification` |
 | **Primary Artifacts** | [📦 Repo](https://github.com/Ps23102004/membench) · [📊 Results JSON](../data/results/membench-staleness.json) |
-| **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [StateMemBench](statemembench.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [DreamBench-SWE](dreambench-swe.en.md) |
+| **Related Benchmarks** | [LongMemEval](longmemeval.en.md) · [StateMemBench](statemembench.en.md) · [MemGUI-Bench](memgui-bench.en.md) · [AgentForgetBench](agentforgetbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

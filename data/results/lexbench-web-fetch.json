@@ -1,14 +1,14 @@
 {
   "benchmark_id": "lexbench-web-fetch",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "primary-paper",
   "comparability_notes": {
-    "zh": "提取自 LexBench-Web-Fetch 原文表 3（LB-WF v5.0.0 全部 532 道实时网页内容获取任务，main-content 范围、45 秒超时、最多 1 次重试）：主轨道记录程序化契约任务成功率 TSR (%)，辅轨道记录请求成功率 RSR (%)；注意评测对象为“浏览器 + Markdown 转换”整套配置，且领跑者 Moli 与基准维护方同属 Lexmount。",
-    "en": "Extracted verbatim from LexBench-Web-Fetch Table 3 (LB-WF v5.0.0 across all 532 live-web tasks, main-content scope, 45s timeout, <=1 retry): primary track records deterministic programmatic Task Success Rate TSR (%) and secondary track records Request Success Rate RSR (%). Results evaluate complete browser-plus-Markdown configurations, and leader Moli shares organizational affiliation with Webstone/LB-WF."
+    "zh": "主轨道完整保留原论文表 3（LB-WF v5.0.0 全部 532 题，main-content 范围）成绩；官方 Webstone 排行榜于 2026-12-27 发布 v9.0.0 协议修订版（更新契约与 Web-component 评分器，使既有浏览器在保存响应上整体上移 +2.9 至 +6.2 pp 并新增 Diting 0.18.2 与 Moli 1.1.37），严格分置于独立非主轨道，严禁跨协议版本混排。",
+    "en": "The primary track preserves paper Table 3 (LB-WF v5.0.0 across all 532 live-web tasks, main-content scope). On 2026-12-27, the official Webstone leaderboard published protocol revision v9.0.0 (updated contracts and web-component scorer shifting existing browsers by +2.9 to +6.2 pp on saved responses and adding Diting 0.18.2 and Moli 1.1.37), recorded strictly on a separate non-primary track."
   },
   "tracks": [
     {
@@ -188,6 +188,112 @@
           "source_locator": "Table 3",
           "model_id": null,
           "method_name": "Obscura (v0.2.8)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-lbwf-v9-main-tsr",
+      "primary": false,
+      "label": {
+        "zh": "官方排行榜 v9.0.0 修订协议 · 主内容任务成功率 TSR (%)",
+        "en": "Official Leaderboard v9.0.0 Revised Protocol · Main-Content TSR (%)"
+      },
+      "task": "Acquiring contract-compliant live-web content across 532 tasks under the revised Webstone LB-WF v9.0.0 main-content-v5 acceptance contracts.",
+      "split": "LB-WF v9.0.0 full 532 tasks (main-content-v5, 2026-12-27 official leaderboard)",
+      "protocol_version": "webstone.lexmount.io · lexbench-webfetch-v9.0.0 (protocol release; main-content-v5)",
+      "metric": {
+        "id": "task-success-rate",
+        "family": "task-success",
+        "label": "TSR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方 Webstone 排行榜 v9.0.0 协议修订版（2026-12-27 发布，532 题 main-content-v5，无 LLM 裁判程序化契约），因评分器与契约修订不与论文 v5.0.0 主轨直接混排。",
+        "en": "Official Webstone leaderboard protocol revision v9.0.0 (published 2026-12-27; 532 main-content-v5 tasks, deterministic contracts); kept separate from paper v5.0.0 primary track due to protocol/scorer revision."
+      },
+      "entries": [
+        {
+          "id": "lbwf-v9-diting-0-18-2",
+          "method": "Diting 0.18.2",
+          "model": "Diting 0.18.2",
+          "score": 83.3,
+          "date": "2026-12-27",
+          "source": "https://webstone.lexmount.io/?benchmark=lexbench-webfetch",
+          "source_locator": "lexbench-webfetch-v9.0.0-report.json (main-content-v5, 532 tasks)",
+          "conditions": "443/532 passed, RSR 97.6%, mean 7,149 ms; SW 92, DW 82, PW 76, ARW 77, D 10/10, EWM 15/17, DMF 0/3, A 91",
+          "model_id": null,
+          "method_name": "Diting 0.18.2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-v9-moli-1-1-37",
+          "method": "Moli 1.1.37",
+          "model": "Moli 1.1.37",
+          "score": 80.3,
+          "date": "2026-12-27",
+          "source": "https://webstone.lexmount.io/?benchmark=lexbench-webfetch",
+          "source_locator": "lexbench-webfetch-v9.0.0-report.json (main-content-v5, 532 tasks)",
+          "conditions": "427/532 passed, RSR 97.7%, mean 7,223 ms; SW 92, DW 89, PW 65, ARW 72, D 1/10, EWM 17/17, DMF 3/3, A 88",
+          "model_id": null,
+          "method_name": "Moli 1.1.37",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-v9-lightpanda-1-0-6",
+          "method": "Lightpanda 1.0.6",
+          "model": "Lightpanda 1.0.6",
+          "score": 64.1,
+          "date": "2026-12-27",
+          "source": "https://webstone.lexmount.io/?benchmark=lexbench-webfetch",
+          "source_locator": "lexbench-webfetch-v9.0.0-report.json (main-content-v5, 532 tasks)",
+          "conditions": "341/532 passed, RSR 95.1%, mean 15,621 ms; SW 87, DW 75, PW 58, ARW 28, D 1/10, EWM 11/17, DMF 3/3, A 78",
+          "model_id": null,
+          "method_name": "Lightpanda 1.0.6",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-v9-chromium-156",
+          "method": "Chromium 156.0.8078.108",
+          "model": "Chromium 156.0.8078.108",
+          "score": 61.5,
+          "date": "2026-12-27",
+          "source": "https://webstone.lexmount.io/?benchmark=lexbench-webfetch",
+          "source_locator": "lexbench-webfetch-v9.0.0-report.json (main-content-v5, 532 tasks)",
+          "conditions": "327/532 passed, RSR 97.4%, mean 5,113 ms; SW 91, DW 81, PW 57, ARW 16, D 1/10, EWM 11/17, DMF 1/3, A 69",
+          "model_id": null,
+          "method_name": "Chromium 156.0.8078.108",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-v9-obscura-0-2-8",
+          "method": "Obscura 0.2.8",
+          "model": "Obscura 0.2.8",
+          "score": 59.6,
+          "date": "2026-12-27",
+          "source": "https://webstone.lexmount.io/?benchmark=lexbench-webfetch",
+          "source_locator": "lexbench-webfetch-v9.0.0-report.json (main-content-v5, 532 tasks)",
+          "conditions": "317/532 passed, RSR 94.9%, mean 11,322 ms; SW 88, DW 54, PW 56, ARW 16, D 1/10, EWM 13/17, DMF 3/3, A 86",
+          "model_id": null,
+          "method_name": "Obscura 0.2.8",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "lbwf-v9-kitesurf-beta",
+          "method": "Kitesurf Beta (2026.11.15)",
+          "model": "Kitesurf Beta",
+          "score": 46.8,
+          "date": "2026-12-27",
+          "source": "https://webstone.lexmount.io/?benchmark=lexbench-webfetch",
+          "source_locator": "lexbench-webfetch-v9.0.0-report.json (main-content-v5, 532 tasks)",
+          "conditions": "249/532 passed, RSR 96.1%, mean 12,829 ms; SW 73, DW 43, PW 22, ARW 18, D 1/10, EWM 14/17, DMF 1/3, A 77",
+          "model_id": null,
+          "method_name": "Kitesurf Beta (2026.11.15)",
           "source_kind": "official-leaderboard"
         }
       ]

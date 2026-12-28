@@ -26,7 +26,7 @@
   <img alt="AgenticDataBench primary-track score comparison chart (TestSet accuracy)" src="../assets/charts/agenticdatabench-light.svg" width="100%" />
 </picture>
 
-<sub>TestSet accuracy (%) · 41 recorded entries · 5 backbone models · Best recorded: 48.29% (AiWork / GLM-5.3-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agenticdatabench.json)</sub>
+<sub>TestSet accuracy (%) · 69 recorded entries · 5 backbone models · Best recorded: 45.71% (AiWork / GLM-5.3-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/agenticdatabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

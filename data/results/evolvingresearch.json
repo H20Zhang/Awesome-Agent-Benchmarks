@@ -1,0 +1,276 @@
+{
+  "benchmark_id": "evolvingresearch",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 EvolvingResearch 原文表 2 与附录表 9（150 项多轮深度研究任务 / 543 轮交互，统一 ReAct 脚手架与 Serper/Jina/Python 工具）：主轨记录主裁判 DeepSeek-V4-Pro-0813 下的总体均分（Overall，0–100），辅轨分别记录范围合规度（P）与 GPT-5.6 Luna 交叉裁判敏感性检验结果。",
+    "en": "Extracted from EvolvingResearch Table 2 and Appendix Table 9 (150 multi-turn tasks / 543 turns in a shared ReAct harness with Serper/Jina/Python): primary track records Overall score (0–100) under primary judge DeepSeek-V4-Pro-0813, with Scope Compliance (P) and GPT-5.6 Luna cross-judge validation on separate non-primary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-overall-score",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 150 项多轮演进研究任务总体均分 Overall (0–100)",
+        "en": "Table 2 Primary · Full 150-Task Multi-Turn Evolving Research Overall (0–100)"
+      },
+      "task": "Multi-turn deep research adaptation across deepening, requirement withdrawal, direction switching, and mixed requirement updates.",
+      "split": "Full 150 tasks / 543 turns across 4 scenarios (Table 2; primary judge DeepSeek-V4-Pro-0813)",
+      "protocol_version": "arXiv:2612.41016v1 · Table 2 (shared ReAct harness, Serper + Jina Reader + Python 60s, 1M context, DeepSeek-V4-Pro-0813 5x majority judge)",
+      "metric": {
+        "id": "overall-score",
+        "family": "judge-score",
+        "label": "Overall (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2：EvolvingResearch 全部 150 项多轮深度研究任务（543 轮人工复核交互：深化 29 题/72 轮、需求撤回 39 题/94 轮、方向切换 32 题/127 轮、混合 50 题/250 轮），统一 ReAct 脚手架（Serper web_search + Jina Reader web_fetch + 60 秒 python_interpreter，1M 上下文、最高推理档位），主裁判 DeepSeek-V4-Pro-0813 温度零 5 次多数投票，报告 0–100 分制下的总体均分（Overall）、持续需求满足度（Q）、新增需求满足度（U）、范围合规度（P）及四类场景得分。",
+        "en": "Table 2: Full EvolvingResearch benchmark (150 multi-turn deep-research tasks / 543 human-reviewed turns across Deepening 29/72, Requirement withdrawal 39/94, Direction switching 32/127, and Mixed 50/250), evaluated in a shared ReAct harness (Serper web_search + Jina Reader web_fetch + 60s python_interpreter, 1M context, highest reasoning setting) with primary judge DeepSeek-V4-Pro-0813 (5x temperature-0 majority vote), reporting 0–100 Overall, Continuing (Q), Newly Applicable (U), Scope Compliance (P), and per-scenario scores."
+      },
+      "entries": [
+        {
+          "id": "er-kimi-k3",
+          "method": "ReAct Deep Research Harness",
+          "model": "Kimi K3",
+          "score": 78.46,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "conditions": "Q 80.82, U 83.11, P 70.44; Deepening 81.37, Withdrawal 82.47, Switching 75.43, Mixed 74.57; 3-run mean 77.38±0.94",
+          "model_id": "kimi-k3",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-glm-5-3",
+          "method": "ReAct Deep Research Harness",
+          "model": "GLM-5.3",
+          "score": 77.28,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "conditions": "Q 81.24, U 82.84, P 66.07; Deepening 78.65, Withdrawal 82.31, Switching 73.13, Mixed 75.04; 3-run mean 77.11±0.15",
+          "model_id": "glm-5-3",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-deepseek-v4-flash",
+          "method": "ReAct Deep Research Harness",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 75.5,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "conditions": "Q 78.78, U 80.94, P 65.37; Deepening 77.34, Withdrawal 79.01, Switching 71.28, Mixed 74.37; 3-run mean 75.48±0.75",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-deepseek-v4-pro",
+          "method": "ReAct Deep Research Harness",
+          "model": "DeepSeek-V4-Pro-0813",
+          "score": 72.97,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "conditions": "Q 75.31, U 75.43, P 67.15; Deepening 71.65, Withdrawal 77.40, Switching 70.01, Mixed 72.80; 3-run mean 73.30±0.48",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-claude-sonnet-5",
+          "method": "ReAct Deep Research Harness",
+          "model": "Claude Sonnet 5",
+          "score": 71.01,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "conditions": "Q 73.24, U 74.19, P 64.64; Deepening 73.08, Withdrawal 74.33, Switching 66.67, Mixed 69.96",
+          "model_id": "claude-sonnet-5",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-scope-compliance-p",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 范围合规度 P (0–100)",
+        "en": "Table 2 Secondary · Scope Compliance P (0–100)"
+      },
+      "task": "Compliance with explicit scope-exit rules when requirements are withdrawn or suspended.",
+      "split": "Full 150 tasks (Table 2; P dimension)",
+      "protocol_version": "arXiv:2612.41016v1 · Table 2 (Scope Compliance P)",
+      "metric": {
+        "id": "scope-compliance-p",
+        "family": "judge-score",
+        "label": "Scope Compliance P (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "er-p-kimi-k3",
+          "method": "ReAct Deep Research Harness",
+          "model": "Kimi K3",
+          "score": 70.44,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k3",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-p-deepseek-v4-pro",
+          "method": "ReAct Deep Research Harness",
+          "model": "DeepSeek-V4-Pro-0813",
+          "score": 67.15,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-p-glm-5-3",
+          "method": "ReAct Deep Research Harness",
+          "model": "GLM-5.3",
+          "score": 66.07,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-3",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-p-deepseek-v4-flash",
+          "method": "ReAct Deep Research Harness",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 65.37,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-p-claude-sonnet-5",
+          "method": "ReAct Deep Research Harness",
+          "model": "Claude Sonnet 5",
+          "score": 64.64,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-5",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table9-gpt56-luna-judge-overall",
+      "primary": false,
+      "label": {
+        "zh": "表 9 辅轨 · GPT-5.6 Luna 交叉裁判总体均分 Overall (0–100)",
+        "en": "Table 9 Secondary · GPT-5.6 Luna Cross-Judge Overall (0–100)"
+      },
+      "task": "Judge-sensitivity control evaluating the exact same 150-task runs under GPT-5.6 Luna (Spearman 1.00 vs. primary judge).",
+      "split": "Full 150 tasks (Appendix Table 9; GPT-5.6 Luna judge)",
+      "protocol_version": "arXiv:2612.41016v1 · Appendix Table 9 (GPT-5.6 Luna judge)",
+      "metric": {
+        "id": "overall-score",
+        "family": "judge-score",
+        "label": "Overall (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "er-luna-kimi-k3",
+          "method": "ReAct Deep Research Harness",
+          "model": "Kimi K3",
+          "score": 77.11,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Appendix Table 9",
+          "model_id": "kimi-k3",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-luna-glm-5-3",
+          "method": "ReAct Deep Research Harness",
+          "model": "GLM-5.3",
+          "score": 74.74,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Appendix Table 9",
+          "model_id": "glm-5-3",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-luna-deepseek-v4-flash",
+          "method": "ReAct Deep Research Harness",
+          "model": "DeepSeek-V4-Flash-0731",
+          "score": 73.32,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Appendix Table 9",
+          "model_id": "deepseek-v4-flash",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-luna-deepseek-v4-pro",
+          "method": "ReAct Deep Research Harness",
+          "model": "DeepSeek-V4-Pro-0813",
+          "score": 70.15,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Appendix Table 9",
+          "model_id": "deepseek-v4-pro",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "er-luna-claude-sonnet-5",
+          "method": "ReAct Deep Research Harness",
+          "model": "Claude Sonnet 5",
+          "score": 68.81,
+          "date": "2026-12-24",
+          "source": "https://arxiv.org/html/2612.41016v1",
+          "source_locator": "Appendix Table 9",
+          "model_id": "claude-sonnet-5",
+          "method_name": "ReAct Deep Research Harness",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

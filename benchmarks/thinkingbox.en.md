@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-08-20` |
 | **Core Focus** | Microsoft's MCP-compatible tool-agent-user sandbox and 507-task stateful business workflow benchmark across 5 domains (retail, booking, auto insurance, neobank IT, consulting IT/HR), running N=20 repeated trials per task with backend side-effect checks to expose the discovery-reliability gap. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Multi-step API composition` · `Conversation and long histories` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19741v1) · [💻 Code](https://github.com/microsoft/thinkingbox) · [📊 Results JSON](../data/results/thinkingbox.json) · [📚 Citations: 9](https://www.semanticscholar.org/paper/80fe8a01cb89f44051c54f0097cbe0ad979ef82b) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.19741v1) · [💻 Code](https://github.com/microsoft/thinkingbox) · [📊 Results JSON](../data/results/thinkingbox.json) · [📚 Citations: 12](https://openalex.org/W7203928100) |
 | **Related Benchmarks** | [MultiVerse](multiverse.en.md) · [Context2Agent Bench](context2agent-bench.en.md) · [EnterpriseSim](enterprisesim.en.md) · [Cooperation Bench](cooperation-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="Thinkingbox primary-track score comparison chart (pass@1 (%))" src="../assets/charts/thinkingbox-light.svg" width="100%" />
 </picture>
 
-<sub>pass@1 (%) · 24 recorded entries · 12 backbone models · Best recorded: 65.36% (Thinkingbox Sandbox / GPT-5.4) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/thinkingbox.json)</sub>
+<sub>pass@1 (%) · 39 recorded entries · 18 backbone models · Best recorded: 66.5% (Thinkingbox Sandbox / Claude Opus 5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/thinkingbox.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

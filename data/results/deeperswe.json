@@ -1,0 +1,187 @@
+{
+  "benchmark_id": "deeperswe",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 DeeperSWE 原文表 2（arXiv:2612.30583v1，64 项跨 51 仓库、7 语言的配对多文件扩深任务，统一 mini-swe-agent 脚手架、250 步、3,000–3,600 秒超时、零外网与单提交 Git 重置）。主轨道记录 SWE-Carve 全扩深（α=1.0）Pass@1 (%)（最高 GPT-6.2-Sol 35.9%），辅助轨道记录同一批 64 题未扩深基线（α=0）Pass@1 (%)（最高 53.1%）。",
+    "en": "Extracted verbatim from DeeperSWE Table 2 (arXiv:2612.30583v1; 64 paired multi-file tasks across 51 repos and 7 languages under unified mini-swe-agent, 250 steps, 3,000–3,600s timeout, zero network, single-commit git reset). Primary track records SWE-Carve expanded (α=1.0) Pass@1 (%) (top GPT-6.2-Sol 35.9%); secondary track records unmodified original (α=0) Pass@1 (%) (top 53.1%)."
+  },
+  "tracks": [
+    {
+      "track_id": "deeperswe-64-expanded-pass1",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · DeeperSWE 扩深集（64 题，α=1.0）Pass@1 (%)",
+        "en": "Main Table 2 · DeeperSWE Expanded (64 Tasks, α=1.0) Pass@1 (%)"
+      },
+      "task": "Resolve 64 SWE-Carve-expanded multi-file engineering tasks (>=3 modified files, >=150 removed LOC, mean 156 removed helpers / 2,662 LOC) across 7 languages with original issue descriptions and test patches intact.",
+      "split": "All 64 expanded paired tasks across 51 repos and 7 languages (27 Medium + 37 Hard)",
+      "protocol_version": "arXiv:2612.30583v1 · Table 2 (mini-swe-agent, 250 steps, α=1.0)",
+      "metric": {
+        "id": "expanded-pass-at-1",
+        "family": "pass-rate",
+        "label": "DeeperSWE Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.30583v1，全部 64 项跨 51 仓库、7 语言的配对多文件任务——每题 ≥3 修改文件且 ≥150 删除行，均值 156.0 个移除函数与 2,662 行代码、91.7% 完全删除；统一 mini-swe-agent 脚手架、4 vCPUs / 16 GiB RAM、250 步上限、3,000–3,600 秒超时、零外网与单提交 Git 重置）：5 款前沿模型在原始任务 Orig（α=0）与全扩深任务 DeeperSWE Exp（α=1.0）的端到端 Pass@1（%）、扩深降幅 Δ（pp）以及 Medium（150–999 LOC，27 题）与 Hard（≥1,000 LOC，37 题）分段表现。",
+        "en": "Table 2 (arXiv:2612.30583v1; all 64 paired multi-file tasks across 51 repos and 7 languages—>=3 modified files and >=150 removed LOC per task, averaging 156.0 removed functions and 2,662 LOC with 91.7% full deletions; unified mini-swe-agent, 4 vCPUs / 16 GiB RAM, 250-step cap, 3,000–3,600s timeout, zero network, single-commit git reset): Original (α=0) vs. SWE-Carve Expanded DeeperSWE (α=1.0) Pass@1 (%), paired drop Δ (pp), and Medium (150–999 LOC, 27 tasks) vs. Hard (>=1,000 LOC, 37 tasks) splits across 5 frontier models."
+      },
+      "entries": [
+        {
+          "id": "ds-exp-gpt-6-2-sol",
+          "method": "mini-swe-agent (max)",
+          "model": "GPT-6.2-Sol",
+          "score": 35.9,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 (Orig 53.1%, Δ -17.2 pp; Med 33.3%, Hard 37.8%)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-exp-qwen4-max",
+          "method": "mini-swe-agent",
+          "model": "Qwen4-Max",
+          "score": 25.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 (Orig 48.4%, Δ -23.4 pp; Med 37.0%, Hard 16.2%)",
+          "model_id": "qwen4-max",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-exp-deepseek-v4-1-flash",
+          "method": "mini-swe-agent",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 21.9,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 (Orig 51.6%, Δ -29.7 pp; Med 37.0%, Hard 10.8%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-exp-glm-5-3",
+          "method": "mini-swe-agent",
+          "model": "GLM-5.3",
+          "score": 12.5,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 (Orig 42.2%, Δ -29.7 pp; Med 25.9%, Hard 2.7%)",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-exp-kimi-k3-1-pro",
+          "method": "mini-swe-agent",
+          "model": "Kimi-K3.1-Pro",
+          "score": 12.5,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 (Orig 45.3%, Δ -32.8 pp; Med 7.4%, Hard 16.2%)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "deeperswe-64-original-pass1",
+      "primary": false,
+      "label": {
+        "zh": "表 2 对照轨 · 未扩深原始任务（64 题，α=0）Pass@1 (%)",
+        "en": "Table 2 Control · Unmodified Original Tasks (64 Tasks, α=0) Pass@1 (%)"
+      },
+      "task": "Paired unmodified original seed tasks (α=0) evaluated under identical issue descriptions, tests, containers, and mini-swe-agent harness.",
+      "split": "All 64 unmodified original tasks (α=0)",
+      "protocol_version": "arXiv:2612.30583v1 · Table 2 (Original α=0)",
+      "metric": {
+        "id": "original-pass-at-1",
+        "family": "pass-rate",
+        "label": "Original Pass@1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "ds-orig-gpt-6-2-sol",
+          "method": "mini-swe-agent (max)",
+          "model": "GPT-6.2-Sol",
+          "score": 53.1,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 Original α=0",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-orig-deepseek-v4-1-flash",
+          "method": "mini-swe-agent",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 51.6,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 Original α=0",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-orig-qwen4-max",
+          "method": "mini-swe-agent",
+          "model": "Qwen4-Max",
+          "score": 48.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 Original α=0",
+          "model_id": "qwen4-max",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-orig-kimi-k3-1-pro",
+          "method": "mini-swe-agent",
+          "model": "Kimi-K3.1-Pro",
+          "score": 45.3,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 Original α=0",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ds-orig-glm-5-3",
+          "method": "mini-swe-agent",
+          "model": "GLM-5.3",
+          "score": 42.2,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30583v1",
+          "source_locator": "Table 2 Original α=0",
+          "model_id": "glm-5-3",
+          "method_name": "mini-swe-agent",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

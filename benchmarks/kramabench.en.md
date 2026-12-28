@@ -15,8 +15,8 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-06-06†` |
 | **Core Focus** | Evaluates end-to-end data-to-insight pipelines that must discover, clean, integrate, analyze, and model messy heterogeneous data-lake files. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.06541) · [💻 Code](https://github.com/mitdbg/Kramabench) · [📦 Data](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 Project](https://kramabench.org/) · [📊 Results JSON](../data/results/kramabench.json) · [📚 Citations: 65](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
-| **Related Benchmarks** | [FDABench2](fdabench2.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [AI4Sci-Bench](ai4sci-bench.en.md) · [Dream-Folding-Bench](dream-folding-bench.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.06541) · [💻 Code](https://github.com/mitdbg/Kramabench) · [📦 Data](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 Project](https://kramabench.org/) · [📊 Results JSON](../data/results/kramabench.json) · [📚 Citations: 73](https://openalex.org/W4417119060) |
+| **Related Benchmarks** | [FDABench2](fdabench2.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) · [AI4Sci-Bench](ai4sci-bench.en.md) · [FEAL](feal.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="KramaBench primary-track score comparison chart (Overall score)" src="../assets/charts/kramabench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall score (%) · 24 recorded entries · 10 backbone models · Best recorded: 73.7% (RADAR / DeepSeek-V4-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/kramabench.json)</sub>
+<sub>Overall score (%) · 26 recorded entries · 11 backbone models · Best recorded: 73.7% (RADAR / DeepSeek-V4-Flash) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/kramabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

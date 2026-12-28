@@ -1,0 +1,372 @@
+{
+  "benchmark_id": "twintent-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 TwIntent-Bench 原文表 2（742 条多模态意图 × 3 措辞 = 2,226 项，17 款模型）：主轨为首次决策意图准确率宏平均（Intent Accuracy Macro Avg %）；辅轨分别记录严格三措辞全对率（All-Three %）与端到端模拟任务成功率（Task Success %）。",
+    "en": "Extracted from TwIntent-Bench Table 2 (742 multimodal intents x 3 phrasings = 2,226 items, 17 models): primary track records first-decision Intent Accuracy Macro Avg (%); secondary tracks record strict All-Three-Phrasings Intent Accuracy (%) and simulated Task Success (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-intent-accuracy-macro-avg",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 三措辞首次决策意图准确率宏平均（%，2,226 项）",
+        "en": "Table 2 Primary · First-Decision Intent Accuracy Macro Avg (%, 2,226 items)"
+      },
+      "task": "Multimodal four-way tool-grounded intent routing (tool call, unable, direct answer, follow-up) across explicit, natural, and indirect phrasings with real MCP twin distractors.",
+      "split": "Full TwIntent-Bench test set (742 intents x 3 phrasings = 2,226 items; Table 2)",
+      "protocol_version": "arXiv:2612.39366v1 · Table 2 (Macro Avg across Explicit/Natural/Indirect, T=0, reasoning off/minimal)",
+      "metric": {
+        "id": "intent-accuracy-macro-avg",
+        "family": "accuracy",
+        "label": "Intent Accuracy Macro Avg (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：TwIntent-Bench 主测试集（742 条多模态意图 × 3 种措辞风格 = 2,226 条测试项，平均 66.2 个真实 MCP/内置候选工具并含单属性孪生干扰工具），评估 17 款模型（2 款闭源经 Claude Code MCP、15 款开源直连 T=0 关闭/最小推理），报告首次决策意图准确率宏平均（Macro Avg %）、三措辞全对率（All-Three %）、分措辞准确率（Explicit / Natural / Indirect %）及端到端任务成功率（Task Success %）。",
+        "en": "Table 2: TwIntent-Bench main test set (742 multimodal intents × 3 phrasing styles = 2,226 test items, mean 66.2 real MCP/built-in tools per item with single-property twin distractors), evaluating 17 models (2 closed via Claude Code MCP, 15 open directly at T=0 with reasoning off/minimal) on Intent Accuracy Macro Avg (%), All-Three Phrasings (%), Explicit / Natural / Indirect (%), and end-to-end Task Success (%)."
+      },
+      "entries": [
+        {
+          "id": "tw-haiku55",
+          "method": "Claude Code MCP",
+          "model": "Claude Haiku 5.5",
+          "score": 89.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 79.5%, Explicit 90.6%, Natural 88.5%, Indirect 87.8%, Task Success 88.4%",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code MCP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-sonnet55",
+          "method": "Claude Code MCP",
+          "model": "Claude Sonnet 5.5",
+          "score": 86.1,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 76.7%, Explicit 89.0%, Natural 85.9%, Indirect 83.5%, Task Success 89.3%",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code MCP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-glm53flash",
+          "method": "Direct (T=0)",
+          "model": "GLM-5.3-Flash",
+          "score": 84.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 76.6%, Explicit 87.4%, Natural 85.8%, Indirect 81.6%, Task Success 85.8%",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-ds41flash",
+          "method": "Direct (T=0)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 82.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 71.4%, Explicit 86.1%, Natural 82.5%, Indirect 79.5%, Task Success 82.5%",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-gemma4-31b",
+          "method": "Direct (T=0)",
+          "model": "Gemma 4 31B",
+          "score": 80.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 71.9%, Explicit 82.4%, Natural 81.1%, Indirect 79.2%, Task Success 85.8%",
+          "model_id": "gemma-4-31b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-nemotron35super",
+          "method": "Direct (T=0)",
+          "model": "Nemotron 3.5 Super",
+          "score": 79.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 68.9%, Explicit 83.5%, Natural 79.1%, Indirect 76.8%, Task Success 80.2%",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-kimik31pro",
+          "method": "Direct (T=0)",
+          "model": "Kimi K3.1 Pro",
+          "score": 78.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 69.2%, Explicit 81.8%, Natural 78.5%, Indirect 75.6%, Task Success 81.0%",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-qwen36-35b",
+          "method": "Direct (T=0)",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 78.4,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 67.5%, Explicit 82.1%, Natural 78.1%, Indirect 75.1%, Task Success 81.0%",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-qwen4-35b",
+          "method": "Direct (T=0)",
+          "model": "Qwen4-35B-A3B",
+          "score": 77.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 64.5%, Explicit 83.4%, Natural 77.5%, Indirect 72.8%, Task Success 78.0%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-qwen38-flash-next",
+          "method": "Direct (T=0)",
+          "model": "Qwen3.8-Flash-Next",
+          "score": 73.3,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 57.2%, Explicit 76.9%, Natural 74.4%, Indirect 68.6%, Task Success 76.6%",
+          "model_id": "qwen3-8-flash-next",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-qwen38-27b",
+          "method": "Direct (T=0)",
+          "model": "Qwen3.8-27B",
+          "score": 72.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 61.8%, Explicit 75.9%, Natural 72.8%, Indirect 69.9%, Task Success 79.1%",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-qwen35-9b",
+          "method": "Direct (T=0)",
+          "model": "Qwen3.5-9B",
+          "score": 72.4,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 57.9%, Explicit 77.8%, Natural 75.6%, Indirect 63.8%, Task Success 75.2%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-gemma4-26b",
+          "method": "Direct (T=0)",
+          "model": "Gemma 4 26B",
+          "score": 68.6,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 55.8%, Explicit 70.8%, Natural 67.8%, Indirect 67.1%, Task Success 78.7%",
+          "model_id": "gemma-4-26b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-museglimmer30b",
+          "method": "Direct (T=0)",
+          "model": "Muse Glimmer 30B",
+          "score": 68.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 55.0%, Explicit 71.8%, Natural 68.6%, Indirect 63.6%, Task Success 76.7%",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-gemma4-12b",
+          "method": "Direct (T=0)",
+          "model": "Gemma 4 12B",
+          "score": 67.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 54.8%, Explicit 72.5%, Natural 67.8%, Indirect 63.4%, Task Success 79.2%",
+          "model_id": "gemma-4-12b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-gemma4-e4b",
+          "method": "Direct (T=0)",
+          "model": "Gemma 4 E4B",
+          "score": 63.1,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 51.0%, Explicit 68.2%, Natural 63.5%, Indirect 57.8%, Task Success 81.2%",
+          "model_id": "gemma-4-e4b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-nemotron3-nano-omni",
+          "method": "Direct (T=0)",
+          "model": "Nemotron-3-Nano-Omni",
+          "score": 50.8,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "conditions": "All-Three 30.1%, Explicit 56.5%, Natural 53.6%, Indirect 42.2%, Task Success 51.5%",
+          "model_id": "nemotron-3-nano-omni",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-all-three-phrasings-strict",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 严格三措辞全对意图准确率 All-Three（%，742 条意图）",
+        "en": "Table 2 Secondary · Strict All-Three-Phrasings Intent Accuracy (%, 742 intents)"
+      },
+      "task": "Fraction of 742 intents where the model makes the correct first routing decision across all three phrasing styles (Explicit, Natural, Indirect).",
+      "split": "Full 742 intents (strict conjunction across 3 phrasings; Table 2)",
+      "protocol_version": "arXiv:2612.39366v1 · Table 2 (All-Three Phrasings)",
+      "metric": {
+        "id": "all-three-intent-accuracy",
+        "family": "accuracy",
+        "label": "All-Three Intent Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "tw-a3-haiku55",
+          "method": "Claude Code MCP",
+          "model": "Claude Haiku 5.5",
+          "score": 79.5,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code MCP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-a3-sonnet55",
+          "method": "Claude Code MCP",
+          "model": "Claude Sonnet 5.5",
+          "score": 76.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code MCP",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-a3-glm53flash",
+          "method": "Direct (T=0)",
+          "model": "GLM-5.3-Flash",
+          "score": 76.6,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-a3-gemma4-31b",
+          "method": "Direct (T=0)",
+          "model": "Gemma 4 31B",
+          "score": 71.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "model_id": "gemma-4-31b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-a3-ds41flash",
+          "method": "Direct (T=0)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 71.4,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-a3-kimik31pro",
+          "method": "Direct (T=0)",
+          "model": "Kimi K3.1 Pro",
+          "score": 69.2,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tw-a3-nemotron35super",
+          "method": "Direct (T=0)",
+          "model": "Nemotron 3.5 Super",
+          "score": 68.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39366v1",
+          "source_locator": "Table 2",
+          "model_id": "nemotron-3-5-super-120b",
+          "method_name": "Direct (T=0)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

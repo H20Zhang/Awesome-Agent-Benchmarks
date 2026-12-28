@@ -1,10 +1,10 @@
 {
   "benchmark_id": "browsecomp-plus-cm",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-26",
+  "next_sota_check_at": "2027-01-27",
   "comparability_notes": {
     "zh": "主轨道仅保留在独立的 553M 文档 ClimbMix 语料上的 Evidence Recall（反映 BrowseComp-Plus_CM 的真实检索难度，GPT-5.6 Sol 为 21.4%）。原 100K 查询构建语料（Query-built BrowseComp-Plus，84.3%）对照、回答准确率轨道及无工具闭卷对照分别记录在独立非主轨道中，避免旧语料分数虚高饱和度。",
     "en": "The primary track isolates Evidence Recall on the independent 553M-document ClimbMix corpus (21.4% for GPT-5.6 Sol), reflecting the true retrieval difficulty of BrowseComp-Plus_CM. The paired query-built BrowseComp-Plus control (84.3%), answer-accuracy tracks, and closed-book controls are separated into non-primary tracks so the smaller query-built corpus does not inflate saturation."
@@ -271,6 +271,166 @@
           "source": "https://arxiv.org/abs/2608.20317",
           "model_id": "qwen3-5-9b",
           "method_name": "Closed-book (no tools)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v2-cmass-bcp80-evidence-recall",
+      "primary": false,
+      "label": {
+        "zh": "v2 CMASS v1.0（BCP 80 题，ClimbMix 553M）· Recall@all (%)",
+        "en": "v2 CMASS v1.0 (BCP-80 on ClimbMix 553M) · Recall@all (%)"
+      },
+      "task": "Evidence discovery over ClimbMix 553M documents on the expanded 80-question CMASS v1.0 BrowseComp-Plus split with pooled qrels.",
+      "split": "80 BrowseComp-Plus questions on ClimbMix (553M docs); arXiv:2608.20317v2 Table 3",
+      "protocol_version": "paper-v2-cmass-v1.0-bcp80-climbmix-553m",
+      "metric": {
+        "id": "recall-at-all",
+        "family": "recall",
+        "label": "Recall@all (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "arXiv:2608.20317v2（2026-10-26）表 3：CMASS v1.0 将 BrowseComp-Plus_CM 扩充至 80 题并采用多系统池化标注（Recall@all %），与 v1 57 题主轨严格分轨。",
+        "en": "arXiv:2608.20317v2 (2026-10-26) Table 3: CMASS v1.0 expands BrowseComp-Plus_CM to 80 questions with pooled qrels (Recall@all %); kept separate from the v1 57-question primary track."
+      },
+      "entries": [
+        {
+          "id": "cmass-v2-gpt-6-1-sol",
+          "method": "PIIKA + ClimbMix BM25",
+          "model": "GPT-6.1 Sol",
+          "score": 12.1,
+          "date": "2026-10-26",
+          "source": "https://arxiv.org/html/2608.20317v2",
+          "source_locator": "Table 3 row (a1)",
+          "conditions": "P@all 38.2%, Hop Groundedness 75.5%, Mean tool calls 21.5, Acc 85.0% (Closed-book 52.5%)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "PIIKA + ClimbMix BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmass-v2-qwen3-5-9b",
+          "method": "PIIKA + ClimbMix BM25",
+          "model": "Qwen3.5-9B",
+          "score": 4.4,
+          "date": "2026-10-26",
+          "source": "https://arxiv.org/html/2608.20317v2",
+          "source_locator": "Table 3 row (a3)",
+          "conditions": "P@all 9.2%, Hop Groundedness 31.4%, Mean tool calls 49.9, Acc 16.3% (Closed-book 5.0%)",
+          "model_id": "qwen3-5-9b",
+          "method_name": "PIIKA + ClimbMix BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmass-v2-gemma-4-31b",
+          "method": "PIIKA + ClimbMix BM25",
+          "model": "Gemma 4 31B IT",
+          "score": 4.2,
+          "date": "2026-10-26",
+          "source": "https://arxiv.org/html/2608.20317v2",
+          "source_locator": "Table 3 row (a2)",
+          "conditions": "P@all 10.9%, Hop Groundedness 31.4%, Mean tool calls 23.5, Acc 27.5% (Closed-book 16.3%)",
+          "model_id": "gemma-4-31b",
+          "method_name": "PIIKA + ClimbMix BM25",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "v2-cmass-bcp80-answer-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "v2 CMASS v1.0（BCP 80 题，ClimbMix 553M）· 回答准确率 (%)",
+        "en": "v2 CMASS v1.0 (BCP-80 on ClimbMix 553M) · Answer Accuracy (%)"
+      },
+      "task": "Final-answer accuracy on the 80-question CMASS v1.0 BrowseComp-Plus split over ClimbMix 553M documents (v2 benchmark paper and Delegent harness).",
+      "split": "80 BrowseComp-Plus questions on ClimbMix (553M docs); CMASS v1.0",
+      "protocol_version": "cmass-v1.0-bcp80-climbmix-553m-answer-accuracy",
+      "metric": {
+        "id": "answer-accuracy",
+        "family": "accuracy",
+        "label": "Answer accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "CMASS v1.0 BCP-80（ClimbMix 553M 文档）回答准确率（%），包含原论文 v2 表 3 的 PIIKA 检索基线与 Delegent（2611.33098v1 表 2）的 Claude Code / 多智能体委派框架结果。",
+        "en": "Answer accuracy (%) on CMASS v1.0 BCP-80 over ClimbMix 553M documents, covering v2 Table 3 PIIKA baselines and Delegent (arXiv:2611.33098v1 Table 2) Claude Code / SLM-delegation harness runs."
+      },
+      "entries": [
+        {
+          "id": "delegent-claude-code-gpt-6-1-sol",
+          "method": "Claude Code alone (GPT-6.1 Sol)",
+          "model": "GPT-6.1 Sol",
+          "score": 90.0,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33098v1",
+          "source_locator": "Table 2 (BrowseComp-Plus 80 over ClimbMix)",
+          "conditions": "72/80 solved; $0.211 frontier cost/task (100% relative cost), 13.9 frontier calls/task",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Claude Code alone",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "delegent-gpt-6-1-sol-qwen3-8-27b",
+          "method": "Delegent (GPT-6.1 Sol + Qwen3.8-27B-FP8)",
+          "model": "GPT-6.1 Sol",
+          "score": 88.75,
+          "date": "2026-11-24",
+          "source": "https://arxiv.org/html/2611.33098v1",
+          "source_locator": "Table 2 (BrowseComp-Plus 80 over ClimbMix)",
+          "conditions": "71/80 solved; $0.066 frontier cost/task (31% relative cost), 6.2 frontier calls + 495.7 SLM calls/task",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Delegent ( + Qwen3.8-27B-FP8)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "cmass-v2-acc-gpt-6-1-sol",
+          "method": "PIIKA + ClimbMix BM25",
+          "model": "GPT-6.1 Sol",
+          "score": 85.0,
+          "date": "2026-10-26",
+          "source": "https://arxiv.org/html/2608.20317v2",
+          "source_locator": "Table 3 row (a1)",
+          "conditions": "R@all 12.1%, H.G. 75.5%, Closed-book 52.5%",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "PIIKA + ClimbMix BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmass-v2-acc-gemma-4-31b",
+          "method": "PIIKA + ClimbMix BM25",
+          "model": "Gemma 4 31B IT",
+          "score": 27.5,
+          "date": "2026-10-26",
+          "source": "https://arxiv.org/html/2608.20317v2",
+          "source_locator": "Table 3 row (a2)",
+          "conditions": "R@all 4.2%, H.G. 31.4%, Closed-book 16.3%",
+          "model_id": "gemma-4-31b",
+          "method_name": "PIIKA + ClimbMix BM25",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cmass-v2-acc-qwen3-5-9b",
+          "method": "PIIKA + ClimbMix BM25",
+          "model": "Qwen3.5-9B",
+          "score": 16.3,
+          "date": "2026-10-26",
+          "source": "https://arxiv.org/html/2608.20317v2",
+          "source_locator": "Table 3 row (a3)",
+          "conditions": "R@all 4.4%, H.G. 31.4%, Closed-book 5.0%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "PIIKA + ClimbMix BM25",
           "source_kind": "benchmark-paper"
         }
       ]

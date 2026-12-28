@@ -1,14 +1,14 @@
 {
   "benchmark_id": "sregym",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
-  "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-22",
-  "extraction_source": "note-evidence",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "official-leaderboard-and-paper-table3",
   "comparability_notes": {
-    "zh": "提取自 SREGym 原文表 3（arXiv:2605.07161v4，90 项实时 Kubernetes 故障 × 3 轮）。主轨道记录更贴近生产的含噪声端到端解决率（Noisy E2E %），辅助轨道记录无噪声端到端解决率（Clean E2E %）。",
-    "en": "Extracted verbatim from SREGym Table 3 (arXiv:2605.07161v4, 90 live Kubernetes problems × 3 runs). Primary track records production-realistic Noisy E2E (%); secondary track records Clean E2E (%)."
+    "zh": "严格按题集版本拆分轨道：主轨道与无噪声对照轨道完整保留 SREGym 原文表 3（arXiv:2605.07161v4，90 项 SREGym-0508 实时 Kubernetes 故障 × 3 轮，Noisy E2E 最高 53.7%）。官方实时榜单 sregym.com/leaderboard 已切换至 85 题的 SREGym-1120 队列（保留 70 题 + 新增 15 项 Slack Spine/Saleor 故障、移除 20 项废弃题），为杜绝跨分母混排，将其新提交（含第三方代理 Chiron 72.9% Noisy、Radar 95.2% Clean、MeldHQ 89.4% Clean 及 GitHub Copilot 5 款模型）单列在独立辅助轨道。",
+    "en": "Strictly cohort-partitioned: the primary Noisy E2E and Clean E2E tracks preserve SREGym Table 3 verbatim (arXiv:2605.07161v4, 90-fault SREGym-0508 × 3 runs, top Noisy E2E 53.7%). Because the official live board at sregym.com/leaderboard migrated to the 85-fault SREGym-1120 cohort (70 retained + 15 Slack Spine/Saleor faults, 20 deprecated removed), live submissions (Chiron 72.9% Noisy; Radar 95.2% Clean; MeldHQ 89.4% Clean; and 5 GitHub Copilot configs) are tracked on separate secondary tracks to prevent denominator mixing."
   },
   "tracks": [
     {
@@ -45,7 +45,7 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Noisy E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-sonnet-4-6",
           "method_name": "Claude Code"
         },
@@ -57,7 +57,7 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Noisy E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-4",
           "method_name": "Codex"
         },
@@ -69,7 +69,7 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Noisy E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-sonnet-4-6",
           "method_name": "Stratus"
         },
@@ -81,7 +81,7 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Noisy E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "kimi-k2-5",
           "method_name": "Stratus"
         }
@@ -121,7 +121,7 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Clean E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-sonnet-4-6",
           "method_name": "Claude Code"
         },
@@ -133,7 +133,7 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Clean E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-sonnet-4-6",
           "method_name": "Stratus"
         },
@@ -145,7 +145,7 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Clean E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-4",
           "method_name": "Codex"
         },
@@ -157,9 +157,161 @@
           "date": "2026-05-08",
           "source": "https://arxiv.org/html/2605.07161v4",
           "source_locator": "Table 3 (Clean E2E)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "kimi-k2-5",
           "method_name": "Stratus"
+        }
+      ]
+    },
+    {
+      "track_id": "sregym-1120-live-85-noisy",
+      "primary": false,
+      "label": {
+        "zh": "官方实时榜单 SREGym-1120（85 题含噪声）· Noisy E2E (%)",
+        "en": "Official Live SREGym-1120 Cohort (85 Faults, Noisy) · Noisy E2E (%)"
+      },
+      "task": "Diagnose and programmatically mitigate 85 live Kubernetes incidents in the SREGym-1120 cohort under ambient noise.",
+      "split": "SREGym-1120 (85 faults, Noisy)",
+      "protocol_version": "sregym.com/leaderboard · SREGym-1120 (Noisy)",
+      "metric": {
+        "id": "sregym-1120-noisy-e2e",
+        "family": "success-rate",
+        "label": "SREGym-1120 Noisy E2E (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方实时榜单 sregym.com/leaderboard（SREGym-1120 队列 85 题，含背景噪声）新提交记录（含第三方代理 Chiron + Claude Code）。",
+        "en": "Official live leaderboard at sregym.com/leaderboard on the 85-fault SREGym-1120 cohort under ambient noise (including 3rd-party agent Chiron + Claude Code)."
+      },
+      "entries": [
+        {
+          "id": "sregym1120-chiron-sonnet46-noisy",
+          "method": "Chiron + Claude Code (3rd-party)",
+          "model": "Claude Sonnet 4.6 (medium)",
+          "score": 72.9,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Noisy (Diag 87.1%, Mit 80.6%, 732K tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "Chiron + Claude Code (3rd-party)"
+        }
+      ]
+    },
+    {
+      "track_id": "sregym-1120-live-85-clean",
+      "primary": false,
+      "label": {
+        "zh": "官方实时榜单 SREGym-1120（85 题无噪声）· Clean E2E (%)",
+        "en": "Official Live SREGym-1120 Cohort (85 Faults, Clean) · Clean E2E (%)"
+      },
+      "task": "Diagnose and programmatically mitigate 85 live Kubernetes incidents in the SREGym-1120 cohort without ambient noise.",
+      "split": "SREGym-1120 (85 faults, Clean)",
+      "protocol_version": "sregym.com/leaderboard · SREGym-1120 (Clean)",
+      "metric": {
+        "id": "sregym-1120-clean-e2e",
+        "family": "success-rate",
+        "label": "SREGym-1120 Clean E2E (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方实时榜单 sregym.com/leaderboard（SREGym-1120 队列 85 题，无背景噪声）新提交记录（含第三方代理 Radar、MeldHQ 及 GitHub Copilot 5 款模型）。",
+        "en": "Official live leaderboard at sregym.com/leaderboard on the 85-fault SREGym-1120 cohort without ambient noise (3rd-party Radar/MeldHQ and 5 GitHub Copilot configs)."
+      },
+      "entries": [
+        {
+          "id": "sregym1120-radar-opus55-clean",
+          "method": "Radar + Claude Code (3rd-party)",
+          "model": "Claude Opus 5.5 (medium)",
+          "score": 95.2,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Clean (Diag 98.9%, Mit 95.9%, 619K tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Radar + Claude Code (3rd-party)"
+        },
+        {
+          "id": "sregym1120-meldhq-sonnet55-clean",
+          "method": "MeldHQ MCP + Claude Code (3rd-party)",
+          "model": "Claude Sonnet 5.5 (medium)",
+          "score": 89.4,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Clean (Diag 94.1%, Mit 91.4%, 585K tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "MeldHQ MCP + Claude Code (3rd-party)"
+        },
+        {
+          "id": "sregym1120-copilot-gpt56sol-clean",
+          "method": "GitHub Copilot",
+          "model": "GPT-5.6 Sol (max)",
+          "score": 72.2,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Clean (Diag 83.3%, Mit 83.7%, 2.45M tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "GitHub Copilot"
+        },
+        {
+          "id": "sregym1120-copilot-sonnet5-clean",
+          "method": "GitHub Copilot",
+          "model": "Claude Sonnet 5 (medium)",
+          "score": 70.7,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Clean (Diag 85.2%, Mit 77.8%, 4.01M tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-5",
+          "method_name": "GitHub Copilot"
+        },
+        {
+          "id": "sregym1120-copilot-gpt55-clean",
+          "method": "GitHub Copilot",
+          "model": "GPT-5.5 (max)",
+          "score": 70.0,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Clean (Diag 81.9%, Mit 76.7%, 1.55M tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "GitHub Copilot"
+        },
+        {
+          "id": "sregym1120-copilot-gpt56terra-clean",
+          "method": "GitHub Copilot",
+          "model": "GPT-5.6 Terra (max)",
+          "score": 70.0,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Clean (Diag 82.6%, Mit 80.4%, 3.09M tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "GitHub Copilot"
+        },
+        {
+          "id": "sregym1120-copilot-opus48-clean",
+          "method": "GitHub Copilot",
+          "model": "Claude Opus 4.8 (medium)",
+          "score": 69.3,
+          "date": "2026-11-20",
+          "source": "https://www.sregym.com/leaderboard",
+          "source_locator": "SREGym-1120 Live Clean (Diag 81.1%, Mit 75.6%, 2.82M tok)",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "GitHub Copilot"
         }
       ]
     }

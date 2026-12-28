@@ -18,7 +18,7 @@
 | **Core Focus** | HuggingFace Apache-2.0 multilingual coding-agent session memory retrieval benchmark (676 questions across 3,642 real Claude Code, Codex, pi, Cursor, OpenCode, and Gemini CLI traces; 350,569 messages) scored deterministically via top-8 message hit and MRR. |
 | **Evaluation Facets** | `Long-term recall` · `Code and research workspaces` · `Offline execution traces` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` |
 | **Primary Artifacts** | [📄 Paper](https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/README.md) · [💻 Code](https://huggingface.co/datasets/huggingface/recall-eval/blob/dde312766314aa0e9b52a0066cad8b7bb8a21533/baseline.py) · [📦 Data](https://huggingface.co/datasets/huggingface/recall-eval) · [📊 Results JSON](../data/results/recall-eval.json) |
-| **Related Benchmarks** | [LifeTrail](lifetrail.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [HEAMS](heams.en.md) · [ImplicitMemBench](implicitmembench.en.md) |
+| **Related Benchmarks** | [LifeTrail](lifetrail.en.md) · [Rashomon Recall (LSREP)](rashomon-recall.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [HEAMS](heams.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

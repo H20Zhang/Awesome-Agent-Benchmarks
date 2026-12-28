@@ -17,8 +17,8 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-05-08` |
 | **核心考察** | 基于实时 Kubernetes 集群、47 种故障原语（含 eBPF/亚稳态故障）、背景噪声注入与 MCP 接口的云原生 SRE 诊断缓解基准（90 题 × 3 轮）。 |
 | **评测维度** | `终端与系统运维` · `调试与缺陷修复` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.07161v4) · [💻 代码](https://github.com/SREGym/SREGym) · [📊 结构化结果 JSON](../data/results/sregym.json) · [📚 引用 27](https://www.semanticscholar.org/paper/22e9c3d3b34aa9442cb5c639998be48c03248f09) |
-| **相关评测** | [Terminal-Bench](terminal-bench.md) · [Terminal-Bench 2.1](terminal-bench-2-1.md) · [TwinEnv-Bench](twinenv-bench.md) · [Long-Horizon-Terminal-Bench](long-horizon-terminal-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.07161v4) · [💻 代码](https://github.com/SREGym/SREGym) · [🏆 榜单](https://www.sregym.com/leaderboard) · [📊 结构化结果 JSON](../data/results/sregym.json) · [📚 引用 33](https://openalex.org/W7160843318) |
+| **相关评测** | [Production Engineering Benchmark (PEB)](peb.md) · [Terminal-Bench](terminal-bench.md) · [Terminal-Bench 2.1](terminal-bench-2-1.md) · [TwinEnv-Bench](twinenv-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="SREGym 主轨道成绩对比图（Noisy E2E (%)）" src="../assets/charts/sregym-light.svg" width="100%" />
 </picture>
 
-<sub>Noisy E2E (%) · 8 条已记录结果 · 3 个骨干模型 · 已记录最佳：53.7%（Claude Code / Claude Sonnet 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/sregym.json)</sub>
+<sub>Noisy E2E (%) · 16 条已记录结果 · 10 个骨干模型 · 已记录最佳：53.7%（Claude Code / Claude Sonnet 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/sregym.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 ## 证据边界与阅读记录

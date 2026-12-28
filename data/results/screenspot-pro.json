@@ -1,14 +1,14 @@
 {
   "benchmark_id": "screenspot-pro",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "official-leaderboard",
   "comparability_notes": {
-    "zh": "提取自 ScreenSpot-Pro 官方实时排行榜 `gui-agent.github.io/grounding-leaderboard/`（101 款模型，2026-12-05 核验）。主轨道严格限定单次前向直接定位（Single-pass，最高 73.37%）；多轮缩放/代理搜索/多模型级联（最高 85.71%）严格独立置于次级轨道，避免推理算力预算混排。",
-    "en": "Extracted verbatim from official `gui-agent.github.io/grounding-leaderboard/` (101 models, verified 2026-12-05). Primary track strictly isolates single-pass direct grounding (best 73.37%); multi-pass zoom-in, agentic search, and multi-model cascades (best 85.71%) are separated onto a secondary track."
+    "zh": "提取自 ScreenSpot-Pro 官方实时排行榜 `gui-agent.github.io/grounding-leaderboard/`（112 款模型，2026-12-27 核验）。主轨道严格限定单次前向直接定位（Single-pass，KV-Ground-V2 T1 刷新至 78.81%，Duvo Eye-2 达 75.21%）；多轮缩放/代理搜索/多模型级联（KV-Ground-V2 T4 自验证刷新至 87.29%）严格独立置于次级轨道，避免推理算力预算混排。",
+    "en": "Extracted verbatim from official `gui-agent.github.io/grounding-leaderboard/` (112 models, verified 2026-12-27). Primary track strictly isolates single-pass direct grounding (KV-Ground-V2 T1 reaches 78.81%, Duvo Eye-2 reaches 75.21%); multi-pass zoom-in, self-verification, and multi-model cascades (KV-Ground-V2 T4 reaches 87.29%) are separated onto a secondary track."
   },
   "tracks": [
     {
@@ -20,7 +20,7 @@
       },
       "task": "Single-pass pure-screenshot GUI grounding across 23 high-resolution professional desktop apps and 3 OSes.",
       "split": "Full ScreenSpot-Pro (26 software buckets, Single-pass direct)",
-      "protocol_version": "gui-agent.github.io/grounding-leaderboard (2026-12-05 · single-pass)",
+      "protocol_version": "gui-agent.github.io/grounding-leaderboard (2026-12-27 · single-pass)",
       "metric": {
         "id": "grounding-accuracy",
         "family": "localization-accuracy",
@@ -41,6 +41,32 @@
         "en": "Strict single-pass track; multi-pass zoom-in and cascade systems (up to 85.71%) are isolated below."
       },
       "entries": [
+        {
+          "id": "ssp-kv-ground-v2-t1",
+          "method": "Direct (Single-pass, T1)",
+          "model": "KV-Ground-V2 (27B)",
+          "score": 78.81,
+          "date": "2026-12-27",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (KV-Ground-V2 (T1, single call))",
+          "conditions": "Single call on full screenshot, Text 90.28% / Icon 60.26%, temp=0, rescored on all 1,581 official annotations",
+          "source_kind": "official-leaderboard",
+          "model_id": "kv-ground-v2-27b",
+          "method_name": "Direct (Single-pass, T1)"
+        },
+        {
+          "id": "ssp-duvo-eye-2",
+          "method": "Duvo Eye-2 (SFT + 2x GRPO)",
+          "model": "Holo-3.1-35B-A3B",
+          "score": 75.21,
+          "date": "2026-12-27",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Duvo Eye-2 (Holo-3.1-35B-A3B + SFT/GRPO))",
+          "conditions": "Single pass thinking disabled, temp=0, Text 83.93% / Icon 61.09%, rescored on all 1,581 annotations",
+          "source_kind": "official-leaderboard",
+          "model_id": "holo3-1-35b-a3b",
+          "method_name": "Duvo Eye-2 (SFT + 2x GRPO)"
+        },
         {
           "id": "ssp-indeed-ui-8b",
           "method": "Direct (Single-pass)",
@@ -88,6 +114,19 @@
           "source_kind": "official-leaderboard",
           "model_id": "holo3-1-35b-a3b",
           "method_name": "Duvo Eye-1 (LoRA)"
+        },
+        {
+          "id": "ssp-gama-27b-lora",
+          "method": "GAMA-27B-LoRA (lumi-vl-27b-cua)",
+          "model": "Qwen3.5-27B",
+          "score": 71.73,
+          "date": "2026-12-22",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (GAMA-27B-LoRA)",
+          "conditions": "Standalone rank-64 LoRA single pass on full screenshot, Text 83.01% / Icon 53.48%, rescored on 1,581 annotations",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-27b",
+          "method_name": "GAMA-27B-LoRA (lumi-vl-27b-cua)"
         },
         {
           "id": "ssp-holo2-235b-a22b",
@@ -196,7 +235,7 @@
       },
       "task": "Multi-pass visual search, iterative zoom-in, and multi-model cascade grounding on ScreenSpot-Pro.",
       "split": "Full ScreenSpot-Pro (Multi-pass test-time search/cascade)",
-      "protocol_version": "gui-agent.github.io/grounding-leaderboard (2026-12-05 · multi-pass)",
+      "protocol_version": "gui-agent.github.io/grounding-leaderboard (2026-12-27 · multi-pass)",
       "metric": {
         "id": "grounding-accuracy-multipass",
         "family": "localization-accuracy",
@@ -217,6 +256,19 @@
         "en": "Multi-call test-time scaling track; not comparable to single-pass direct grounding."
       },
       "entries": [
+        {
+          "id": "ssp-mp-kv-ground-v2-t4",
+          "method": "Self-Verify Agent (T4, ~14 calls)",
+          "model": "KV-Ground-V2 (27B)",
+          "score": 87.29,
+          "date": "2026-12-27",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (KV-Ground-V2 (T4, self-verify))",
+          "conditions": "~14 calls/example self-verify/search/vote (tuned on ScreenSpot-Pro), Text 95.19% / Icon 74.50%",
+          "source_kind": "official-leaderboard",
+          "model_id": "kv-ground-v2-27b",
+          "method_name": "Self-Verify Agent (T4, ~14 calls)"
+        },
         {
           "id": "ssp-mp-gama-cascade",
           "method": "GAMA-Cascade",
@@ -240,6 +292,32 @@
           "source_kind": "official-leaderboard",
           "model_id": null,
           "method_name": "GroundCascade"
+        },
+        {
+          "id": "ssp-mp-kv-ground-v2-t3",
+          "method": "Prescale 1.5x + 2-Pass Zoom-In (T3)",
+          "model": "KV-Ground-V2 (27B)",
+          "score": 84.19,
+          "date": "2026-12-27",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (KV-Ground-V2 (T3, prescale + zoom-in))",
+          "conditions": "1.5x upscale below 8.4 MP + 2-pass zoom-in (tuned on ScreenSpot-Pro), Text 92.94% / Icon 70.03%",
+          "source_kind": "official-leaderboard",
+          "model_id": "kv-ground-v2-27b",
+          "method_name": "Prescale 1.5x + 2-Pass Zoom-In (T3)"
+        },
+        {
+          "id": "ssp-mp-kv-ground-v2-t2",
+          "method": "2-Pass 4x Zoom-In (T2)",
+          "model": "KV-Ground-V2 (27B)",
+          "score": 83.43,
+          "date": "2026-12-27",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (KV-Ground-V2 (T2, zoom-in))",
+          "conditions": "Two calls with 4x zoom around first prediction (tuned on ScreenSpot-Pro), Text 92.73% / Icon 68.38%",
+          "source_kind": "official-leaderboard",
+          "model_id": "kv-ground-v2-27b",
+          "method_name": "2-Pass 4x Zoom-In (T2)"
         },
         {
           "id": "ssp-mp-indeed-ui-32b-zoomin",
@@ -266,6 +344,45 @@
           "method_name": "Zoom-in (Multi-pass)"
         },
         {
+          "id": "ssp-mp-consistency-router",
+          "method": "Zoom-Consistency Router (2-step ensemble)",
+          "model": "KV-Ground-8B + Qwen3.5-27B",
+          "score": 80.9,
+          "date": "2026-12-22",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (KV-Ground-8B + Qwen3.5-27B Consistency Router)",
+          "conditions": "Heterogeneous 2-step zoom-in ensemble with crop-center confidence routing, Text 90.38% / Icon 65.56%",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Zoom-Consistency Router (2-step ensemble)"
+        },
+        {
+          "id": "ssp-mp-dvb-fovea-v2",
+          "method": "DVB-Fovea v2 (9-Proposal Consensus)",
+          "model": "Indeed-UI-8B + Qwen3.8-27B + Holo1.5-3B + Qwen3.5-9B",
+          "score": 80.52,
+          "date": "2026-12-27",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (DVB-Fovea v2)",
+          "conditions": "9 spatial-consensus proposals across 4 models, Text 90.38% / Icon 64.57%",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "DVB-Fovea v2 (9-Proposal Consensus)"
+        },
+        {
+          "id": "ssp-mp-duvo-eye-2-zoomin",
+          "method": "Duvo Eye-2 (2-Pass Zoom In)",
+          "model": "Holo-3.1-35B-A3B",
+          "score": 79.7,
+          "date": "2026-12-27",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (Duvo Eye-2 (Zoom In))",
+          "conditions": "Two passes with 50% crop resize around first prediction, Text 87.41% / Icon 67.22%",
+          "source_kind": "official-leaderboard",
+          "model_id": "holo3-1-35b-a3b",
+          "method_name": "Duvo Eye-2 (2-Pass Zoom In)"
+        },
+        {
           "id": "ssp-mp-holo2-235b-agentic",
           "method": "Agentic Grounding",
           "model": "Holo2-235B-A22B",
@@ -276,6 +393,19 @@
           "source_kind": "official-leaderboard",
           "model_id": "holo2-235b-a22b",
           "method_name": "Agentic Grounding"
+        },
+        {
+          "id": "ssp-mp-gama-27b-lora-zoom50",
+          "method": "GAMA-27B-LoRA-Zoom50 (2-Pass)",
+          "model": "Qwen3.5-27B",
+          "score": 78.05,
+          "date": "2026-12-22",
+          "source": "https://gui-agent.github.io/grounding-leaderboard/",
+          "source_locator": "results/screenspot_pro.json (GAMA-27B-LoRA-Zoom50)",
+          "conditions": "Two-pass 50% crop refinement on lumi-vl-27b-cua, Text 87.10% / Icon 63.41%",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-27b",
+          "method_name": "GAMA-27B-LoRA-Zoom50 (2-Pass)"
         },
         {
           "id": "ssp-mp-dvb-fovea",

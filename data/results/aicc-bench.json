@@ -1,0 +1,365 @@
+{
+  "benchmark_id": "aicc-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AICC Bench 原文表 3（932 通保留固定调度双声道通话，2×H100 实时流式运行、共享 BM25 索引、Whisper large-v3-turbo 转录、DeepSeek-V4.1-Flash 评分）：主轨记录 Web 保留集 5 秒及时口语准确率（%），辅轨分别记录 Web 回复末尾（Full）及 Docs 保留集 5 秒与 Full 准确率（%）。",
+    "en": "Extracted from AICC Bench Table 3 (932 held-out Fixed-schedule stereo calls on 2x H100 GPUs over shared BM25 indices, transcribed by Whisper large-v3-turbo and graded by DeepSeek-V4.1-Flash): primary track records Web 5-second timely spoken accuracy (%), with Web Full, Docs 5 s, and Docs Full on separate non-primary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-web-5s-spoken-accuracy",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · Web 保留集 5 秒及时口语准确率 (%)",
+        "en": "Table 3 Primary · Held-out Web 5-Second Timely Spoken Accuracy (%)"
+      },
+      "task": "Full-duplex streaming voice assistant retrieval triggering and timely spoken answer delivery within 5 seconds of caller question end.",
+      "split": "732 held-out Fixed Web calls / 1,360 questions over 979,110-passage BM25 index (Table 3)",
+      "protocol_version": "arXiv:2612.30293v1 · Table 3 (Fixed schedule, 20 ms streaming on 2x H100, BM25 top-5, Whisper large-v3-turbo + DeepSeek-V4.1-Flash judge)",
+      "metric": {
+        "id": "web-5s-spoken-accuracy",
+        "family": "accuracy",
+        "label": "Web 5 s Spoken Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（Web 保留集）：AICC Bench 全部 732 通保留固定调度（Fixed）英文双声道语音通话（共 1,360 道知识问答，共享 979,110 段落 BM25 索引，双 H100 GPU 实时 20 ms 帧流式回放，Whisper large-v3-turbo 转录并由 DeepSeek-V4.1-Flash 评分、Qwen4-35B-A3B 交叉复核）；报告检索决策 Source F1（%）、证据命中率 Hit（%）、首语音延迟 Start（秒）及 5 秒、10 秒、Cut、Full 与整通电话 Calls 正确率（%）。",
+        "en": "Table 3 (Held-out Web split): All 732 held-out Fixed-schedule English stereo voice calls (1,360 knowledge questions over a shared 979,110-passage BM25 index, streamed at 20 ms frames on 2x H100 GPUs, transcribed by Whisper large-v3-turbo, graded by DeepSeek-V4.1-Flash and cross-checked by Qwen4-35B-A3B), reporting Search Source F1 (%), evidence Hit (%), median Start latency (s), and spoken accuracy at 5 s, 10 s, Cut, Full, and whole-Call (%)."
+      },
+      "entries": [
+        {
+          "id": "aicc-web5s-realtime1-mini",
+          "method": "Realtime1-Mini (+ Qwen4-35B-A3B FP8 reader)",
+          "model": "Realtime1-Mini",
+          "score": 35.9,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "conditions": "Source F1 45.1%, Hit 31.1%, Start 1.18s, 10s 58.0%, Cut 58.9%, Full 60.1%, Later 67.2%, Calls 43.2%",
+          "model_id": null,
+          "method_name": "Realtime1-Mini (+ Qwen4-35B-A3B FP8 reader)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-web5s-amphionlive-4b",
+          "method": "AmphionLive-4B (+ Qwen4-35B-A3B FP8 reader)",
+          "model": "AmphionLive-4B",
+          "score": 18.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "conditions": "Source F1 2.2%, Hit 1.9%, Start 1.56s, 10s 25.7%, Cut 25.9%, Full 27.0%, Later 31.5%, Calls 15.4%",
+          "model_id": null,
+          "method_name": "AmphionLive-4B (+ Qwen4-35B-A3B FP8 reader)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-web5s-qwen3-8-27b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3.8-27B + Qwen3-TTS)",
+          "model": "Qwen3.8-27B",
+          "score": 14.3,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "conditions": "Source F1 57.7%, Hit 43.0%, Start 2.11s, 10s 37.2%, Cut 38.7%, Full 39.9%, Later 43.0%, Calls 26.1%",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-web5s-qwen4-35b-a3b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen4-35B-A3B + Qwen3-TTS)",
+          "model": "Qwen4-35B-A3B",
+          "score": 7.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "conditions": "Source F1 57.2%, Hit 36.0%, Start 1.72s, 10s 20.2%, Cut 20.6%, Full 21.5%, Later 23.1%, Calls 12.0%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-web5s-moshirag",
+          "method": "MoshiRAG (+ Qwen4-35B-A3B FP8 reader)",
+          "model": "MoshiRAG",
+          "score": 6.5,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "conditions": "Source F1 68.1%, Hit 41.1%, Start 0.64s, 10s 22.4%, Cut 21.9%, Full 25.5%, Later 27.5%, Calls 14.2%",
+          "model_id": null,
+          "method_name": "MoshiRAG (+ Qwen4-35B-A3B FP8 reader)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-web-full-spoken-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · Web 保留集回复末尾口语准确率 Full (%)",
+        "en": "Table 3 Secondary · Held-out Web Full Spoken Accuracy (%)"
+      },
+      "task": "Spoken answer accuracy evaluated at full reply completion on held-out Web calls.",
+      "split": "732 held-out Fixed Web calls / 1,360 questions (Table 3, Full)",
+      "protocol_version": "arXiv:2612.30293v1 · Table 3 (Web Full)",
+      "metric": {
+        "id": "web-full-spoken-accuracy",
+        "family": "accuracy",
+        "label": "Web Full Spoken Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "aicc-webfull-realtime1-mini",
+          "method": "Realtime1-Mini (Full-duplex)",
+          "model": "Realtime1-Mini",
+          "score": 60.1,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "model_id": null,
+          "method_name": "Realtime1-Mini (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-webfull-qwen3-8-27b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "model": "Qwen3.8-27B",
+          "score": 39.9,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-webfull-amphionlive-4b",
+          "method": "AmphionLive-4B (Full-duplex)",
+          "model": "AmphionLive-4B",
+          "score": 27.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "model_id": null,
+          "method_name": "AmphionLive-4B (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-webfull-moshirag",
+          "method": "MoshiRAG (Full-duplex)",
+          "model": "MoshiRAG",
+          "score": 25.5,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "model_id": null,
+          "method_name": "MoshiRAG (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-webfull-qwen4-35b-a3b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "model": "Qwen4-35B-A3B",
+          "score": 21.5,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Web)",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-docs-5s-spoken-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · Docs 保留集 5 秒及时口语准确率 (%)",
+        "en": "Table 3 Secondary · Held-out Docs 5-Second Timely Spoken Accuracy (%)"
+      },
+      "task": "Timely 5-second spoken accuracy on version-specific software documentation calls.",
+      "split": "200 held-out Fixed Docs calls / 250 questions over 25,251-passage BM25 index (Table 3, 5 s)",
+      "protocol_version": "arXiv:2612.30293v1 · Table 3 (Docs 5 s)",
+      "metric": {
+        "id": "docs-5s-spoken-accuracy",
+        "family": "accuracy",
+        "label": "Docs 5 s Spoken Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "aicc-docs5s-realtime1-mini",
+          "method": "Realtime1-Mini (Full-duplex)",
+          "model": "Realtime1-Mini",
+          "score": 14.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "conditions": "Source F1 96.2%, Hit 94.4%, Start 2.10s, 10s 48.8%, Cut 67.2%, Full 68.4%, Calls 63.0%",
+          "model_id": null,
+          "method_name": "Realtime1-Mini (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docs5s-amphionlive-4b",
+          "method": "AmphionLive-4B (Full-duplex)",
+          "model": "AmphionLive-4B",
+          "score": 5.6,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "conditions": "Source F1 2.3%, Hit 1.2%, Start 1.63s, 10s 7.6%, Full 10.4%, Calls 5.0%",
+          "model_id": null,
+          "method_name": "AmphionLive-4B (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docs5s-moshirag",
+          "method": "MoshiRAG (Full-duplex)",
+          "model": "MoshiRAG",
+          "score": 4.8,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "conditions": "Source F1 84.7%, Hit 72.8%, Start 0.46s, 10s 14.8%, Full 20.4%, Calls 15.0%",
+          "model_id": null,
+          "method_name": "MoshiRAG (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docs5s-qwen3-8-27b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "model": "Qwen3.8-27B",
+          "score": 3.2,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "conditions": "Source F1 70.4%, Hit 86.4%, Start 3.97s, 10s 8.4%, Full 16.8%, Calls 15.0%",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docs5s-qwen4-35b-a3b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "model": "Qwen4-35B-A3B",
+          "score": 0.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "conditions": "Source F1 84.0%, Hit 79.6%, Start 2.33s, 10s 2.8%, Full 4.4%, Calls 3.0%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-docs-full-spoken-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · Docs 保留集回复末尾口语准确率 Full (%)",
+        "en": "Table 3 Secondary · Held-out Docs Full Spoken Accuracy (%)"
+      },
+      "task": "Spoken answer accuracy at reply end on version-specific software documentation calls.",
+      "split": "200 held-out Fixed Docs calls / 250 questions (Table 3, Full)",
+      "protocol_version": "arXiv:2612.30293v1 · Table 3 (Docs Full)",
+      "metric": {
+        "id": "docs-full-spoken-accuracy",
+        "family": "accuracy",
+        "label": "Docs Full Spoken Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "aicc-docsfull-realtime1-mini",
+          "method": "Realtime1-Mini (Full-duplex)",
+          "model": "Realtime1-Mini",
+          "score": 68.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "model_id": null,
+          "method_name": "Realtime1-Mini (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docsfull-moshirag",
+          "method": "MoshiRAG (Full-duplex)",
+          "model": "MoshiRAG",
+          "score": 20.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "model_id": null,
+          "method_name": "MoshiRAG (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docsfull-qwen3-8-27b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "model": "Qwen3.8-27B",
+          "score": 16.8,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docsfull-amphionlive-4b",
+          "method": "AmphionLive-4B (Full-duplex)",
+          "model": "AmphionLive-4B",
+          "score": 10.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "model_id": null,
+          "method_name": "AmphionLive-4B (Full-duplex)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "aicc-docsfull-qwen4-35b-a3b",
+          "method": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "model": "Qwen4-35B-A3B",
+          "score": 4.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.30293v1",
+          "source_locator": "Table 3 (Docs)",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Streaming Cascade (MiMo-V2.5-ASR + Qwen3-TTS)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

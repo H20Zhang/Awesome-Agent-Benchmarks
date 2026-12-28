@@ -1,10 +1,10 @@
 {
   "benchmark_id": "secprbench",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-23",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "严格按子集隔离：主轨道收录表 2 全量 265 组漏洞提交上的 9 套直接代码审查智能体 Recall (%)；表 11 中仅评测了 260 题配对子集的 Anthropic Defending Code 专有安全脚手架（81.5% vs Direct Opus 5.5 73.8%）独立保留于辅助轨道，绝不混池比较。",

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-06-15` |
 | **核心考察** | 在预置 17 款已登录 Next.js 消费级应用与约 4.2 万条跨应用一致个人历史记录的 Ubuntu 桌面上，通过 184 项源于 OpenClaw 社区的真实个人助理请求评测计算机操控代理的个性化跨应用规划与执行。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `网页与实时搜索` · `数据库与表格` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.16748v1) · [💻 代码](https://github.com/ljang0/MyPCBench) · [📦 数据](https://huggingface.co/datasets/ljang0/mypcbench-qemu-baseline) · [🌐 项目](https://mypcbench.com) · [📊 结构化结果 JSON](../data/results/mypcbench.json) · [📚 引用 16](https://www.semanticscholar.org/paper/c7319bf318f09a0e7a429e98045856e240b25bc5) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2606.16748v1) · [💻 代码](https://github.com/ljang0/MyPCBench) · [📦 数据](https://huggingface.co/datasets/ljang0/mypcbench-qemu-baseline) · [🌐 项目](https://mypcbench.com) · [🏆 榜单](https://mypcbench.com/) · [📊 结构化结果 JSON](../data/results/mypcbench.json) · [📚 引用 17](https://openalex.org/W7164880355) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [OS-Omni](os-omni.md) · [OS-Marathon](os-marathon.md) · [DuplexGUI](duplexgui.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="MyPCBench 主轨道成绩对比图（Perfect Task Rate (%)）" src="../assets/charts/mypcbench-light.svg" width="100%" />
 </picture>
 
-<sub>Perfect Task Rate (%) · 10 条已记录结果 · 5 个骨干模型 · 已记录最佳：55.4%（CUA + Bash / Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mypcbench.json)</sub>
+<sub>Perfect Task Rate (%) · 21 条已记录结果 · 10 个骨干模型 · 已记录最佳：58.2%（CUA + Bash (2026-07-15 rescore) / Claude Opus 4.6） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/mypcbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

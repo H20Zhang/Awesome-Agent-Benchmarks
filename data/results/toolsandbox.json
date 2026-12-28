@@ -1,14 +1,14 @@
 {
   "benchmark_id": "toolsandbox",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
-  "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-23",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "提取自 ToolSandbox 原文表 5（13 款模型，1,032 个场景，默认提示）。主轨道记录全部场景平均里程碑相似度得分（0–100）；辅助轨道单独列出“信息不足（Insufficient Information, II）”子项，避免将高拒答率与整体工具执行能力混为一谈。",
-    "en": "Extracted verbatim from ToolSandbox Paper Table 5 (13 models, 1,032 scenarios, default prompting). Primary track records Overall Average Milestone Similarity (0–100); secondary track isolates the Insufficient Information (II) category to distinguish abstention from execution capability."
+    "zh": "提取自 ToolSandbox 原文表 5（13 款模型，1,032 个场景，默认提示），并补充 LFM3 技术报告（arXiv:2612.00514，2026-11-30，表 12 与附录 A；vLLM BF16 贪心解码、每轮上限 1,024 tokens）在 ToolSandbox 上的最新小模型评测结果。主轨道记录全部场景平均里程碑相似度得分（0–100）；辅助轨道单独列出“信息不足（Insufficient Information, II）”子项，避免将高拒答率与整体工具执行能力混为一谈。",
+    "en": "Extracted verbatim from ToolSandbox Paper Table 5 (13 models, 1,032 scenarios, default prompting), supplemented with newer compact-model evaluations from the LFM3 Technical Report (arXiv:2612.00514, 2026-11-30, Table 12 & Appendix A; vLLM BF16 greedy decoding, 1,024 tokens/turn cap). Primary track records Overall Average Milestone Similarity (0–100); secondary track isolates the Insufficient Information (II) category to distinguish abstention from execution capability."
   },
   "tracks": [
     {
@@ -41,6 +41,66 @@
         "en": "Gorilla-Openfunctions-v2 and Command-R models lacked native tool-response consumption templates (Table 10), capping multi-step stateful performance."
       },
       "entries": [
+        {
+          "id": "ts-lfm3-1-7b-mopd",
+          "method": "Greedy (vLLM BF16, MOPD)",
+          "model": "LFM3-1.7B (MOPD)",
+          "score": 80.99,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00514",
+          "source_locator": "Table 12 & Appendix A (ToolSandbox, greedy, max 1,024 tok/turn)",
+          "source_kind": "method-paper",
+          "model_id": "lfm3-1-7b",
+          "method_name": "Greedy (vLLM BF16, MOPD)"
+        },
+        {
+          "id": "ts-lfm3-1-7b-final",
+          "method": "Greedy (vLLM BF16, Agentic RL final)",
+          "model": "LFM3-1.7B",
+          "score": 80.36,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00514",
+          "source_locator": "Table 12 & Appendix A (ToolSandbox, greedy, max 1,024 tok/turn)",
+          "source_kind": "method-paper",
+          "model_id": "lfm3-1-7b",
+          "method_name": "Greedy (vLLM BF16, Agentic RL final)"
+        },
+        {
+          "id": "ts-lfm2-5-2-6b",
+          "method": "Greedy (vLLM BF16)",
+          "model": "LFM2.5-2.6B",
+          "score": 78.04,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00514",
+          "source_locator": "Table 12 & Appendix A (ToolSandbox)",
+          "source_kind": "method-paper",
+          "model_id": "lfm2-5-2-6b",
+          "method_name": "Greedy (vLLM BF16)"
+        },
+        {
+          "id": "ts-qwen3-5-9b",
+          "method": "Greedy (vLLM BF16)",
+          "model": "Qwen3.5-9B",
+          "score": 76.41,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00514",
+          "source_locator": "Table 12 & Appendix A (ToolSandbox)",
+          "source_kind": "method-paper",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Greedy (vLLM BF16)"
+        },
+        {
+          "id": "ts-qwen3-5-4b",
+          "method": "Greedy (vLLM BF16)",
+          "model": "Qwen3.5-4B",
+          "score": 75.4,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00514",
+          "source_locator": "Table 12 & Appendix A (ToolSandbox)",
+          "source_kind": "method-paper",
+          "model_id": "qwen3-5-4b",
+          "method_name": "Greedy (vLLM BF16)"
+        },
         {
           "id": "ts-gpt4o",
           "method": "Default Prompting",
@@ -196,6 +256,30 @@
           "source_kind": "benchmark-paper",
           "model_id": "command-r-plus",
           "method_name": "Default Prompting"
+        },
+        {
+          "id": "ts-gemma-4-e4b",
+          "method": "Greedy (vLLM BF16)",
+          "model": "Gemma 4 E4B",
+          "score": 69.27,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00514",
+          "source_locator": "Table 12 & Appendix A (ToolSandbox)",
+          "source_kind": "method-paper",
+          "model_id": "gemma-4-e4b",
+          "method_name": "Greedy (vLLM BF16)"
+        },
+        {
+          "id": "ts-minicpm5-2b",
+          "method": "Greedy (vLLM BF16)",
+          "model": "MiniCPM5-2B",
+          "score": 68.16,
+          "date": "2026-11-30",
+          "source": "https://arxiv.org/html/2612.00514",
+          "source_locator": "Table 12 & Appendix A (ToolSandbox)",
+          "source_kind": "method-paper",
+          "model_id": "minicpm5-2b",
+          "method_name": "Greedy (vLLM BF16)"
         }
       ]
     },

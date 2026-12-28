@@ -1,0 +1,463 @@
+{
+  "benchmark_id": "senior-swe-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Senior SWE-Bench 原文表 3 与表 A6（arXiv:2612.35119v1，95 项有效计分任务，12 个多语言仓库，mini-swe-agent + Harbor 沙箱，每题 3 次试验）。主轨道记录综合主指标 Overall avg@3 = 行为正确率 × 品味得分（%）（18 款模型，最高 Claude Fable 5 34.6%）；辅助轨道记录行为正确率 Behavioral Correctness avg@3（%）（最高 Claude Opus 5 60.7%），清晰揭示功能通过与工程品味的显著背离。",
+    "en": "Extracted verbatim from Senior SWE-Bench Tables 3 and A6 (arXiv:2612.35119v1, 95 scored tasks across 12 multi-language repos, mini-swe-agent in Harbor, 3 trials/task). Primary track records Overall avg@3 = Correctness × Taste (%) across all 18 models (top Claude Fable 5 34.6%); secondary track records Behavioral Correctness avg@3 (%) (top Claude Opus 5 60.7%), exposing the decoupling between passing tests and senior engineering taste."
+  },
+  "tracks": [
+    {
+      "track_id": "overall-correctness-x-taste-avg3",
+      "primary": true,
+      "label": {
+        "zh": "主表 3 / 表 A6 · 综合得分 Overall = 正确率×品味 avg@3 (%)",
+        "en": "Main Table 3 / A6 · Overall (Correctness × Taste) avg@3 (%)"
+      },
+      "task": "Deliver production-grade design-and-build features and investigate-and-fix patches across 12 mature multi-language repositories graded jointly on behavioral correctness and 10-dimension senior engineering taste.",
+      "split": "95 scored tasks (50 public + 50 private minus 5 leaky tasks; 3 trials/task)",
+      "protocol_version": "arXiv:2612.35119v1 · Table 3 & Table A6 (mini-swe-agent, best effort per model)",
+      "metric": {
+        "id": "overall-avg3",
+        "family": "composite",
+        "label": "Overall avg@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3（arXiv:2612.35119v1，排除 5 项存在泄露风险任务后的 95 项有效任务，覆盖 12 个成熟多语言仓库，每项 3 次独立试验取 avg@3 与 95% 任务自助法置信区间）：15 款核心展示模型各自最佳推理档位下的综合得分 Overall = 行为正确率 × 品味得分（%）、pass@3、严格三轮全过 pass³、行为正确率 Behavioral Correctness（%）、条件品味得分 Taste（%）、平均步数与单题输出费用（另有 3 款较低分模型 GPT-5.4 17.5%、Gemini 3.5 Flash 10.3%、Gemini 3.1 Pro 5.1% 载于表 A6）。",
+        "en": "Table 3 (arXiv:2612.35119v1, 95 scored tasks after excluding 5 leaky tasks across 12 mature multi-language repositories, 3 independent trials per task reporting avg@3 with 95% paired task-bootstrap intervals): 15 main-table models at their best Overall effort tier, reporting Overall = Correctness × Taste (%), pass@3, strict 3-of-3 pass³, Behavioral Correctness (%), conditional Taste (%), mean agent steps, and output token cost (3 lowest models GPT-5.4 17.5%, Gemini 3.5 Flash 10.3%, Gemini 3.1 Pro 5.1% appear in Table A6)."
+      },
+      "entries": [
+        {
+          "id": "ssb-claude-fable-5",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "Claude Fable 5",
+          "score": 34.6,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [27.6, 41.8], Corr 54.1%, Taste 64.0%, $3.80)",
+          "model_id": "claude-fable-5",
+          "method_name": "mini-swe-agent (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-claude-fable-5-1",
+          "method": "mini-swe-agent (medium)",
+          "model": "Claude Fable 5.1",
+          "score": 32.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [25.5, 39.0], Corr 56.7%, Taste 56.6%, $1.89)",
+          "model_id": "claude-fable-5-1",
+          "method_name": "mini-swe-agent (medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-claude-opus-5",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "Claude Opus 5",
+          "score": 31.6,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [25.0, 38.3], Corr 60.7%, Taste 52.1%, $2.28)",
+          "model_id": "claude-opus-5",
+          "method_name": "mini-swe-agent (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-gpt-5-6-sol",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "GPT-5.6 Sol",
+          "score": 28.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [22.2, 34.7], Corr 53.3%, Taste 53.1%, $0.98)",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mini-swe-agent (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-grok-4-6",
+          "method": "mini-swe-agent (high)",
+          "model": "Grok 4.6",
+          "score": 26.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [20.5, 32.7], Corr 51.9%, Taste 50.9%, $0.14)",
+          "model_id": "grok-4-6",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-claude-opus-4-8",
+          "method": "mini-swe-agent (max)",
+          "model": "Claude Opus 4.8",
+          "score": 26.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [19.9, 33.0], Corr 44.6%, Taste 59.0%, $3.36)",
+          "model_id": "claude-opus-4-8",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-claude-sonnet-5",
+          "method": "mini-swe-agent (max)",
+          "model": "Claude Sonnet 5",
+          "score": 26.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [19.8, 32.8], Corr 49.3%, Taste 52.9%, $2.71)",
+          "model_id": "claude-sonnet-5",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-gpt-5-6-terra",
+          "method": "mini-swe-agent (high)",
+          "model": "GPT-5.6 Terra",
+          "score": 24.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [18.7, 31.3], Corr 38.9%, Taste 64.0%, $0.27)",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-gpt-5-5",
+          "method": "mini-swe-agent (high)",
+          "model": "GPT-5.5",
+          "score": 24.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [18.7, 30.2], Corr 50.5%, Taste 48.3%, $0.75)",
+          "model_id": "gpt-5-5",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-grok-4-5",
+          "method": "mini-swe-agent (high)",
+          "model": "Grok 4.5",
+          "score": 23.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [17.8, 29.7], Corr 47.5%, Taste 49.5%, $0.13)",
+          "model_id": "grok-4-5",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-claude-opus-4-7",
+          "method": "mini-swe-agent (max)",
+          "model": "Claude Opus 4.7",
+          "score": 21.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [16.3, 28.0], Corr 44.3%, Taste 49.4%, $2.52)",
+          "model_id": "claude-opus-4-7",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-kimi-k3",
+          "method": "mini-swe-agent (max)",
+          "model": "Kimi K3",
+          "score": 20.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [15.5, 26.5], Corr 40.8%, Taste 51.0%, $0.82)",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-minimax-m3",
+          "method": "mini-swe-agent (adaptive)",
+          "model": "MiniMax M3",
+          "score": 19.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [14.4, 25.8], Corr 36.5%, Taste 54.5%, $0.09)",
+          "model_id": "minimax-m3",
+          "method_name": "mini-swe-agent (adaptive)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-gemini-3-7-flash",
+          "method": "mini-swe-agent (high)",
+          "model": "Gemini 3.7 Flash",
+          "score": 19.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [14.5, 25.1], Corr 47.0%, Taste 41.5%, $0.18)",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-glm-5-2",
+          "method": "mini-swe-agent (max)",
+          "model": "GLM-5.2",
+          "score": 18.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (95% CI [12.9, 23.5], Corr 36.8%, Taste 48.9%, $0.09)",
+          "model_id": "glm-5-2",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-gpt-5-4",
+          "method": "mini-swe-agent",
+          "model": "GPT-5.4",
+          "score": 17.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table A6 (95% CI [12.7, 22.7])",
+          "model_id": "gpt-5-4",
+          "method_name": "mini-swe-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-gemini-3-5-flash",
+          "method": "mini-swe-agent",
+          "model": "Gemini 3.5 Flash",
+          "score": 10.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table A6 (95% CI [6.7, 14.6])",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "mini-swe-agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-gemini-3-1-pro",
+          "method": "mini-swe-agent",
+          "model": "Gemini 3.1 Pro",
+          "score": 5.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table A6 (95% CI [2.7, 7.9])",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "mini-swe-agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "behavioral-correctness-avg3",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 行为正确率 Behavioral Correctness avg@3 (%)",
+        "en": "Table 3 Secondary · Behavioral Correctness avg@3 (%)"
+      },
+      "task": "Binary behavioral correctness rate (pre-written tests + verification agent + rubric) before multiplying by the 10-dimension engineering taste credit.",
+      "split": "95 scored tasks (15 main-table models; 3 trials/task)",
+      "protocol_version": "arXiv:2612.35119v1 · Table 3 (Behavioral Correctness)",
+      "metric": {
+        "id": "behavioral-correctness-avg3",
+        "family": "pass-rate",
+        "label": "Behavioral Correctness avg@3 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "ssb-corr-claude-opus-5",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "Claude Opus 5",
+          "score": 60.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [52.3, 69.1])",
+          "model_id": "claude-opus-5",
+          "method_name": "mini-swe-agent (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-claude-fable-5-1",
+          "method": "mini-swe-agent (medium)",
+          "model": "Claude Fable 5.1",
+          "score": 56.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [47.5, 65.6])",
+          "model_id": "claude-fable-5-1",
+          "method_name": "mini-swe-agent (medium)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-claude-fable-5",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "Claude Fable 5",
+          "score": 54.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [45.0, 63.1])",
+          "model_id": "claude-fable-5",
+          "method_name": "mini-swe-agent (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-gpt-5-6-sol",
+          "method": "mini-swe-agent (xhigh)",
+          "model": "GPT-5.6 Sol",
+          "score": 53.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [44.2, 62.1])",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "mini-swe-agent (xhigh)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-grok-4-6",
+          "method": "mini-swe-agent (high)",
+          "model": "Grok 4.6",
+          "score": 51.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [43.5, 60.7])",
+          "model_id": "grok-4-6",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-gpt-5-5",
+          "method": "mini-swe-agent (high)",
+          "model": "GPT-5.5",
+          "score": 50.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [42.1, 59.3])",
+          "model_id": "gpt-5-5",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-claude-sonnet-5",
+          "method": "mini-swe-agent (max)",
+          "model": "Claude Sonnet 5",
+          "score": 49.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [40.1, 58.5])",
+          "model_id": "claude-sonnet-5",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-grok-4-5",
+          "method": "mini-swe-agent (high)",
+          "model": "Grok 4.5",
+          "score": 47.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [38.6, 56.8])",
+          "model_id": "grok-4-5",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-gemini-3-7-flash",
+          "method": "mini-swe-agent (high)",
+          "model": "Gemini 3.7 Flash",
+          "score": 47.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [38.6, 55.8])",
+          "model_id": "gemini-3-7-flash",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-claude-opus-4-8",
+          "method": "mini-swe-agent (max)",
+          "model": "Claude Opus 4.8",
+          "score": 44.6,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [35.8, 53.7])",
+          "model_id": "claude-opus-4-8",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-claude-opus-4-7",
+          "method": "mini-swe-agent (max)",
+          "model": "Claude Opus 4.7",
+          "score": 44.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [35.5, 53.3])",
+          "model_id": "claude-opus-4-7",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-kimi-k3",
+          "method": "mini-swe-agent (max)",
+          "model": "Kimi K3",
+          "score": 40.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [32.6, 49.1])",
+          "model_id": "kimi-k3",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-gpt-5-6-terra",
+          "method": "mini-swe-agent (high)",
+          "model": "GPT-5.6 Terra",
+          "score": 38.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [30.5, 47.7])",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "mini-swe-agent (high)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-glm-5-2",
+          "method": "mini-swe-agent (max)",
+          "model": "GLM-5.2",
+          "score": 36.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [28.4, 45.6])",
+          "model_id": "glm-5-2",
+          "method_name": "mini-swe-agent (max)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "ssb-corr-minimax-m3",
+          "method": "mini-swe-agent (adaptive)",
+          "model": "MiniMax M3",
+          "score": 36.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35119v1",
+          "source_locator": "Table 3 (Behavioral Correctness avg@3, 95% CI [28.4, 44.9])",
+          "model_id": "minimax-m3",
+          "method_name": "mini-swe-agent (adaptive)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

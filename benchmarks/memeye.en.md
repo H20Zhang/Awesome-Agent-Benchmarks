@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-05-14†` |
 | **Core Focus** | Benchmarks visual-centric agent memory across fine-grained visual evidence and temporal visual-state synthesis while checking whether visual evidence is genuinely necessary. |
 | **Evaluation Facets** | `State update` · `Multimodal memory` · `Code and research workspaces` · `Multimodal and GUI` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.15128) · [💻 Code](https://github.com/MinghoKwok/MemEye) · [📊 Results JSON](../data/results/memeye.json) · [📚 Citations: 23](https://www.semanticscholar.org/paper/e5766ec08844810e4772beb40fffd7c4cc3576e9) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.15128) · [💻 Code](https://github.com/MinghoKwok/MemEye) · [📊 Results JSON](../data/results/memeye.json) · [📚 Citations: 36](https://openalex.org/W7161314149) |
 | **Related Benchmarks** | [WorldMemArena](worldmemarena.en.md) · [Mem-Gallery](mem-gallery.en.md) · [MEMLENS](memlens.en.md) · [OmniMemBench](omnimembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="MemEye primary-track score comparison chart (MCQ EM)" src="../assets/charts/memeye-light.svg" width="100%" />
 </picture>
 
-<sub>MCQ EM · 38 recorded entries · 4 backbone models · Best recorded: 0.6177 EM (SRAG(V) / GPT-5.4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memeye.json)</sub>
+<sub>MCQ EM · 64 recorded entries · 5 backbone models · Best recorded: 0.6177 EM (SRAG(V) / GPT-5.4-mini) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/memeye.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

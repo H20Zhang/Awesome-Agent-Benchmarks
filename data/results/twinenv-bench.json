@@ -1,10 +1,10 @@
 {
   "benchmark_id": "twinenv-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 TwinEnv-Bench 原文表 4（arXiv:2612.28863v1，全部 93 项 Verified Balanced-3 反事实任务、186 个孪生容器单元，默认无提示系统词 P0、K=3 独立重复共 5,022 条轨迹）：主轨道记录规范主指标 End-to-End Target Pass@1 (%)，辅助轨道记录严格三轮全过可靠性 Pass³ (%)；9 模型均值行未混入系统排名。",

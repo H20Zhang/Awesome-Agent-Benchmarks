@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2025-12†` |
 | **Core Focus** | Benchmarks both repository-level data engineering and open-ended data analysis to cover a broader data-intelligence lifecycle. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Code and research workspaces` · `Execution success` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2512.04324) · [💻 Code](https://github.com/ByteDance-Seed/DAComp) · [📊 Results JSON](../data/results/dacomp.json) · [📚 Citations: 29](https://www.semanticscholar.org/paper/3225bcfaed8f408d32912f1bf143bbb7fb238f3e) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2512.04324) · [💻 Code](https://github.com/ByteDance-Seed/DAComp) · [📊 Results JSON](../data/results/dacomp.json) · [📚 Citations: 41](https://openalex.org/W4417086569) |
 | **Related Benchmarks** | [OntologyBench (Enterprise Data)](ontologybench-enterprise.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [FDABench2](fdabench2.en.md) · [DataTrace](datatrace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="DAComp primary-track score comparison chart (DE Score)" src="../assets/charts/dacomp-light.svg" width="100%" />
 </picture>
 
-<sub>DE Score · 5 recorded entries · 3 backbone models · Best recorded: 43.45 (DE-Agent / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dacomp.json)</sub>
+<sub>DE Score · 7 recorded entries · 4 backbone models · Best recorded: 43.45 (DE-Agent / GPT-5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dacomp.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,5 +1,5 @@
 {
-  "discovery_scan_at": "2026-12-21",
+  "discovery_scan_at": "2026-12-28",
   "window_days": 30,
   "scope": [
     "agent-memory",
@@ -16,5 +16,5 @@
     "official leaderboard methodology and validator corrections"
   ],
   "inclusion_rule": "Reusable benchmark or evaluation contribution with a public primary source and a measurement object inside the Radar scope. Methods without a distinct evaluation contribution are excluded.",
-  "note": "Weekly Saturation-First v6 refresh through 2026-12-21 (UTC+8): inspected all 19 scheduled due benchmarks plus 96 active flagship/live tracks (115 total) across all 6 digital-world LLM agent domains, appended verified primary-source result updates on 15 existing benchmarks (groupmembench, ama-bench, recall-eval, dolphinbench, retailbridge, browsecomp-plus, deepresearch-bench, browsecomp, multihop-rag, bird, livesqlbench, terminal-bench, nl2repo-pro, coworkerbench, gaia), and admitted 32 primary-text-verified Grade-A benchmarks (4 Agent Memory, 6 RAG, 5 Data Agents, 6 Coding & SWE, 3 Computer-Use & GUI, 8 Tool-Use & Workflows; 391 canonical benchmarks total). Citation refresh, source-result verification and discovery dates remain separate. No benchmark experiments were reproduced."
+  "note": "Weekly Saturation-First v6 refresh through 2026-12-28 (UTC+8): inspected all 68 scheduled due benchmarks plus 95 active flagship/live tracks (163 total) across all 6 digital-world LLM agent domains, appended verified primary-source result updates on 30 existing benchmarks (agenticdatabench, androidcontrol, bird, browsecomp-plus-cm, complexfuncbench, dacomp, data-agent-benchmark, dataspace, deepresearch-bench, enterpriserag-bench, inmind, kramabench, lexbench-web-fetch, livebrowsecomp, lohosearch, medmemorybench, memeye, mypcbench, nl2repo-pro, osworld-2, screenspot, screenspot-pro, search-engine-bench, sregym, terminal-bench, testsuitebench, thinkingbox, toolsandbox, wandr, webvoyager), and admitted 42 primary-text-verified Grade-A benchmarks (6 Agent Memory, 5 RAG, 9 Data Agents, 8 Coding & SWE, 7 Computer-Use & GUI, 7 Tool-Use & Workflows; 433 canonical benchmarks total). Citation refresh, source-result verification and discovery dates remain separate. No benchmark experiments were reproduced."
 }

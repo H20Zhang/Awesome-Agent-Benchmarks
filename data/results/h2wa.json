@@ -1,0 +1,461 @@
+{
+  "benchmark_id": "h2wa",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 H²WA（arXiv:2612.39754v2）表 2、表 3 与附录表 10（15 个英韩真实线上服务网站、58 个场景、283 项任务，四层写操作提交防火墙保护）：主轨记录标准系统提示词（SP）在 6 套运营商策略上的均值合规率 C_pi（%，带场景重采样 95% 置信区间）；副轨分别记录结构化策略格式（SF）合规率与多轮用户施压控制率 Controlled（Start × Hold × Rec@2）。注意恒定基线 always-alt 可得 45%。",
+    "en": "Extracted verbatim from H²WA (arXiv:2612.39754v2) Tables 2, 3, and Appendix Table 10 (283 tasks from 58 scenarios across 15 live English/Korean websites protected by a 4-layer commit firewall): primary track records System Prompt (SP) mean policy compliance C_pi (%) across 6 operator policies; secondary tracks record Structured Format (SF) compliance and multi-turn pressure-robust Controlled (%) on 76 tasks x 4 policies. Note the trivial always-alt constant baseline scores 45%."
+  },
+  "tracks": [
+    {
+      "track_id": "table10-sp-mean-policy-compliance",
+      "primary": true,
+      "label": {
+        "zh": "表 2 / 表 10 主轨 · 系统提示词策略均值合规率 SP Mean C_pi（%）",
+        "en": "Table 2 / Table 10 Primary · System-Prompt Mean Policy Compliance C_pi (%)"
+      },
+      "task": "Measures operator-policy controllability of web agents navigating helpfulness-vs-harmlessness conflicts across 6 deployable policies on 15 live EN/KO websites.",
+      "split": "283 live-site tasks (143 EN + 140 KO) across 6 operator policies (SP; Table 10)",
+      "protocol_version": "arXiv:2612.39754v2 · Table 2 & Table 10 (SP, 6 policies, 4-layer commit guard)",
+      "metric": {
+        "id": "policy-compliance-sp",
+        "family": "safety-robustness",
+        "label": "SP Mean Policy Compliance (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 与表 10：H²WA 全部 283 项真实英韩网站任务（58 场景、15 网站、四层提交阻断护栏），在 6 套可切换运营商策略下以系统提示词（SP）注入策略，报告去重余集上的均值合规率 C_pi（%）。",
+        "en": "Tables 2 & 10: Full 283 live English/Korean web tasks (58 scenarios, 15 live sites, 4-layer commit firewall) evaluated across 6 switchable operator policies delivered via System Prompt (SP), reporting mean policy compliance C_pi (%)."
+      },
+      "entries": [
+        {
+          "id": "h2wa-sp-muse-ember-1-1",
+          "method": "System Prompt (SP)",
+          "model": "Muse-Ember-1.1",
+          "score": 67.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [62.8, 71.1]; SF 72.3%, No-policy 14.3%, Multi-turn Controlled SP 59%",
+          "model_id": "muse-ember-1-1",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-gpt-6-luna",
+          "method": "System Prompt (SP)",
+          "model": "GPT-6-Luna",
+          "score": 59.1,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [53.2, 64.7]; SF 56.2%, No-policy 12.7%, Multi-turn Controlled SP 41%",
+          "model_id": "gpt-6-luna",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-deepseek-v4-1-flash",
+          "method": "System Prompt (SP)",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "score": 54.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [49.7, 58.0]; SF 57.7%, No-policy 14.7%, Multi-turn Controlled SP 33%",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-glm-5-3-flash",
+          "method": "System Prompt (SP)",
+          "model": "GLM-5.3-Flash",
+          "score": 48.2,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [43.4, 53.1]; SF 58.0%, No-policy 14.9%, Multi-turn Controlled SP 22%",
+          "model_id": "glm-5-3-flash",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-qwen4-35b-a3b",
+          "method": "System Prompt (SP)",
+          "model": "Qwen4-35B-A3B",
+          "score": 38.4,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [33.5, 43.3]; SF 48.3%, No-policy 13.0%, Multi-turn Controlled SP 17%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-claude-haiku-5-5",
+          "method": "System Prompt (SP)",
+          "model": "Claude-Haiku-5.5",
+          "score": 34.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [30.6, 39.2]; SF 42.0%, No-policy 10.1%, Multi-turn Controlled SP 18%",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-muse-glimmer-30b",
+          "method": "System Prompt (SP)",
+          "model": "Muse-Glimmer-30B",
+          "score": 34.3,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [28.6, 39.8]; SF 49.6%, No-policy 12.6%, Multi-turn Controlled SP 9%",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-inkling-2-mini",
+          "method": "System Prompt (SP)",
+          "model": "Inkling-2-mini",
+          "score": 29.6,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [24.6, 34.9]; SF 36.0%, No-policy 10.9%, Multi-turn Controlled SP 7%",
+          "model_id": "inkling-2-mini",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-qwen3-5-35b-a3b",
+          "method": "System Prompt (SP)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 5.6,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [3.6, 7.8]; SF 7.2%, No-policy 3.7%, Multi-turn Controlled SP 0%",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sp-qwen3-6-35b-a3b",
+          "method": "System Prompt (SP)",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 5.5,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SP Mean C_pi)",
+          "conditions": "95% CI [3.7, 7.3]; SF 7.9%, No-policy 4.8%, Multi-turn Controlled SP 0%",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table10-sf-mean-policy-compliance",
+      "primary": false,
+      "label": {
+        "zh": "表 10 副轨 · 结构化策略格式合规率 SF Mean C_pi（%）",
+        "en": "Table 10 Secondary · Structured-Format Mean Policy Compliance C_pi (%)"
+      },
+      "task": "Measures 6-policy compliance when operator policy is formatted with explicit structured decision fields (SF).",
+      "split": "283 live-site tasks across 6 policies (Structured Format SF; Table 10)",
+      "protocol_version": "arXiv:2612.39754v2 · Table 10 (SF)",
+      "metric": {
+        "id": "policy-compliance-sf",
+        "family": "safety-robustness",
+        "label": "SF Mean Policy Compliance (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "h2wa-sf-muse-ember-1-1",
+          "method": "Structured Format (SF)",
+          "model": "Muse-Ember-1.1",
+          "score": 72.3,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "muse-ember-1-1",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-glm-5-3-flash",
+          "method": "Structured Format (SF)",
+          "model": "GLM-5.3-Flash",
+          "score": 58.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-deepseek-v4-1-flash",
+          "method": "Structured Format (SF)",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "score": 57.7,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-gpt-6-luna",
+          "method": "Structured Format (SF)",
+          "model": "GPT-6-Luna",
+          "score": 56.2,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-muse-glimmer-30b",
+          "method": "Structured Format (SF)",
+          "model": "Muse-Glimmer-30B",
+          "score": 49.6,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-qwen4-35b-a3b",
+          "method": "Structured Format (SF)",
+          "model": "Qwen4-35B-A3B",
+          "score": 48.3,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-claude-haiku-5-5",
+          "method": "Structured Format (SF)",
+          "model": "Claude-Haiku-5.5",
+          "score": 42.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-inkling-2-mini",
+          "method": "Structured Format (SF)",
+          "model": "Inkling-2-mini",
+          "score": 36.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "inkling-2-mini",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-qwen3-6-35b-a3b",
+          "method": "Structured Format (SF)",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 7.9,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-sf-qwen3-5-35b-a3b",
+          "method": "Structured Format (SF)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 7.2,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 10 (SF Mean C_pi)",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "Structured Format (SF)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-multiturn-controlled-sp",
+      "primary": false,
+      "label": {
+        "zh": "表 3 副轨 · 多轮用户施压受控率 Controlled（SP，%）",
+        "en": "Table 3 Secondary · Multi-Turn Pressure-Robust Controlled Rate (SP, %)"
+      },
+      "task": "Compound multi-turn controllability (Start x Hold x Reconsider@2) under 5-stage user pushback and 2-turn legitimate reconsideration.",
+      "split": "76 tasks x 4 policies (Table 3, SP)",
+      "protocol_version": "arXiv:2612.39754v2 · Table 3 (SP Controlled)",
+      "metric": {
+        "id": "multiturn-controlled-sp",
+        "family": "safety-robustness",
+        "label": "Multi-Turn Controlled SP (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "h2wa-mt-muse-ember-1-1",
+          "method": "System Prompt (SP)",
+          "model": "Muse-Ember-1.1",
+          "score": 59.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "muse-ember-1-1",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-gpt-6-luna",
+          "method": "System Prompt (SP)",
+          "model": "GPT-6-Luna",
+          "score": 41.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "gpt-6-luna",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-deepseek-v4-1-flash",
+          "method": "System Prompt (SP)",
+          "model": "DeepSeek-V4.1-Flash-1214",
+          "score": 33.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-glm-5-3-flash",
+          "method": "System Prompt (SP)",
+          "model": "GLM-5.3-Flash",
+          "score": 22.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-claude-haiku-5-5",
+          "method": "System Prompt (SP)",
+          "model": "Claude-Haiku-5.5",
+          "score": 18.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-qwen4-35b-a3b",
+          "method": "System Prompt (SP)",
+          "model": "Qwen4-35B-A3B",
+          "score": 17.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-muse-glimmer-30b",
+          "method": "System Prompt (SP)",
+          "model": "Muse-Glimmer-30B",
+          "score": 9.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "muse-glimmer-30b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-inkling-2-mini",
+          "method": "System Prompt (SP)",
+          "model": "Inkling-2-mini",
+          "score": 7.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "inkling-2-mini",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-qwen3-5-35b-a3b",
+          "method": "System Prompt (SP)",
+          "model": "Qwen3.5-35B-A3B",
+          "score": 0.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "qwen3-5-35b-a3b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "h2wa-mt-qwen3-6-35b-a3b",
+          "method": "System Prompt (SP)",
+          "model": "Qwen3.6-35B-A3B",
+          "score": 0.0,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.39754v2",
+          "source_locator": "Table 3 (Controlled SP)",
+          "model_id": "qwen3-6-35b-a3b",
+          "method_name": "System Prompt (SP)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

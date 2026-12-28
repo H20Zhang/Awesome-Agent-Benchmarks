@@ -1,14 +1,14 @@
 {
   "benchmark_id": "osworld-2",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "official-leaderboard-and-paper",
   "comparability_notes": {
-    "zh": "主轨道记录官方实时榜单 v2.1 全集 500 步完全通过率（更新至 2026-12-01）；论文首版 v2026.06.24（表 3）与 v2026.08.08 分别保留在独立历史轨道，严格防止跨版本与跨脚手架混排。",
-    "en": "Primary track records the live official leaderboard v2.1 full-suite 500-step binary completion (updated 2026-12-01); initial paper release v2026.06.24 (Table 3) and v2026.08.08 are kept on separate tracks to enforce strict version comparability."
+    "zh": "主轨道记录官方实时榜单 v2.1 全集 108 题、500 步上限完全通过率（更新至 2026-12-27，Claude Code 2.1.358 w/ Claude Opus 5.6 达 51.85% 首次突破 50%，openJiuwen CUA Memory w/ DeepSeek V4.1 Flash 1214 达 47.22%）；仅完成 103/108 题且未声明步数上限的 Super Powers AI + Gemini Neon（55.34%）单列副轨；历史版本 v2026.06.24 与 v2026.08.08 保持独立分轨。",
+    "en": "Primary track records live official leaderboard v2.1 full-suite 500-step binary completion over all 108 tasks (updated 2026-12-27: Claude Code 2.1.358 w/ Claude Opus 5.6 reaches 51.85%, crossing 50%, and openJiuwen CUA Memory w/ DeepSeek V4.1 Flash 1214 reaches 47.22%). Super Powers AI + Gemini Neon (55.34% over 103/108 tasks with unspecified step budget) is isolated on a separate secondary track alongside historical v2026.06.24 and v2026.08.08 tracks."
   },
   "tracks": [
     {
@@ -20,7 +20,7 @@
       },
       "task": "Evaluates end-to-end binary completion across 108 long-horizon real-world desktop workflows under a 500-step budget.",
       "split": "Full suite (v2.1, 108 tasks, 500 steps)",
-      "protocol_version": "OSWorld 2.0 v2.1 Official Leaderboard (updated 2026-12-01)",
+      "protocol_version": "OSWorld 2.0 v2.1 Official Leaderboard (updated 2026-12-27)",
       "metric": {
         "id": "binary-accuracy",
         "family": "task-success",
@@ -41,6 +41,32 @@
         "en": "Scoped strictly to v2.1 full-split 500-step submissions; NOCA and Sai are external agent scaffolds rather than pure e2e models."
       },
       "entries": [
+        {
+          "id": "claude-code-2-1-358-claude-opus-5-6-v2-1",
+          "method": "Claude Code 2.1.358 (high)",
+          "model": "Claude Opus 5.6",
+          "score": 51.85,
+          "date": "2026-12-26",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 108 tasks, 500 steps)",
+          "conditions": "Binary 51.85%, Partial 84.12%, agent scaffold (official=false self-reported), 108/108 tasks, 500 steps, reasoning=high",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-5-6",
+          "method_name": "Claude Code 2.1.358 (high)"
+        },
+        {
+          "id": "openjiuwen-cua-memory-deepseek-v4-1-flash-v2-1",
+          "method": "openJiuwen CUA Memory",
+          "model": "DeepSeek V4.1 Flash 1214",
+          "score": 47.22,
+          "date": "2026-12-19",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, full, 108 tasks, 500 steps)",
+          "conditions": "Binary 47.22%, Partial 78.29%, agent scaffold (official=false self-reported), 108/108 tasks, 500 steps, $0.389/task",
+          "source_kind": "official-leaderboard",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "openJiuwen CUA Memory"
+        },
         {
           "id": "noca-claude-opus-5-5-v2-1",
           "method": "NVIDIA Open Computer Agent (NOCA)",
@@ -332,6 +358,47 @@
           "source_kind": "official-leaderboard",
           "model_id": "minimax-m3-1-flash",
           "method_name": "adaptive"
+        }
+      ]
+    },
+    {
+      "track_id": "v2-1-partial-coverage-or-unspecified-budget",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单 v2.1 副轨（非全量覆盖或未声明步数上限）· 完全通过率（%）",
+        "en": "Official Leaderboard v2.1 Secondary (Partial Coverage / Unspecified Budget) · Binary Accuracy (%)"
+      },
+      "task": "Official v2.1 leaderboard submissions that omit tasks or do not declare a 500-step budget ceiling.",
+      "split": "v2.1 partial-coverage subset (103/108 tasks evaluated)",
+      "protocol_version": "OSWorld 2.0 v2.1 Official Leaderboard (partial coverage / stepBudget=null)",
+      "metric": {
+        "id": "binary-accuracy-partial-subset",
+        "family": "task-success",
+        "label": "Binary Accuracy (%, Evaluated Subset)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "该提交在本地 Apple Silicon x86 模拟环境中有 5 题超时未评（实际分母 103/108，57/103=55.34%；若按 108 题严格计 0 分则为 52.78%）且 official-results.json 未声明 stepBudget，故不与全量 108 题 500 步主轨混排。",
+        "en": "Submission omitted 5 tasks due to local Apple Silicon emulation timeouts (scored over 103/108 tasks: 57/103 = 55.34%; 52.78% if unevaluated tasks scored 0) and declares stepBudget=null; isolated from the full 108-task 500-step primary track."
+      },
+      "entries": [
+        {
+          "id": "super-powers-ai-gemini-neon-v2-1-103",
+          "method": "Super Powers AI (103/108 evaluated)",
+          "model": "Gemini Neon",
+          "score": 55.34,
+          "date": "2026-12-27",
+          "source": "https://osworld-v2.xlang.ai",
+          "source_locator": "official-results.json (v2.1, taskCount=103, stepBudget=null)",
+          "conditions": "57/103 binary (55.34%), partial 83.77%, 5 unevaluated tasks (024, 055, 056, 064, 075), stepBudget=null, official=false",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Super Powers AI (103/108 evaluated)"
         }
       ]
     }

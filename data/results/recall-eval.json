@@ -1,10 +1,10 @@
 {
   "benchmark_id": "recall-eval",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "official-protocol",
   "comparability_notes": {
     "zh": "提取自 huggingface/recall-eval 固定提交 dde312766314aa0e9b52a0066cad8b7bb8a21533 官方 README（2026-12-10 改写 10 道引句泄漏题后重算）：主轨记录 6 个真实编程轨迹集合的均值 MRR（pool=30, top-8 命中），辅轨记录核心 240 题英文代理开发日志 funes-memory MRR。",

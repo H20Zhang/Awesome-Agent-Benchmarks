@@ -1,10 +1,10 @@
 {
   "benchmark_id": "bird",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-21",
+  "next_sota_check_at": "2027-03-28",
   "sota_check_override": "quarterly",
   "tracks": [
     {
@@ -445,7 +445,7 @@
       },
       "task": "Single-backbone database-grounded text-to-SQL",
       "split": "official BIRD Single-Model test leaderboard",
-      "protocol_version": "single-model-snapshot-2026-12-03",
+      "protocol_version": "single-model-snapshot-2026-12-28",
       "metric": {
         "id": "execution-accuracy",
         "family": "accuracy",
@@ -505,6 +505,17 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "kwai-autosql-27b",
+          "method": "Kwai-AutoSQL-27B",
+          "score": 77.31,
+          "date": "2026-12-18",
+          "source": "https://bird-bench.github.io/",
+          "note": "Kuaishou Business Team 27B single-model submission with Many self-consistency (Dev EX 74.67%, Test EX 77.31%).",
+          "model_id": null,
+          "method_name": "Kwai-AutoSQL-27B",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "gemini-sql-gemini25pro",
           "method": "Gemini-SQL (Multitask SFT + Gemini-2.5-Pro)",
           "score": 77.14,
@@ -555,7 +566,7 @@
       },
       "task": "Multi-dialect text-to-SQL across SQLite, MySQL, and PostgreSQL",
       "split": "official BIRD Mini-Dev 2026 leaderboard",
-      "protocol_version": "mini-dev-2026-current-snapshot-2026-12-21",
+      "protocol_version": "mini-dev-2026-current-snapshot-2026-12-28",
       "metric": {
         "id": "execution-accuracy",
         "family": "accuracy",
@@ -572,6 +583,18 @@
         }
       },
       "entries": [
+        {
+          "id": "opencrab-opus55",
+          "method": "OpenCrab + Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 93.27,
+          "date": "2026-12-19",
+          "source": "https://bird-bench.github.io/",
+          "note": "Official Mini-Dev 2026 Rank #1 submission (SQLite 95.00%, MySQL 91.00%, PostgreSQL 93.80%; report: https://github.com/AlexAI-MCP/opencrab-bird-minidev).",
+          "model_id": "claude-opus-5-5",
+          "method_name": "OpenCrab",
+          "source_kind": "official-leaderboard"
+        },
         {
           "id": "one-agent-three-dbs-opus55",
           "method": "One agent, three databases + Claude Opus 5.5",
@@ -629,6 +652,18 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "bodo-ai-opus55",
+          "method": "Column descriptions + execution-compared candidates + Claude Opus 5.5 (Bodo.ai)",
+          "model": "Claude Opus 5.5",
+          "score": 88.4,
+          "date": "2026-12-16",
+          "source": "https://bird-bench.github.io/",
+          "note": "Bodo.ai official Mini-Dev 2026 submission (SQLite 92.00%, MySQL 85.80%, PostgreSQL 87.40%).",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Column descriptions + execution-compared candidates + (Bodo.ai)",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "gpt-6-1-sol",
           "method": "GPT-6.1 Sol",
           "model": "GPT-6.1 Sol",
@@ -658,6 +693,18 @@
           "source": "https://bird-bench.github.io/",
           "model_id": "claude-sonnet-5-5",
           "method_name": "Direct / Base",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "cervus-deepseek-v41-flash",
+          "method": "Cervus + DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 73.8,
+          "date": "2026-12-16",
+          "source": "https://bird-bench.github.io/",
+          "note": "Official Mini-Dev 2026 submission (SQLite 75.60%, MySQL 72.00%, PostgreSQL 73.80%).",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Cervus",
           "source_kind": "official-leaderboard"
         },
         {

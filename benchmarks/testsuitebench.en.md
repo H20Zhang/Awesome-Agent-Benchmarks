@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-10-09` |
 | **Core Focus** | ETH Zurich SRI's repository-scale spec-to-test-suite benchmark across 165 compiled Rust/Go/C/C++ CLI apps (median 5,635-word spec, 67 targeted single-requirement mutants), exposing the 36–49 pp gap between building software (92% ref pass) and verifying it (55.5% mutation score). |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Multi-language engineering` · `Test generation and verification` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.13065v1) · [💻 Code](https://github.com/eth-sri/testsuitebench) · [🌐 Project](https://testsuitebench.com/) · [📊 Results JSON](../data/results/testsuitebench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/e74c822b27bbf5768e04009150ca159c2a9e99a0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.13065v1) · [💻 Code](https://github.com/eth-sri/testsuitebench) · [🌐 Project](https://testsuitebench.com/) · [📊 Results JSON](../data/results/testsuitebench.json) · [📚 Citations: 3](https://openalex.org/W7221568600) |
 | **Related Benchmarks** | [MedSWE-Bench](medswe-bench.en.md) · [SWE Refactor Bench](swe-refactor-bench.en.md) · [CyberPlayground](cyberplayground.en.md) · [Spec2Repo](spec2repo.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="TestSuiteBench primary-track score comparison chart (Mutation Score M (%))" src="../assets/charts/testsuitebench-light.svg" width="100%" />
 </picture>
 
-<sub>Mutation Score M (%) · 12 recorded entries · 6 backbone models · Best recorded: 55.5% (Vendor harness / Claude Opus 5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/testsuitebench.json)</sub>
+<sub>Mutation Score M (%) · 42 recorded entries · 8 backbone models · Best recorded: 58.4% (Vendor harness (xhigh) / GPT 6.3 Astra (xhigh)) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/testsuitebench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 ## Evidence Boundary & Reading Record

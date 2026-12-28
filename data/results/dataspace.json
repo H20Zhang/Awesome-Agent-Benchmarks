@@ -1,19 +1,194 @@
 {
   "benchmark_id": "dataspace",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
-  "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-26",
-  "extraction_source": "note-evidence",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "official-leaderboard",
   "comparability_notes": {
-    "zh": "主轨道固定 DataSpace-Agent 框架在全部 410 道任务上比较不同主干模型（论文 Table 3）；次轨道保留固定 MiMo-V2.5 下的跨框架对比（仅共享 1,800 秒时限，原生动作与上下文策略不同，不可与主轨道混排）。",
-    "en": "Primary track holds DataSpace-Agent fixed across all 410 paper tasks to compare backbones (Table 3). Secondary track records cross-harness comparisons with MiMo-V2.5 fixed under a shared 1,800-second deadline (native action and context policies differ and must not be pooled with the primary track)."
+    "zh": "主轨道收录官方公开榜（https://dataspace-bench.github.io/，全部 410 道 DataSpace 任务，确定性整表准确率，允许自定义代理框架）；次轨道保留原论文固定 DataSpace-Agent 骨干对比（Table 3）与固定 MiMo-V2.5 跨框架对照，不跨协议混排。",
+    "en": "Primary track captures the official DataSpace public leaderboard (https://dataspace-bench.github.io/, all 410 tasks, deterministic complete-table accuracy across submitted agent harnesses). Secondary tracks preserve the original paper's fixed DataSpace-Agent backbone comparison (Table 3) and fixed MiMo-V2.5 cross-harness control without mixing protocols."
   },
   "tracks": [
     {
-      "track_id": "end-to-end-accuracy",
+      "track_id": "official-public-leaderboard",
       "primary": true,
+      "label": {
+        "zh": "官方公开榜 · 410 题端到端准确率（%）",
+        "en": "Official public leaderboard · 410-task end-to-end accuracy (%)"
+      },
+      "task": "Verifiable analytics over heterogeneous workspaces",
+      "split": "All 410 DataSpace tasks (official public leaderboard)",
+      "protocol_version": "official-dataspace-bench-github-io-snapshot-2026-12-28",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Task accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "reference_target": {
+          "value": 100,
+          "type": "benchmark-ceiling",
+          "source": "https://dataspace-bench.github.io/"
+        }
+      },
+      "conditions": {
+        "zh": "官方公开榜（dataspace-bench.github.io），全部 410 题确定性整表验证（列无关对齐、类型/精度归一化、行多重集与指定排序检验）；各提交框架与预算不同，反映系统级端到端准确率。",
+        "en": "Official public leaderboard (dataspace-bench.github.io) over all 410 tasks with deterministic complete-table verification (column-order-invariant alignment, type/precision normalization, row multiset and requested-order checks); submitted harnesses and budgets vary (system-level comparison)."
+      },
+      "entries": [
+        {
+          "id": "qwenpaw-data-qwen4-max",
+          "method": "QwenPaw-Data + Qwen4-Max",
+          "model": "Qwen4-Max",
+          "score": 93.9,
+          "date": "2026-12-18",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard Rank #1 (qwenpaw-dial-20261218)",
+          "conditions": "385/410 correct; $0.287/task; Alibaba QwenPaw-Data Team (base without experience reuse: 92.44% per arXiv:2612.20375v2 Fig. 14)",
+          "model_id": "qwen4-max",
+          "method_name": "QwenPaw-Data",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "askrui-shanhe-2-0",
+          "method": "AskRUI + ShanHe 2.0",
+          "model": "ShanHe 2.0",
+          "score": 93.41,
+          "date": "2026-12-12",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard Rank #2 (dipeak-askrui-shanhe-20)",
+          "conditions": "383/410 correct; $0.094/task; DiPEAK predefined multi-run self-verification workflow",
+          "model_id": "shanhe-2-0",
+          "method_name": "AskRUI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "decidex-evolving-gpt61-terra",
+          "method": "DecideX Evolving + GPT-6.1-Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 93.17,
+          "date": "2026-11-26",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard Rank #3 (guandata-decidex-evolving-gpt61-terra)",
+          "conditions": "382/410 correct; $0.153/task; Guandata solve + independent review stage",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "DecideX Evolving",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-tie-ordering-gpt61-terra",
+          "method": "Codex (disclosed-value tie ordering) + GPT-6.1-Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 92.2,
+          "date": "2026-11-22",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard Rank #4",
+          "conditions": "378/410 correct",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex (disclosed-value tie ordering)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "antigravity-neon-self-learning",
+          "method": "Antigravity + Self Learning + Gemini 4 Neon",
+          "model": "Gemini 4 Neon",
+          "score": 91.46,
+          "date": "2026-12-11",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard (jin-zhang-antigravity-neon-self-learning)",
+          "conditions": "375/410 correct; $1.222/task; routed self-learning passes and blind adjudication",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity + Self Learning",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "antigravity-codex-heterogeneous-v5",
+          "method": "Antigravity + Codex Heterogeneous Verification (GPT-6.1-Terra & Gemini 4 Neon)",
+          "score": 91.46,
+          "date": "2026-11-28",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard (jin-zhang-antigravity-codex-heterogeneous-v5)",
+          "conditions": "375/410 correct; $1.096/task; multi-model heterogeneous verification",
+          "model_id": null,
+          "method_name": "Antigravity + Codex Heterogeneous Verification (GPT-6.1-Terra & Gemini 4 Neon)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "codex-invariant-verified-gpt61-terra",
+          "method": "Codex Invariant-Verified Harness + GPT-6.1-Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 89.51,
+          "date": "2026-12-07",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard (jin-zhang-codex-invariant-verified-terra)",
+          "conditions": "367/410 correct; $0.187/task; predefined invariant checks + conditional second pass",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex Invariant-Verified Harness",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "eviweave-terra-unified-gpt61-terra",
+          "method": "EviWeave Terra Unified + GPT-6.1-Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 89.02,
+          "date": "2026-12-07",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard (yjdy-eviweave-terra-unified-20261204)",
+          "conditions": "365/410 correct; $0.077/task base estimate",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "EviWeave Terra Unified",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "decidex-gpt61-terra",
+          "method": "DecideX + GPT-6.1-Terra",
+          "model": "GPT-6.1 Terra",
+          "score": 88.54,
+          "date": "2026-11-20",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard (guandata-decidex-gpt61-terra)",
+          "conditions": "363/410 correct; $0.095/task; Guandata",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "DecideX",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "eviweave-v8-r2-qwen38-flash",
+          "method": "EviWeave V8 R2 + Qwen3.8-Flash",
+          "model": "Qwen3.8-Flash",
+          "score": 82.68,
+          "date": "2026-11-25",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard (yjdy-eviweave-v8-r2-qwen38-flash)",
+          "conditions": "339/410 correct",
+          "model_id": "qwen3-8-flash",
+          "method_name": "EviWeave V8 R2",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "jitto-build-opus55",
+          "method": "Jitto Build + Claude Opus 5.5",
+          "model": "Claude Opus 5.5",
+          "score": 81.22,
+          "date": "2026-10-07",
+          "source": "https://dataspace-bench.github.io/",
+          "source_locator": "Official Public Leaderboard (jamlabs-jittobuild-claude-opus-55)",
+          "conditions": "333/410 correct; JamLabs",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Jitto Build",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "end-to-end-accuracy",
+      "primary": false,
       "label": {
         "zh": "固定 DataSpace-Agent · 端到端表格交付准确率（%）",
         "en": "DataSpace-Agent fixed · End-to-end table-delivery accuracy (%)"
@@ -53,7 +228,7 @@
           "conditions": "272/410 correct; 301.9k tokens/task; $0.169/task",
           "model_id": "grok-4-5",
           "method_name": "DataSpace-Agent",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "dataspace-agent-gpt-5-6-sol",
@@ -66,7 +241,7 @@
           "conditions": "265/410 correct; 77.8k tokens/task; $0.200/task",
           "model_id": "gpt-5-6-sol",
           "method_name": "DataSpace-Agent",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "dataspace-agent-mimo-v2-5",
@@ -79,7 +254,7 @@
           "conditions": "161/410 correct; 237.9k tokens/task; $0.011/task",
           "model_id": "mimo-v2-5",
           "method_name": "DataSpace-Agent",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     },
@@ -120,7 +295,7 @@
           "conditions": "190/410 correct; 1,800 s shared deadline; native policies differ",
           "model_id": "mimo-v2-5",
           "method_name": "Grok Build",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "dataspace-agent-mimo-v2-5-ref",
@@ -133,7 +308,7 @@
           "conditions": "161/410 correct; 60 turns, 50 actions, 1,800 s",
           "model_id": "mimo-v2-5",
           "method_name": "DataSpace-Agent",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         },
         {
           "id": "smolagents-mimo-v2-5",
@@ -146,7 +321,7 @@
           "conditions": "127/410 correct; 1,800 s shared deadline; native policies differ",
           "model_id": "mimo-v2-5",
           "method_name": "smolagents",
-          "source_kind": "benchmark-paper"
+          "source_kind": "official-leaderboard"
         }
       ]
     }

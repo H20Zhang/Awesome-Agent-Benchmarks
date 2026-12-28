@@ -1,0 +1,160 @@
+{
+  "benchmark_id": "dynamicworld",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 DynamicWorld（arXiv:2612.29976v1）表 2（16 个并发动态场景、88 项跨应用移动任务、18 款支持 GUI 与 Android AppFunctions 双接口的持久化应用，540 项时间窗口检查，3 次运行均值）：三套代理架构（OS-native、MobileClaw、MobileWorld）分别搭载 GPT-5.4、GPT-5.4-mini 与 Gemini 3.5 Flash。注意 OS-native 可调用 AppFunctions 与系统通知流，与纯 GUI 代理属系统级架构对比。",
+    "en": "Extracted verbatim from DynamicWorld (arXiv:2612.29976v1) Table 2 (88 concurrent dynamic tasks across 16 timeline scenarios on 18 dual-interface Android apps supporting both GUI and Android AppFunctions, 540 windowed checks, 3-run means): three agent architectures (OS-native, MobileClaw, MobileWorld) paired with GPT-5.4, GPT-5.4-mini, and Gemini 3.5 Flash. Note OS-native accesses AppFunctions and system notification streams, representing a system-level comparison against GUI-only stacks."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-overall-88-tasks-sr",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 88 项并发动态移动任务总成功率（3 次均值，%）",
+        "en": "Table 2 Primary · 88 Concurrent Dynamic Mobile Tasks Success Rate (3-Run Mean, %)"
+      },
+      "task": "Manages 4–6 concurrent, evolving tasks per scenario across 18 dual-interface Android apps under timeline events, state changes, and simulated user plan updates.",
+      "split": "Full DynamicWorld (16 scenarios, 88 tasks, 540 windowed checks; 3-run mean; Table 2)",
+      "protocol_version": "arXiv:2612.29976v1 · Table 2 (Android 17 emulator, Gemini 3.5 Flash user sim, GPT-5.6 Terra judge)",
+      "metric": {
+        "id": "task-success-rate",
+        "family": "task-success",
+        "label": "Overall Task Success (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：DynamicWorld 全集 88 项动态移动任务（16 个场景、18 款 GUI+AppFunctions 应用、540 项窗口检查；Gemini 3.5 Flash 用户模拟器、结构化校验 + GPT-5.6 Terra 裁判），报告 3 次独立运行的总成功率均值（%）与调用/词元开销。",
+        "en": "Table 2: Full DynamicWorld 88 concurrent dynamic tasks (16 scenarios, 18 GUI+AppFunctions Android apps, 540 windowed checks; Gemini 3.5 Flash user simulator, programmatic checks + GPT-5.6 Terra open-ended judge), reporting 3-run mean Task Success (%) and per-scenario call/token usage."
+      },
+      "entries": [
+        {
+          "id": "dw-osnative-gpt-5-4",
+          "method": "OS-native (AppFunctions + GUI)",
+          "model": "GPT-5.4",
+          "score": 78.4,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 3.0; 142 calls, 2.5M tokens, 1.63 user req/scenario",
+          "model_id": "gpt-5-4",
+          "method_name": "OS-native (AppFunctions + GUI)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-osnative-gemini-3-5-flash",
+          "method": "OS-native (AppFunctions + GUI)",
+          "model": "Gemini 3.5 Flash",
+          "score": 73.9,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 1.1; 170 calls, 4.5M tokens, 1.25 user req/scenario",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "OS-native (AppFunctions + GUI)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-mobileclaw-gemini-3-5-flash",
+          "method": "MobileClaw (GUI + UI tree + memory)",
+          "model": "Gemini 3.5 Flash",
+          "score": 51.9,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 3.5; 341 calls, 5.2M tokens, 2.37 user req/scenario",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "MobileClaw (GUI + UI tree + memory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-mobileclaw-gpt-5-4",
+          "method": "MobileClaw (GUI + UI tree + memory)",
+          "model": "GPT-5.4",
+          "score": 47.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 5.7; 291 calls, 3.4M tokens, 2.29 user req/scenario",
+          "model_id": "gpt-5-4",
+          "method_name": "MobileClaw (GUI + UI tree + memory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-mobileworld-gemini-3-5-flash",
+          "method": "MobileWorld (Screenshot GUI)",
+          "model": "Gemini 3.5 Flash",
+          "score": 44.3,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 2.3; 120 calls, 2.2M tokens, 1.38 user req/scenario",
+          "model_id": "gemini-3-5-flash",
+          "method_name": "MobileWorld (Screenshot GUI)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-osnative-gpt-5-4-mini",
+          "method": "OS-native (AppFunctions + GUI)",
+          "model": "GPT-5.4-mini",
+          "score": 36.7,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 5.7; 100 calls, 1.6M tokens, 1.10 user req/scenario",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "OS-native (AppFunctions + GUI)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-mobileworld-gpt-5-4",
+          "method": "MobileWorld (Screenshot GUI)",
+          "model": "GPT-5.4",
+          "score": 21.2,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 2.9; 103 calls, 1.5M tokens, 1.72 user req/scenario",
+          "model_id": "gpt-5-4",
+          "method_name": "MobileWorld (Screenshot GUI)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-mobileclaw-gpt-5-4-mini",
+          "method": "MobileClaw (GUI + UI tree + memory)",
+          "model": "GPT-5.4-mini",
+          "score": 17.0,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 3.4; 197 calls, 1.7M tokens, 2.71 user req/scenario",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "MobileClaw (GUI + UI tree + memory)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "dw-mobileworld-gpt-5-4-mini",
+          "method": "MobileWorld (Screenshot GUI)",
+          "model": "GPT-5.4-mini",
+          "score": 4.5,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2612.29976v1",
+          "source_locator": "Table 2 (Overall 88)",
+          "conditions": "SD 2.3; 61 calls, 0.8M tokens, 1.12 user req/scenario",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "MobileWorld (Screenshot GUI)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,7 @@
   <img alt="ToolSandbox primary-track score comparison chart (Average Milestone Similarity (0–100))" src="../assets/charts/toolsandbox-light.svg" width="100%" />
 </picture>
 
-<sub>Average Milestone Similarity (0–100) (%) · 20 recorded entries · 13 backbone models · Best recorded: 73% (Default Prompting / GPT-4o) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/toolsandbox.json)</sub>
+<sub>Average Milestone Similarity (0–100) (%) · 27 recorded entries · 19 backbone models · Best recorded: 80.99% (Greedy (vLLM BF16, MOPD) / LFM3-1.7B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/toolsandbox.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

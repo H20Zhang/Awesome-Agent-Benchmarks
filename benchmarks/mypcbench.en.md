@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-06-15` |
 | **Core Focus** | Tests computer-use agents as personal assistants inside a reproducible Ubuntu desktop populated with 17 pre-logged-in Next.js consumer web clones and ~42,000 cross-app consistent persona records across 184 OpenClaw-derived tasks with rubric and Trajectory Efficiency grading. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Web and live search` · `Databases and tables` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.16748v1) · [💻 Code](https://github.com/ljang0/MyPCBench) · [📦 Data](https://huggingface.co/datasets/ljang0/mypcbench-qemu-baseline) · [🌐 Project](https://mypcbench.com) · [📊 Results JSON](../data/results/mypcbench.json) · [📚 Citations: 16](https://www.semanticscholar.org/paper/c7319bf318f09a0e7a429e98045856e240b25bc5) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.16748v1) · [💻 Code](https://github.com/ljang0/MyPCBench) · [📦 Data](https://huggingface.co/datasets/ljang0/mypcbench-qemu-baseline) · [🌐 Project](https://mypcbench.com) · [🏆 Leaderboard](https://mypcbench.com/) · [📊 Results JSON](../data/results/mypcbench.json) · [📚 Citations: 17](https://openalex.org/W7164880355) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [OS-Omni](os-omni.en.md) · [OS-Marathon](os-marathon.en.md) · [DuplexGUI](duplexgui.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="MyPCBench primary-track score comparison chart (Perfect Task Rate (%))" src="../assets/charts/mypcbench-light.svg" width="100%" />
 </picture>
 
-<sub>Perfect Task Rate (%) · 10 recorded entries · 5 backbone models · Best recorded: 55.4% (CUA + Bash / Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mypcbench.json)</sub>
+<sub>Perfect Task Rate (%) · 21 recorded entries · 10 backbone models · Best recorded: 58.2% (CUA + Bash (2026-07-15 rescore) / Claude Opus 4.6) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/mypcbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

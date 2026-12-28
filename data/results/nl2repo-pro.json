@@ -1,14 +1,14 @@
 {
   "benchmark_id": "nl2repo-pro",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "提取自 NL2Repo-Pro 原文 v2/v3 表 3、表 5 与官方 2026-12-19 发布仓/实时榜单 results/paper.tsv（150 项跨 5 语言、中位 74K 行源码的生产级库从零构建任务，10 小时无网预算、xhigh 推理努力，Hy4 为其最高档 high）。主轨道记录全量 150 题特性验收率 FAR (%)（含 2026-12-19 更新的正式版 Hy4 43.0%，并保留原 v3 的 Hy4-preview 34.6% 历史记录）；两个辅助轨道分别记录配对隐藏测试通过率 (%)（含 12-19 补全的 Hy4/Kimi K3.1 Pro/GLM-5.3）与 44 个 2026 新仓防污染切分 FAR (%)。",
-    "en": "Extracted verbatim from NL2Repo-Pro v2/v3 Tables 3 & 5 and the official 2026-12-19 repo/leaderboard release results/paper.tsv (150 production-scale library-from-scratch tasks median 74K LoC across 5 languages under a 10-hour offline xhigh budget; Hy4 at its max high effort). Primary track records full 150-task Feature Acceptance Rate FAR (%) (adding final Hy4 43.0% while retaining historical v3 Hy4-preview 34.6%); secondary tracks record paired Test pass rate (%) (with 2026-12-19 additions for Hy4, Kimi K3.1 Pro, and GLM-5.3) and the 44-repo post-cutoff 2026 split FAR (%)."
+    "zh": "提取自 NL2Repo-Pro 原文 v2/v3/v5 表 3、表 5 与官方实时榜单（arXiv:2611.38050v5 于 2026-12-21 更新，150 项跨 5 语言、中位 74K 行源码的生产级库从零构建任务，10 小时无网预算、xhigh 推理努力，Hy4 为其最高档 high）。主轨道记录全量 150 题特性验收率 FAR (%)（新增 v5 的 Inkling 2 Small 25.4% 及 GLM-5.3 v5 修订 30.9%，保留原有 v3 历史记录）；两个辅助轨道分别记录配对隐藏测试通过率 (%)（新增 Inkling 2 Small 51.9%）与 44 个 2026 新建仓库防污染切分 FAR (%)（新增 Hy4 49.4%、Kimi K3.1 Pro 43.4%、GLM-5.3 35.4%、Inkling 2 Small 33.0%）。",
+    "en": "Extracted verbatim from NL2Repo-Pro v2/v3/v5 Tables 3 & 5 and the official leaderboard (arXiv:2611.38050v5 updated 2026-12-21; 150 production-scale library-from-scratch tasks median 74K LoC across 5 languages under a 10-hour offline xhigh budget; Hy4 at its max high effort). Primary track records full 150-task Feature Acceptance Rate FAR (%) (adding v5 Inkling 2 Small 25.4% and v5 GLM-5.3 30.9% while preserving historical v3 records); secondary tracks record paired Test pass rate (%) (adding Inkling 2 Small 51.9%) and the 44-repo post-cutoff 2026 split FAR (%) (adding Hy4 49.4%, Kimi K3.1 Pro 43.4%, GLM-5.3 35.4%, and Inkling 2 Small 33.0%)."
   },
   "tracks": [
     {
@@ -122,6 +122,18 @@
           "method_name": "Claude Code"
         },
         {
+          "id": "claude-code-glm-5-3-v5",
+          "method": "Claude Code",
+          "model": "GLM-5.3 (v5)",
+          "score": 30.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2611.38050v5",
+          "source_locator": "Table 3 (FAR %, 95% CI [27.3, 34.4])",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code"
+        },
+        {
           "id": "claude-code-glm-5-3",
           "method": "Claude Code",
           "model": "GLM-5.3",
@@ -131,6 +143,18 @@
           "source_locator": "Table 3 (FAR %)",
           "source_kind": "official-leaderboard",
           "model_id": "glm-5-3",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-inkling-2-small",
+          "method": "Claude Code",
+          "model": "Inkling 2 Small",
+          "score": 25.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2611.38050v5",
+          "source_locator": "Table 3 (FAR %, 95% CI [22.0, 28.9])",
+          "source_kind": "official-leaderboard",
+          "model_id": "inkling-2-small",
           "method_name": "Claude Code"
         },
         {
@@ -270,6 +294,18 @@
           "method_name": "Claude Code"
         },
         {
+          "id": "claude-code-inkling-2-small",
+          "method": "Claude Code",
+          "model": "Inkling 2 Small",
+          "score": 51.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2611.38050v5",
+          "source_locator": "Table 3 (Test pass rate %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "inkling-2-small",
+          "method_name": "Claude Code"
+        },
+        {
           "id": "claude-code-grok-4-7",
           "method": "Claude Code",
           "model": "Grok 4.7",
@@ -346,6 +382,18 @@
           "method_name": "Codex CLI"
         },
         {
+          "id": "claude-code-hy4",
+          "method": "Claude Code",
+          "model": "Hy4",
+          "score": 49.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2611.38050v5",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "hy4",
+          "method_name": "Claude Code"
+        },
+        {
           "id": "claude-code-deepseek-v4-1-flash",
           "method": "Claude Code",
           "model": "DeepSeek-V4.1-Flash",
@@ -358,6 +406,18 @@
           "method_name": "Claude Code"
         },
         {
+          "id": "claude-code-kimi-k3-1-pro",
+          "method": "Claude Code",
+          "model": "Kimi K3.1 Pro",
+          "score": 43.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2611.38050v5",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code"
+        },
+        {
           "id": "claude-code-hy4-preview",
           "method": "Claude Code",
           "model": "Hy4-preview",
@@ -367,6 +427,30 @@
           "source_locator": "Table 5 (2026 FAR %)",
           "source_kind": "official-leaderboard",
           "model_id": "hy4",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-glm-5-3",
+          "method": "Claude Code",
+          "model": "GLM-5.3",
+          "score": 35.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2611.38050v5",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "claude-code-inkling-2-small",
+          "method": "Claude Code",
+          "model": "Inkling 2 Small",
+          "score": 33.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2611.38050v5",
+          "source_locator": "Table 5 (2026 FAR %)",
+          "source_kind": "official-leaderboard",
+          "model_id": "inkling-2-small",
           "method_name": "Claude Code"
         },
         {

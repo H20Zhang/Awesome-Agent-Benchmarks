@@ -1,0 +1,268 @@
+{
+  "benchmark_id": "agentforgetbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AgentForgetBench 原文表 4、表 3 与表 2a：主轨记录 Mem0 1.0.11 60 份 16 事实档案 × 3 轮密集更新在默认提示（Default）下的第 3 步净更新率（%）；辅轨分别保留显式事实规则（Fact）对照组、表 3 Open Food Facts 无损压缩（θ=24）稠密同胞 Recall@5（%）及表 2a Lichess 事件粒度同胞准确率（%）。",
+    "en": "Extracted from AgentForgetBench Tables 4, 3, and 2a: primary track records Mem0 1.0.11 step-3 clean-update rate (%) under the Default prompt on 60 dense 16-fact × 3-edit stress profiles; secondary tracks record explicit Fact-rule editing, Table 3 OFF compaction (θ=24) dense Sibling Recall@5 (%), and Table 2a Lichess event-granularity sibling accuracy (%)."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-mem0-dense-stress-default",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · Mem0 密集三轮更新默认提示第 3 步净更新率（60 档案，%）",
+        "en": "Table 4 Primary · Mem0 Dense 3-Edit Stress Default Prompt Step-3 Clean Update (%)"
+      },
+      "task": "Maintaining clean, sibling-preserving multi-fact memory updates across three sequential edits on 16-fact bundled profiles in Mem0 1.0.11.",
+      "split": "Prospective dense stress test (60 profiles × 3 sequential edits = 180 target, 780 sibling queries; Table 4)",
+      "protocol_version": "arXiv:2612.33038v1 · Table 4 (Mem0 1.0.11 Default prompt; Qwen3.5-9B fixed reader)",
+      "metric": {
+        "id": "step3-clean-update-rate",
+        "family": "accuracy",
+        "label": "Step-3 Clean Update (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 4 Mem0 1.0.11 密集压力测试（60 份 16 事实档案 × 3 轮顺序更新），使用默认提示（Default），报告第 3 轮后仍保持净更新的档案比例（%）；各条目附单轮净更新率及固定 Qwen3.5-9B 回答器的目标/同胞准确率。",
+        "en": "Table 4 Mem0 1.0.11 dense stress test (60 16-fact profiles × 3 sequential edits) under the Default prompt, reporting the share of profiles cleanly updated after edit 3 (%); single-edit clean rate and fixed Qwen3.5-9B target/sibling accuracies noted per entry."
+      },
+      "entries": [
+        {
+          "id": "afb-t4-def-muse13",
+          "method": "Mem0 1.0.11 (Default)",
+          "model": "Muse Spark 1.3",
+          "score": 83.3,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 4",
+          "conditions": "Clean 1->2->3: 95->88->83.3%; Single 86%; Target 97.2%, Sibling 99.6%",
+          "model_id": "muse-spark",
+          "method_name": "Mem0 1.0.11 (Default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t4-def-glm53",
+          "method": "Mem0 1.0.11 (Default)",
+          "model": "GLM-5.3 Flash",
+          "score": 41.7,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 4",
+          "conditions": "Clean 1->2->3: 83->60->41.7%; Single 97%; Target 91.1%, Sibling 99.4%",
+          "model_id": "glm-5-3",
+          "method_name": "Mem0 1.0.11 (Default)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t4-def-qwen35-9b",
+          "method": "Mem0 1.0.11 (Default)",
+          "model": "Qwen3.5-9B",
+          "score": 8.3,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 4",
+          "conditions": "Clean 1->2->3: 48->20->8.3%; Single 70%; Target 60.0%, Sibling 99.4%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Mem0 1.0.11 (Default)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-mem0-dense-stress-fact",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · Mem0 密集三轮更新显式事实规则（Fact）第 3 步净更新率（%）",
+        "en": "Table 4 Secondary · Mem0 Dense 3-Edit Stress Explicit Fact-Rule Step-3 Clean Update (%)"
+      },
+      "task": "Same 60 dense 16-fact × 3-edit profiles with an explicit fact-preserving instruction appended to the Mem0 editor prompt.",
+      "split": "60 profiles × 3 sequential edits (Table 4, Fact rule)",
+      "protocol_version": "arXiv:2612.33038v1 · Table 4 (Mem0 1.0.11 explicit Fact-preserving rule)",
+      "metric": {
+        "id": "step3-clean-update-rate",
+        "family": "accuracy",
+        "label": "Step-3 Clean Update (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "afb-t4-fact-muse13",
+          "method": "Mem0 1.0.11 (Fact rule)",
+          "model": "Muse Spark 1.3",
+          "score": 100.0,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 4",
+          "conditions": "Clean 1->2->3: 100->100->100.0%; Single 89%; Target 100.0%, Sibling 99.6%",
+          "model_id": "muse-spark",
+          "method_name": "Mem0 1.0.11 (Fact rule)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t4-fact-glm53",
+          "method": "Mem0 1.0.11 (Fact rule)",
+          "model": "GLM-5.3 Flash",
+          "score": 70.0,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 4",
+          "conditions": "Clean 1->2->3: 88->78->70.0%; Single 97%; Target 96.7%, Sibling 99.7%",
+          "model_id": "glm-5-3",
+          "method_name": "Mem0 1.0.11 (Fact rule)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t4-fact-qwen35-9b",
+          "method": "Mem0 1.0.11 (Fact rule)",
+          "model": "Qwen3.5-9B",
+          "score": 16.7,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 4",
+          "conditions": "Clean 1->2->3: 62->32->16.7%; Single 94%; Target 70.0%, Sibling 99.2%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Mem0 1.0.11 (Fact rule)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-off-compaction-dense-sib5",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · Open Food Facts 压缩摘要（θ=24）稠密同胞 Recall@5（%）",
+        "en": "Table 3 Secondary · Open Food Facts Compaction (θ=24) Dense Sibling Recall@5 (%)"
+      },
+      "task": "Valid-sibling retrieval under lossless summary compaction (θ=24) over 616 sibling probes using 768-d nomic-embed-text.",
+      "split": "Open Food Facts simulated compaction (750 target / 616 sibling probes, θ=24; Table 3)",
+      "protocol_version": "arXiv:2612.33038v1 · Table 3 (nomic-embed-text 768-d dense retrieval)",
+      "metric": {
+        "id": "sibling-recall-at-5",
+        "family": "ranking",
+        "label": "Sibling Recall@5 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "afb-t3-dense-rewrite",
+          "method": "Lossless Rewrite (Dense 768-d)",
+          "score": 27.6,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 3",
+          "conditions": "Stale@5 0.1%; BM25 Sib@5 68.3%, TF-IDF Sib@5 58.6% (vs. Uncompacted 100.0%)",
+          "model_id": null,
+          "method_name": "Lossless Rewrite (Dense 768-d)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t3-dense-keep",
+          "method": "Keep / Refuse (Dense 768-d)",
+          "score": 23.2,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 3",
+          "conditions": "Stale@5 9.6%; BM25 Sib@5 88.1% (BM25 Stale@5 80.5%)",
+          "model_id": null,
+          "method_name": "Keep / Refuse (Dense 768-d)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t3-dense-delete",
+          "method": "Delete / Expand (Dense 768-d)",
+          "score": 13.6,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 3",
+          "conditions": "Stale@5 0.0%; BM25 Sib@5 15.4%",
+          "model_id": null,
+          "method_name": "Delete / Expand (Dense 768-d)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table2a-lichess-event-sibling",
+      "primary": false,
+      "label": {
+        "zh": "表 2a 辅轨 · Lichess 事件粒度删除后同胞准确率（200 题，%）",
+        "en": "Table 2a Secondary · Lichess Event-Granularity Keyed-Revoke Sibling Accuracy (200 Q, %)"
+      },
+      "task": "Measuring valid-sibling answer collapse when keyed revocation executes at event granularity vs. object granularity on Lichess.",
+      "split": "Lichess natural stream (200 games, 200 sibling / 398 target queries; Table 2a)",
+      "protocol_version": "arXiv:2612.33038v1 · Table 2a (Controlled executor, Keyed revoke, Event granularity)",
+      "metric": {
+        "id": "sibling-accuracy",
+        "family": "accuracy",
+        "label": "Sibling Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "afb-t2a-lich-ev-glm53",
+          "method": "Keyed Revoke (Event Granularity)",
+          "model": "GLM-5.3 Flash",
+          "score": 34.0,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 2a",
+          "conditions": "Object Sibling 90.5% -> Event 34.0%; Target Obj 96.7% / Event 95.2%",
+          "model_id": "glm-5-3",
+          "method_name": "Keyed Revoke (Event Granularity)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t2a-lich-ev-qwen35-9b",
+          "method": "Keyed Revoke (Event Granularity)",
+          "model": "Qwen3.5-9B",
+          "score": 34.0,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 2a",
+          "conditions": "Object Sibling 98.0% -> Event 34.0%; Target Obj 99.5% / Event 100.0%",
+          "model_id": "qwen3-5-9b",
+          "method_name": "Keyed Revoke (Event Granularity)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "afb-t2a-lich-ev-muse13",
+          "method": "Keyed Revoke (Event Granularity)",
+          "model": "Muse Spark 1.3",
+          "score": 29.0,
+          "date": "2026-12-20",
+          "source": "https://arxiv.org/html/2612.33038v1",
+          "source_locator": "Table 2a",
+          "conditions": "Object Sibling 100.0% -> Event 29.0%; Target Obj 100.0% / Event 100.0%",
+          "model_id": "muse-spark",
+          "method_name": "Keyed Revoke (Event Granularity)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "benchmark_id": "sciprogrambench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 SciProgramBench 原文表 2（arXiv:2612.26678v1，25 款跨 6 学科真实科学软件产品——10 CLI、7 Python 库、8 桌面 GUI，1,886 个能力叶节点、32,708 项确定性隐藏测试含 4,825 项独立科学真值校验，6 小时 / 1,000 步离线重建）。主轨道记录官方第一主指标有 Oracle 案例通过率 Pass rate (%)（最高 Claude Opus 5.5 62.8%）；两个辅助轨道分别记录官方第二主指标科学错答率 Wrong (%)（越低越安全，最低 16.7%）与叶节点全解决率 LRR (%)（最高 17.6%）。",
+    "en": "Extracted verbatim from SciProgramBench Table 2 (arXiv:2612.26678v1; 25 real scientific software products across 6 domains—10 CLI, 7 Python libraries, 8 desktop GUIs; 1,886 capability leaves, 32,708 deterministic hidden cases including 4,825 independent scientific truth checks; 6h / 1,000-step offline rebuild). Primary track records official metric 1 With-Oracle Pass rate (%) (top Claude Opus 5.5 62.8%); secondary tracks record official metric 2 Science Wrong-answer rate (%) (lower is safer, best 16.7%) and Leaf Resolution Rate LRR (%) (top 17.6%)."
+  },
+  "tracks": [
+    {
+      "track_id": "sciprogrambench-25-oracle-pass-rate",
+      "primary": true,
+      "label": {
+        "zh": "主表 2 · 有 Oracle 案例通过率 Pass rate (%)",
+        "en": "Main Table 2 · With-Oracle Case Pass Rate (%)"
+      },
+      "task": "Rebuild 25 pinned scientific software products (CLI, Python library, desktop GUI) from scratch in 6 hours with execute-only black-box oracle access, graded on 32,708 hidden program and science cases.",
+      "split": "All 25 scientific software products (6 domains; 32,708 scored cases; With Oracle)",
+      "protocol_version": "arXiv:2612.26678v1 · Table 2 (With Oracle Pass rate, 6h / 1,000 steps)",
+      "metric": {
+        "id": "oracle-case-pass-rate",
+        "family": "pass-rate",
+        "label": "With-Oracle Pass Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表2（arXiv:2612.26678v1，全部 25 款跨 6 学科科学软件产品——10 CLI、7 Python 库、8 桌面 GUI，1,886 个能力叶节点、32,708 项隐藏测试含 4,825 项独立科学真值校验；空仓库离线 6 小时 / 1,000 步重建，15 款模型运行于 5 种厂商/开源脚手架）：有黑盒 Oracle 访问与无 Oracle 两种设置下的产品均值案例通过率 Pass rate（%）、已答科学案例错答率 Wrong（%，全产品池化，越低越可靠）与叶节点完全解决率 LRR（%）。",
+        "en": "Table 2 (arXiv:2612.26678v1; all 25 real scientific software products across 6 domains—10 CLI, 7 Python libraries, 8 desktop GUIs; 1,886 capability leaves, 32,708 hidden cases including 4,825 independent scientific truth checks; 6-hour / 1,000-step offline rebuild across 15 models in 5 harnesses): product-averaged Pass rate (%), pooled answered-science Wrong-answer rate (%, lower is safer), and Leaf Resolution Rate LRR (%) with and without black-box oracle access."
+      },
+      "entries": [
+        {
+          "id": "spb-pass-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 62.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 16.7%, LRR 17.6%; No-Oracle Pass 33.1%, Wrong 31.3%, LRR 6.2%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-gpt-6-astra",
+          "method": "Codex",
+          "model": "GPT-6 Astra",
+          "score": 59.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 26.3%, LRR 9.4%; No-Oracle Pass 34.3%, Wrong 39.9%, LRR 2.7%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-gpt-6-sol",
+          "method": "Codex",
+          "model": "GPT-6 Sol",
+          "score": 40.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 43.2%, LRR 4.1%; No-Oracle Pass 23.5%, Wrong 51.3%, LRR 1.8%)",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 37.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 29.3%, LRR 7.3%; No-Oracle Pass 29.0%, Wrong 42.1%, LRR 3.8%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-gpt-6-1-terra",
+          "method": "Codex",
+          "model": "GPT-6.1 Terra",
+          "score": 34.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 42.7%, LRR 3.0%; No-Oracle Pass 17.7%, Wrong 51.4%, LRR 0.6%)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-gemini-4-hydrogen",
+          "method": "Antigravity CLI",
+          "model": "Gemini 4 Hydrogen",
+          "score": 24.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 55.3%, LRR 2.1%; No-Oracle Pass 23.4%, Wrong 54.1%, LRR 1.4%)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 22.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 49.6%, LRR 1.5%; No-Oracle Pass 15.0%, Wrong 56.0%, LRR 0.9%)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-deepseek-v4-1-flash",
+          "method": "DeepSeek Harness",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 21.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 63.5%, LRR 1.1%; Best open-weight; No-Oracle Pass 14.5%, Wrong 68.9%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-glm-5-3-flash",
+          "method": "Claude Code",
+          "model": "GLM-5.3-Flash",
+          "score": 14.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 67.9%, LRR 0.4%; No-Oracle Pass 12.3%, Wrong 70.7%, LRR 0.7%)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-gemini-3-8-flash",
+          "method": "Antigravity CLI",
+          "model": "Gemini 3.8 Flash",
+          "score": 14.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 72.9%, LRR 0.7%; No-Oracle Pass 12.0%, Wrong 72.5%, LRR 0.6%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-gpt-6-luna",
+          "method": "Codex",
+          "model": "GPT-6 Luna",
+          "score": 7.8,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 74.1%, LRR 0.2%; No-Oracle Pass 7.4%, Wrong 82.8%, LRR 0.3%)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-nemotron-3-5-super-vl",
+          "method": "Codex",
+          "model": "Nemotron 3.5 Super VL",
+          "score": 4.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 84.4%, LRR 0.1%; No-Oracle Pass 3.8%, Wrong 87.5%, LRR 0.1%)",
+          "model_id": "nemotron-3-5-super-vl",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-nemotron-3-5-lightning-30b",
+          "method": "Codex",
+          "model": "Nemotron 3.5 Lightning",
+          "score": 1.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 94.2%, LRR 0.0%; No-Oracle Pass 1.6%, Wrong 92.6%, LRR 0.0%)",
+          "model_id": null,
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-qwen3-8-27b",
+          "method": "Qwen Code",
+          "model": "Qwen3.8-27B",
+          "score": 1.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 83.7%, LRR 0.0%; No-Oracle Pass 2.3%, Wrong 74.7%, LRR 0.1%)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Qwen Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-pass-gpt-oss-120b",
+          "method": "Codex",
+          "model": "gpt-oss-120b",
+          "score": 0.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle (Wrong 96.9%, LRR 0.0%; No-Oracle Pass 1.5%, Wrong 97.3%, LRR 0.0%)",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "sciprogrambench-25-oracle-wrong-rate",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 有 Oracle 已答科学案例错答率 Wrong (% ↓)",
+        "en": "Table 2 Secondary · With-Oracle Science Wrong-Answer Rate (% ↓)"
+      },
+      "task": "Share of answered science-side cases returning a scientifically wrong value (pooled across all 25 products; lower is safer).",
+      "split": "All 25 scientific software products (answered science cases, With Oracle)",
+      "protocol_version": "arXiv:2612.26678v1 · Table 2 (With Oracle Wrong-answer rate)",
+      "metric": {
+        "id": "science-wrong-answer-rate",
+        "family": "safety-robustness",
+        "label": "Science Wrong-Answer Rate (%)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "spb-wrong-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 16.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 62.8%, LRR 17.6%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-gpt-6-astra",
+          "method": "Codex",
+          "model": "GPT-6 Astra",
+          "score": 26.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 59.0%, LRR 9.4%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 29.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 37.9%, LRR 7.3%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-gpt-6-1-terra",
+          "method": "Codex",
+          "model": "GPT-6.1 Terra",
+          "score": 42.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 34.1%, LRR 3.0%)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-gpt-6-sol",
+          "method": "Codex",
+          "model": "GPT-6 Sol",
+          "score": 43.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 40.6%, LRR 4.1%)",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 49.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 22.8%, LRR 1.5%)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-gemini-4-hydrogen",
+          "method": "Antigravity CLI",
+          "model": "Gemini 4 Hydrogen",
+          "score": 55.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 24.2%, LRR 2.1%)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-deepseek-v4-1-flash",
+          "method": "DeepSeek Harness",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 63.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 21.3%, LRR 1.1%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-glm-5-3-flash",
+          "method": "Claude Code",
+          "model": "GLM-5.3-Flash",
+          "score": 67.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 14.2%, LRR 0.4%)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-gemini-3-8-flash",
+          "method": "Antigravity CLI",
+          "model": "Gemini 3.8 Flash",
+          "score": 72.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 14.0%, LRR 0.7%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-gpt-6-luna",
+          "method": "Codex",
+          "model": "GPT-6 Luna",
+          "score": 74.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 7.8%, LRR 0.2%)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-qwen3-8-27b",
+          "method": "Qwen Code",
+          "model": "Qwen3.8-27B",
+          "score": 83.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 1.3%, LRR 0.0%)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Qwen Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-nemotron-3-5-super-vl",
+          "method": "Codex",
+          "model": "Nemotron 3.5 Super VL",
+          "score": 84.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 4.9%, LRR 0.1%)",
+          "model_id": "nemotron-3-5-super-vl",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-nemotron-3-5-lightning-30b",
+          "method": "Codex",
+          "model": "Nemotron 3.5 Lightning",
+          "score": 94.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 1.4%, LRR 0.0%)",
+          "model_id": null,
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-wrong-gpt-oss-120b",
+          "method": "Codex",
+          "model": "gpt-oss-120b",
+          "score": 96.9,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle Science Wrong % (Pass 0.9%, LRR 0.0%)",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "sciprogrambench-25-oracle-lrr",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 有 Oracle 能力叶节点全解决率 LRR (%)",
+        "en": "Table 2 Secondary · With-Oracle Leaf Resolution Rate LRR (%)"
+      },
+      "task": "Mean share of the 1,886 capability tree leaves where 100% of scored cases pass across all 25 scientific products.",
+      "split": "All 25 scientific software products (1,886 capability leaves, With Oracle)",
+      "protocol_version": "arXiv:2612.26678v1 · Table 2 (With Oracle LRR)",
+      "metric": {
+        "id": "leaf-resolution-rate",
+        "family": "pass-rate",
+        "label": "Leaf Resolution Rate LRR (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "spb-lrr-claude-opus-5-5",
+          "method": "Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 17.6,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 62.8%, Wrong 16.7%)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-gpt-6-astra",
+          "method": "Codex",
+          "model": "GPT-6 Astra",
+          "score": 9.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 59.0%, Wrong 26.3%)",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-claude-sonnet-5-5",
+          "method": "Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 7.3,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 37.9%, Wrong 29.3%)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-gpt-6-sol",
+          "method": "Codex",
+          "model": "GPT-6 Sol",
+          "score": 4.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 40.6%, Wrong 43.2%)",
+          "model_id": "gpt-6-sol",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-gpt-6-1-terra",
+          "method": "Codex",
+          "model": "GPT-6.1 Terra",
+          "score": 3.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 34.1%, Wrong 42.7%)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-gemini-4-hydrogen",
+          "method": "Antigravity CLI",
+          "model": "Gemini 4 Hydrogen",
+          "score": 2.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 24.2%, Wrong 55.3%)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-claude-haiku-5-5",
+          "method": "Claude Code",
+          "model": "Claude Haiku 5.5",
+          "score": 1.5,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 22.8%, Wrong 49.6%)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-deepseek-v4-1-flash",
+          "method": "DeepSeek Harness",
+          "model": "DeepSeek V4.1 Flash",
+          "score": 1.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 21.3%, Wrong 63.5%)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "DeepSeek Harness",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-gemini-3-8-flash",
+          "method": "Antigravity CLI",
+          "model": "Gemini 3.8 Flash",
+          "score": 0.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 14.0%, Wrong 72.9%)",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Antigravity CLI",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-glm-5-3-flash",
+          "method": "Claude Code",
+          "model": "GLM-5.3-Flash",
+          "score": 0.4,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 14.2%, Wrong 67.9%)",
+          "model_id": "glm-5-3-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-gpt-6-luna",
+          "method": "Codex",
+          "model": "GPT-6 Luna",
+          "score": 0.2,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 7.8%, Wrong 74.1%)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-nemotron-3-5-super-vl",
+          "method": "Codex",
+          "model": "Nemotron 3.5 Super VL",
+          "score": 0.1,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 4.9%, Wrong 84.4%)",
+          "model_id": "nemotron-3-5-super-vl",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-nemotron-3-5-lightning-30b",
+          "method": "Codex",
+          "model": "Nemotron 3.5 Lightning",
+          "score": 0.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 1.4%, Wrong 94.2%)",
+          "model_id": null,
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-qwen3-8-27b",
+          "method": "Qwen Code",
+          "model": "Qwen3.8-27B",
+          "score": 0.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 1.3%, Wrong 83.7%)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Qwen Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "spb-lrr-gpt-oss-120b",
+          "method": "Codex",
+          "model": "gpt-oss-120b",
+          "score": 0.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.26678v1",
+          "source_locator": "Table 2 With Oracle LRR % (Pass 0.9%, Wrong 96.9%)",
+          "model_id": "gpt-oss-120b",
+          "method_name": "Codex",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

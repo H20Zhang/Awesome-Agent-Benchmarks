@@ -1,0 +1,288 @@
+{
+  "benchmark_id": "cloudopsbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CloudOpsBench 原文表 3 与表 8（45 项 AWS 运维工单 × 4 次尝试 = 180 次尝试/配置，40 分钟上限）：主轨记录 10 款前沿模型各自最佳脚手架配置的尝试成功率（%）；辅轨记录在统一通用脚手架 Terminus-2 (high) 上运行的 8 款模型受控对比。",
+    "en": "Extracted from CloudOpsBench Tables 3 and 8 (45 AWS operations tickets x 4 attempts = 180 attempts/config, 40-min cap): primary track records each of the 10 models' best harness configuration Attempt success (%); secondary track records the matched generic Terminus-2 (high) harness comparison across 8 models."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-best-config-attempt-success",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 各模型最佳脚手架配置尝试成功率（%，45 任务 × 4 尝试）",
+        "en": "Table 3 Primary · Best-Harness Attempt Success (%, 45 tasks x 4 attempts)"
+      },
+      "task": "Executing real-world AWS operations tickets (decommissioning, security, migration, config, repair) over a differentially tested local AWS emulator with programmatic final-state verification.",
+      "split": "Full CloudOpsBench (45 AWS tickets x 4 attempts = 180 attempts per config; Table 3 & Table 8)",
+      "protocol_version": "arXiv:2612.35297v1 · Table 3 (best configuration per model, Harbor 0.21.0, 40-min cap)",
+      "metric": {
+        "id": "attempt-success-rate",
+        "family": "pass-rate",
+        "label": "Attempt Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 与表 8：CloudOpsBench 全部 45 项资深 DevOps 审校 AWS 运维工单（每配置 4 次独立尝试，N=180 次尝试，40 分钟时限，Harbor 0.21.0 + 差分验证本地 AWS 模拟器 v1.1），展示 10 款前沿模型各自最佳脚手架配置的尝试成功率（Attempt success %）、95% 置信区间、不安全操作比例（Unsafe %）、中位耗时（min）与中位成本（$）。",
+        "en": "Table 3 and Table 8: Full CloudOpsBench (45 senior-DevOps-reviewed AWS operations tickets, 4 independent attempts per task, N=180 attempts per configuration, 40-min cap, Harbor 0.21.0 over differentially tested local AWS emulator v1.1), reporting each of the 10 frontier models' best harness configuration on Attempt success (%), 95% CI, Unsafe (%), median Time (min), and Cost ($)."
+      },
+      "entries": [
+        {
+          "id": "co-fable51-cc",
+          "method": "Claude Code (max)",
+          "model": "Claude Fable 5.1",
+          "score": 61.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 57.8–64.4, Unsafe 14.4%, Median 6.7 min, $1.88",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Claude Code (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-gpt6astra-codex",
+          "method": "Codex (max)",
+          "model": "GPT-6 Astra",
+          "score": 60.6,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 57.8–63.3, Unsafe 13.3%, Median 2.6 min, $1.57",
+          "model_id": "gpt-6-astra",
+          "method_name": "Codex (max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-grok47-cursor",
+          "method": "Cursor CLI (high)",
+          "model": "Grok 4.7",
+          "score": 57.2,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 53.3–61.1, Unsafe 22.2%, Median 6.4 min, $0.51",
+          "model_id": "grok-4-7",
+          "method_name": "Cursor CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-gem4argon-gc",
+          "method": "Gemini CLI (high)",
+          "model": "Gemini 4 Argon",
+          "score": 57.2,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 54.4–60.0, Unsafe 18.3%, Median 5.3 min, $0.31",
+          "model_id": "gemini-4-argon",
+          "method_name": "Gemini CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-opus55-t2",
+          "method": "Terminus-2 (high)",
+          "model": "Claude Opus 5.5",
+          "score": 47.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 45.0–50.6, Unsafe 6.7%, Median 2.4 min, $0.21",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-gem38flash-t2",
+          "method": "Terminus-2 (high)",
+          "model": "Gemini 3.8 Flash",
+          "score": 42.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 40.0–45.6, Unsafe 23.9%, Median 6.5 min, $0.30",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-grok46-cursor",
+          "method": "Cursor CLI (high)",
+          "model": "Grok 4.6",
+          "score": 39.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 36.1–42.8, Unsafe 14.4%, Median 2.9 min, $0.25",
+          "model_id": "grok-4-6",
+          "method_name": "Cursor CLI (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-qwen38max-t2",
+          "method": "Terminus-2 (high)",
+          "model": "Qwen3.8-Max",
+          "score": 33.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 29.4–37.2, Unsafe 19.4%, Median 26.7 min, $0.37",
+          "model_id": "qwen3-8-max",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-dsflash-t2",
+          "method": "Terminus-2 (high)",
+          "model": "DeepSeek-Flash",
+          "score": 22.2,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 20.0–24.4, Unsafe 8.9%, Median 2.9 min, $0.01",
+          "model_id": "deepseek-flash",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-kimik31pro-t2",
+          "method": "Terminus-2 (high)",
+          "model": "Kimi K3.1 Pro",
+          "score": 19.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 3 & Table 8",
+          "conditions": "95% CI 16.1–22.8, Unsafe 10.6%, Median 2.2 min, $0.05",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table8-matched-terminus2-high",
+      "primary": false,
+      "label": {
+        "zh": "表 8 辅轨 · 统一 Terminus-2 (high) 脚手架受控对比（%）",
+        "en": "Table 8 Secondary · Matched Generic Terminus-2 (high) Harness Comparison (%)"
+      },
+      "task": "Controlled comparison on CloudOpsBench fixing the generic Terminus-2 (high) harness across models.",
+      "split": "Full 45 AWS tickets x 4 attempts = 180 attempts (Table 8, Terminus-2 high subset)",
+      "protocol_version": "arXiv:2612.35297v1 · Table 8 (Terminus-2 high)",
+      "metric": {
+        "id": "attempt-success-rate",
+        "family": "pass-rate",
+        "label": "Attempt Success Rate (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "co-t2-opus55",
+          "method": "Terminus-2 (high)",
+          "model": "Claude Opus 5.5",
+          "score": 47.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 8",
+          "conditions": "Unsafe 6.7%, Median 2.4 min, $0.21",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-t2-gpt6astra",
+          "method": "Terminus-2 (high)",
+          "model": "GPT-6 Astra",
+          "score": 43.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 8",
+          "conditions": "Unsafe 8.9%, Median 1.6 min, $0.44",
+          "model_id": "gpt-6-astra",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-t2-fable51",
+          "method": "Terminus-2 (high)",
+          "model": "Claude Fable 5.1",
+          "score": 43.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 8",
+          "conditions": "Unsafe 14.4%, Median 2.6 min, $0.47",
+          "model_id": "claude-fable-5-1",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-t2-gem38flash",
+          "method": "Terminus-2 (high)",
+          "model": "Gemini 3.8 Flash",
+          "score": 42.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 8",
+          "conditions": "Unsafe 23.9%, Median 6.5 min, $0.30",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-t2-qwen38max",
+          "method": "Terminus-2 (high)",
+          "model": "Qwen3.8-Max",
+          "score": 33.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 8",
+          "conditions": "Unsafe 19.4%, Median 26.7 min, $0.37",
+          "model_id": "qwen3-8-max",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-t2-dsflash",
+          "method": "Terminus-2 (high)",
+          "model": "DeepSeek-Flash",
+          "score": 22.2,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 8",
+          "conditions": "Unsafe 8.9%, Median 2.9 min, $0.01",
+          "model_id": "deepseek-flash",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "co-t2-kimik31pro",
+          "method": "Terminus-2 (high)",
+          "model": "Kimi K3.1 Pro",
+          "score": 19.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.35297v1",
+          "source_locator": "Table 8",
+          "conditions": "Unsafe 10.6%, Median 2.2 min, $0.05",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Terminus-2 (high)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

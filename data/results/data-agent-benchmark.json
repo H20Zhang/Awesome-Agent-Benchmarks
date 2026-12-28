@@ -1,11 +1,15 @@
 {
   "benchmark_id": "data-agent-benchmark",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "quarterly",
-  "next_sota_check_at": "2027-03-21",
+  "next_sota_check_at": "2027-03-28",
   "sota_check_override": "quarterly",
+  "comparability_notes": {
+    "zh": "主轨追踪官方 DAB v1.0 排行榜（12 数据集 54 题，ucbepic.github.io/DataAgentBench，最新同步 2026-12-24；注意官方已于 2026-12-11 发布 DAB v2.0 扩展至 17 数据集 104 题并切换 Harbor 与 LLM 集成裁判，当前官网公开榜仍展示 v1.0 成绩）。",
+    "en": "Primary track follows the official DAB v1.0 leaderboard (12 datasets, 54 queries on ucbepic.github.io/DataAgentBench, last updated 2026-12-24; note DAB v2.0 launched 2026-12-11 expanding to 17 datasets / 104 queries with Harbor and an LLM-judge ensemble, while the public leaderboard table currently remains on v1.0)."
+  },
   "tracks": [
     {
       "track_id": "official-pass1-current-validators",
@@ -16,7 +20,7 @@
       },
       "task": "Enterprise data-agent queries across heterogeneous databases",
       "split": "12 datasets · 54 queries",
-      "protocol_version": "official-leaderboard-validators-2026-08-18; live-snapshot-2026-12-04",
+      "protocol_version": "official-leaderboard-validators-2026-08-18; live-snapshot-2026-12-24",
       "metric": {
         "id": "pass1",
         "family": "task-success",
@@ -135,6 +139,19 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "aiwork-dataagent-gpt63-astra",
+          "method": "AiWork.DataAgent · GPT-6.3 Astra · hints · n=5",
+          "model": "GPT-6.3 Astra",
+          "score": 91.01,
+          "date": "2026-12-19",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/178",
+          "source_locator": "Official DAB Leaderboard Rank #11 (PR #178, general-purpose, n=5)",
+          "note": "Ant Digital Technologies; new #1 untuned general-purpose submission on DAB v1.0 (surpassing Alibaba QwenPaw-Data 90.33%).",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "AiWork.DataAgent · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "scout-glm52",
           "method": "Scout (OceanBase Lab) · GLM-5.2 · tuned · hints · n=5",
           "score": 90.62,
@@ -154,6 +171,19 @@
           "note": "Merged to official leaderboard via PR #153 (2026-12-03); highest untuned (general-purpose) entry on current validators.",
           "model_id": "claude-opus-5-5",
           "method_name": "Alibaba QwenPaw-Data · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "genius-lab-opus55-dec24",
+          "method": "Genius Lab · Claude Opus 5.5 · hints · n=5",
+          "model": "Claude Opus 5.5",
+          "score": 89.11,
+          "date": "2026-12-24",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/166",
+          "source_locator": "Official DAB Leaderboard Rank #14 (PR #166, general-purpose, n=5)",
+          "note": "DIGITS PGEO; #3 untuned general-purpose submission on DAB v1.0.",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Genius Lab · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -231,6 +261,18 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "changan-ddm-dab-v54-kimi-k31-pro",
+          "method": "Changan DDM-DAB v5.4 (Adaptive 2+1 Judge) · Kimi K3.1 Pro · hints · n=5",
+          "model": "Kimi K3.1 Pro",
+          "score": 87.54,
+          "date": "2026-12-24",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/188",
+          "source_locator": "Official DAB Leaderboard Rank #22 (PR #188, general-purpose, n=5)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Changan DDM-DAB v5.4 (Adaptive 2+1 Judge) · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "permute-eq-opus5",
           "method": "Permute EQ · Claude-Opus-5 · tuned · hints · n=5",
           "score": 87.13,
@@ -293,6 +335,18 @@
           "note": "Merged to official leaderboard via PR #153 (2026-12-03); untuned general-purpose entry.",
           "model_id": "qwen4-max",
           "method_name": "Alibaba QwenPaw-Data · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "changan-ddm-dab-v3-pure-kimi-k31-pro",
+          "method": "Changan DDM-DAB v3.0-Pure (4-tool) · Kimi K3.1 Pro · hints · n=5",
+          "model": "Kimi K3.1 Pro",
+          "score": 85.23,
+          "date": "2026-12-22",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/181",
+          "source_locator": "Official DAB Leaderboard Rank #28 (PR #181, general-purpose, n=5)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Changan DDM-DAB v3.0-Pure (4-tool) · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {
@@ -471,6 +525,18 @@
           "source_kind": "official-leaderboard"
         },
         {
+          "id": "finda-deepseek-v41-flash",
+          "method": "FinDA · DeepSeek-V4.1-Flash · hints · n=5",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 75.3,
+          "date": "2026-12-18",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/176",
+          "source_locator": "Official DAB Leaderboard Rank #46 (PR #176, general-purpose, n=5)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "FinDA · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
           "id": "data-agent-deepseek-flash",
           "method": "data-agent · DeepSeek-Flash · hints · n=5",
           "model": "DeepSeek-Flash",
@@ -489,6 +555,30 @@
           "source": "https://github.com/ucbepic/DataAgentBench/pull/68",
           "model_id": "claude-opus-4-8",
           "method_name": "AgenDA · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "changan-ddm-dab-v3-pure-qwen4-35b-a3b",
+          "method": "Changan DDM-DAB v3.0-Pure (4-tool) · Qwen4-35B-A3B · hints · n=5",
+          "model": "Qwen4-35B-A3B",
+          "score": 72.41,
+          "date": "2026-12-18",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/175",
+          "source_locator": "Official DAB Leaderboard Rank #49 (PR #175, general-purpose, n=5)",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Changan DDM-DAB v3.0-Pure (4-tool) · hints · n=5",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "changan-ddm-dab-qwen38-27b",
+          "method": "Changan DDM-DAB (thinking) · Qwen3.8-27B · hints · n=5",
+          "model": "Qwen3.8-27B",
+          "score": 71.0,
+          "date": "2026-12-16",
+          "source": "https://github.com/ucbepic/DataAgentBench/pull/171",
+          "source_locator": "Official DAB Leaderboard Rank #50 (PR #171, general-purpose, n=5)",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Changan DDM-DAB (thinking) · hints · n=5",
           "source_kind": "official-leaderboard"
         },
         {

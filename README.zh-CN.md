@@ -15,29 +15,35 @@
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
 
-## 基准目录 (391)
+## 基准目录 (433)
 
-- [智能体记忆](#registry-memory) (83) — 回忆过去的对话。
-- [检索与 RAG](#registry-rag) (79) — 查找证据并回答问题。
-- [数据分析](#registry-data) (70) — 查询数据库，分析表格。
-- [编程与软件工程](#registry-coding) (52) — 编程与调试。
-- [界面操作](#registry-gui) (49) — 操作网页和应用。
-- [工具调用与工作流](#registry-tool) (58) — 调用多个 API。
+- [智能体记忆](#registry-memory) (89) — 回忆过去的对话。
+- [检索与 RAG](#registry-rag) (84) — 查找证据并回答问题。
+- [数据分析](#registry-data) (79) — 查询数据库，分析表格。
+- [编程与软件工程](#registry-coding) (60) — 编程与调试。
+- [界面操作](#registry-gui) (56) — 操作网页和应用。
+- [工具调用与工作流](#registry-tool) (65) — 调用多个 API。
 - [资源与数据](#reading-paths) · [参与贡献](#contribute)
 
 按发布时间倒序排列，点击基准名查看任务、成绩和出处。[得分说明](#score-guide)
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
 
-## 智能体记忆 (83)
+## 智能体记忆 (89)
 
 <!-- DIRECTORY:agent-memory:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [Auth2State](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=auth2state) | 2026-12-24 | 37.1% |
+| [Rashomon Recall (LSREP)](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=rashomon-recall) | 2026-12-21 | 60.1% |
+| [AgentForgetBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=agentforgetbench) | 2026-12-20 | 83.3% |
+| [Cognoscenti](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cognoscenti) | 2026-12-19 | 93.5% |
+| [EgoDays](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=egodays) | 2026-12-19 | 43.4% |
 | [My Mom Is Not Your Mom](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=my-mom-is-not-your-mom) | 2026-12-16 | 90.8% |
 | [LME-Gov (SSGM)](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=lme-gov) | 2026-12-13 | 76.8% |
 | [Beyond Recall](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=beyond-recall) | 2026-12-11 | 45.6% |
+| [ExperienceReaderBench (ERB)](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=experiencereaderbench) | 2026-12-10 | 62.8% |
 | [MemCtrl](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=memctrl) | 2026-12-10 | 73.3% |
 | [Revision-Ready Memory](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=revision-ready-memory) | 2026-12-10 | 88% |
 | [DejaVuBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=dejavubench) | 2026-12-07 | 79.4% |
@@ -84,7 +90,7 @@
 | [PAST-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=past-bench) | 2026-08-04 | — |
 | [AuthMem-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=authmem-bench) | 2026-08-03† | 90.1% |
 | [MemSecBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=memsecbench) | 2026-07-29 | 59% |
-| [InMind](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=inmind) | 2026-07-27† | 12% |
+| [InMind](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=inmind) | 2026-07-27† | 96.8% |
 | [MemFuseBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=memfusebench) | 2026-07-21 | 52.2% |
 | [PM-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=pm-bench) | 2026-07-14† | 65.1% |
 | [Mem2ActBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mem2actbench) | 2026-07† | 35.9% |
@@ -125,12 +131,16 @@
 
 <a id="benchmark-rag"></a><a id="registry-rag"></a>
 
-## 检索与 RAG (79)
+## 检索与 RAG (84)
 
 <!-- DIRECTORY:rag:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [EvolvingResearch Benchmark](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=evolvingresearch) | 2026-12-24 | 78.5% |
+| [DocLayout-MM-RAG Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=doclayout-mm-rag-bench) | 2026-12-23 | 82.7% |
+| [NTCIR-19 R2C2](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=ntcir19-r2c2) | 2026-12-23 | 43.8% |
+| [AICC Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=aicc-bench) | 2026-12-18 | 35.9% |
 | [LexBench-Web-Fetch](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=lexbench-web-fetch) | 2026-12-17 | 75.6% |
 | [WebSearchActions](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=websearchactions) | 2026-12-16 | 66.9% |
 | [DocsQA](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=docsqa) | 2026-12-15 | 72.2% |
@@ -153,6 +163,7 @@
 | [UniCoRn](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=unicorn) | 2026-11-25 | 63% |
 | [CompareDR](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=comparedr) | 2026-11-22 | 83.1% |
 | [AutoRAGBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=autoragbench) | 2026-11-19 | 56.1% |
+| [EnterpriseSaga](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=enterprisesaga) | 2026-10-20 | 45.9% |
 | [RetailBridge](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=retailbridge) | 2026-10-18 | 34.9% |
 | [CESS / Evidence-selection audit](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cess-evidence-selection) | 2026-09-30 | — |
 | [LongHarness Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=longharness) | 2026-09-29 | 68% |
@@ -178,7 +189,7 @@
 | [WANDR](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=wandr) | 2026-07-14 | 36.3% |
 | [LitReview Arena / LitReviewBench / LitJudge](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=litreview-arena) | 2026-07-01 | 89.6% |
 | [EvoBrowseComp](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=evobrowsecomp) | 2026-06-11† | 46.2% |
-| [LoHoSearch](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=lohosearch) | 2026-06-11† | 34.7% |
+| [LoHoSearch](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=lohosearch) | 2026-06-11† | 52% |
 | [LiveBrowseComp](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=livebrowsecomp) | 2026-05-27† | 43.2% |
 | [ScholarQuest](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=scholarquest) | 2026-05-19† | 31.4% |
 | [SGR-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=sgr-bench) | 2026-05† | 66.2% |
@@ -217,16 +228,25 @@
 
 <a id="benchmark-data"></a><a id="registry-data"></a>
 
-## 数据分析 (70)
+## 数据分析 (79)
 
 <!-- DIRECTORY:data-agent:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [CloudDBOpsBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=clouddbopsbench) | 2026-12-22 | 42.1% |
+| [LiveGeneBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=livegenebench) | 2026-12-21 | 51.1% |
+| [PostTrainBench-Pro](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=posttrainbench-pro) | 2026-12-20 | 54.6% |
+| [AutoCV-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=autocv-bench) | 2026-12-17 | 72.1% |
+| [Codar-Bio-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=codar-bio-bench) | 2026-12-16 | 91.8% |
 | [StatValidBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=statvalidbench) | 2026-12-16 | 97.2% |
 | [DataAmbigBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=dataambigbench) | 2026-12-15 | 64.9% |
+| [FEAL](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=feal) | 2026-12-15 | 16.7% |
 | [StructReveal-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=structreveal-bench) | 2026-12-14 | 71.1% |
+| [CDBFlow](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cdbflow) | 2026-12-11 | 55.2% |
 | [CleanBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cleanbench) | 2026-12-11 | 73% |
+| [OpenPhysics-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=openphysics-bench) | 2026-12-11 | 50.9% |
+| [RSI-Compass](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=rsi-compass) | 2026-12-11 | 60% |
 | [FDABench2](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=fdabench2) | 2026-12-10 | 89% |
 | [AI4Sci-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=ai4sci-bench) | 2026-12-08 | 24.3% |
 | [CSVStorm](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=csvstorm) | 2026-12-08 | 84.1% |
@@ -260,11 +280,11 @@
 | [DeltaML-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=deltaml-bench) | 2026-08-20 | 33.9% |
 | [Data Exploration Benchmark](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=data-exploration-benchmark) | 2026-08-17† | — |
 | [WarehouseReliabilityBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=warehouse-reliability-bench) | 2026-08-10† | 56.2% |
-| [DataSpace](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=dataspace) | 2026-08† | 66.3% |
+| [DataSpace](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=dataspace) | 2026-08† | 93.9% |
 | [DSAgentBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=dsagentbench) | 2026-08† | 56.7% |
 | [data-eng-bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=data-eng-bench) | 2026-07-29 | — |
 | [CausalDS](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=causalds) | 2026-07-09† | — |
-| [AgenticDataBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=agenticdatabench) | 2026-07† | 48.3% |
+| [AgenticDataBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=agenticdatabench) | 2026-07† | 45.7% |
 | [StatABench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=statabench) | 2026-06-22† | 68.6% |
 | [IRTS-ToolBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=irts-toolbench) | 2026-06-13† | 78.6% |
 | [HybridDeepResearch](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=hybrid-deep-research) | 2026-06 | 32.8% |
@@ -300,15 +320,23 @@
 
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
 
-## 编程与软件工程 (52)
+## 编程与软件工程 (60)
 
 <!-- DIRECTORY:coding-swe:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [RepoDiet](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=repodiet) | 2026-12-23 | 49.4% |
+| [WebsiteBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=websitebench) | 2026-12-23 | 26.1% |
+| [Production Engineering Benchmark (PEB)](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=peb) | 2026-12-22 | 71% |
+| [ProgramBench Pro](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=programbench-pro) | 2026-12-21 | 69.1% |
+| [Senior SWE-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=senior-swe-bench) | 2026-12-21 | 34.6% |
+| [DeeperSWE](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=deeperswe) | 2026-12-18 | 35.9% |
 | [TwinEnv-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=twinenv-bench) | 2026-12-17 | 67.4% |
+| [SciProgramBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=sciprogrambench) | 2026-12-16 | 62.8% |
 | [SWE-sweep-GUI](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=swe-sweep-gui) | 2026-12-15 | 13.1% |
 | [SWE-kernel-bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=swe-kernel-bench) | 2026-12-14 | 58% |
+| [SWE-Quant](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=swe-quant) | 2026-12-14 | 53.5% |
 | [SpaghettiCodeBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=spaghetticodebench) | 2026-12-13 | 74.7% |
 | [SWE-OpenHarmony](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=swe-openharmony) | 2026-12-13 | 37.5% |
 | [CyberPlayground](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cyberplayground) | 2026-12-11 | 61.7% |
@@ -330,7 +358,7 @@
 | [NL2FullStack](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=nl2fullstack) | 2026-11-03 | 67.6% |
 | [SecPRBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=secprbench) | 2026-10-24 | 78.1% |
 | [LSCBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=lscbench) | 2026-10-10 | 25.1% |
-| [TestSuiteBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=testsuitebench) | 2026-10-09 | 55.5% |
+| [TestSuiteBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=testsuitebench) | 2026-10-09 | 58.4% |
 | [E2E-SWE](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=e2e-swe) | 2026-09-29 | 67.7% |
 | [WideSWE](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=wideswe) | 2026-09-27 | 42.5% |
 | [SWE-Bench Pro V2](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=swe-bench-pro-v2) | 2026-09-22 | 99.4% |
@@ -365,12 +393,19 @@
 
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
 
-## 界面操作 (49)
+## 界面操作 (56)
 
 <!-- DIRECTORY:computer-use:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [H²WA](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=h2wa) | 2026-12-23 | 67% |
+| [QuickGameBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=quickgamebench) | 2026-12-23 | 60.5% |
+| [MobiCLI](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mobicli) | 2026-12-22 | 57.4% |
+| [BadPhoneAgent](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=badphoneagent) | 2026-12-21 | 69.3% |
+| [Atypical-GUI-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=atypical-gui-bench) | 2026-12-19 | 69.3% |
+| [DuplexCUA-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=duplexcua-bench) | 2026-12-19 | 51.8% |
+| [DynamicWorld](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=dynamicworld) | 2026-12-18 | 78.4% |
 | [DuplexGUI](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=duplexgui) | 2026-12-16 | 54.3% |
 | [ProSeek-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=proseek-bench) | 2026-12-16 | 42.6% |
 | [PrefGUI-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=prefgui-bench) | 2026-12-12 | 49.9% |
@@ -396,16 +431,16 @@
 | [MobileWorldSafety](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mobileworldsafety) | 2026-08-18 | 59.6% |
 | [CAP](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cap) | 2026-08-09 | 48% |
 | [StepJack](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=stepjack) | 2026-08-06 | 83.3% |
-| [OSWorld 2.0](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=osworld-2) | 2026-06-28 | 44.4% |
+| [OSWorld 2.0](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=osworld-2) | 2026-06-28 | 51.9% |
 | [MacAgentBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=macagentbench) | 2026-06-21 | 73.7% |
-| [MyPCBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mypcbench) | 2026-06-15 | 55.4% |
+| [MyPCBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mypcbench) | 2026-06-15 | 58.2% |
 | [MacArena](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=macarena) | 2026-06-04 | 31.8% |
 | [AndroidDaily](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=androiddaily) | 2026-05-26 | 62% |
 | [WindowsWorld](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=windowsworld) | 2026-04-30 | 20.4% |
 | [Odysseys](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=odysseys) | 2026-04-27 | 44.5% |
 | [OS-Marathon](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=os-marathon) | 2026-01-28 | 37.5% |
 | [OSWorld-Verified](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=osworld-verified) | 2025-07-28 | 86% |
-| [ScreenSpot-Pro](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=screenspot-pro) | 2025-04-04 | 73.4% |
+| [ScreenSpot-Pro](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=screenspot-pro) | 2025-04-04 | 78.8% |
 | [Online-Mind2Web](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=online-mind2web) | 2025-04-02 | 97.7% |
 | [WindowsAgentArena](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=windowsagentarena) | 2024-09-12 | 19.5% |
 | [WorkArena++](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=workarena-plus-plus) | 2024-07-07 | 69.4% |
@@ -414,9 +449,9 @@
 | [AndroidWorld](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=androidworld) | 2024-05-23 | 100% |
 | [OSWorld](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=osworld) | 2024-04-11 | 45.2% |
 | [WorkArena](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=workarena) | 2024-03-12 | 63.3% |
-| [WebVoyager](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=webvoyager) | 2024-01-25 | 59.1% |
+| [WebVoyager](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=webvoyager) | 2024-01-25 | 73.1% |
 | [VisualWebArena](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=visualwebarena) | 2024-01-24 | 54% |
-| [ScreenSpot](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=screenspot) | 2024-01-17 | 53.4% |
+| [ScreenSpot](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=screenspot) | 2024-01-17 | 89.4% |
 | [WebArena](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=webarena) | 2023-07-25 | 86.1% |
 | [Mind2Web](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mind2web) | 2023-06-09 | 52% |
 | [MiniWoB++](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=miniwob-plus-plus) | 2018-02-24 | 74.9% |
@@ -427,15 +462,22 @@
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
 
-## 工具调用与工作流 (58)
+## 工具调用与工作流 (65)
 
 <!-- DIRECTORY:tool-workflow:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [ALET](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=alet) | 2026-12-23 | 90.9% |
+| [BabelTox](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=babeltox) | 2026-12-23 | 86% |
+| [NextDuplex](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=nextduplex) | 2026-12-23 | 60.8% |
+| [TwIntent-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=twintent-bench) | 2026-12-23 | 89% |
+| [CloudOpsBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cloudopsbench) | 2026-12-21 | 61.1% |
+| [Patch-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=patch-bench) | 2026-12-18 | 63% |
 | [C-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=c-bench) | 2026-12-16 | 18.6% |
 | [LifeArcBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=lifearcbench) | 2026-12-16 | 78% |
 | [CRMVoiceBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=crmvoicebench) | 2026-12-15 | 75% |
+| [A2X-MultiLabel](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=a2x-multilabel) | 2026-12-14 | 69% |
 | [AS1Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=as1bench) | 2026-12-14 | 76.2% |
 | [CMO-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cmo-bench) | 2026-12-14 | 22.6% |
 | [FIDA-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=fida-bench) | 2026-12-14 | 87% |
@@ -466,7 +508,7 @@
 | [MS-Eval](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=ms-eval) | 2026-10-16 | 24.6% |
 | [AuthGateBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=authgatebench) | 2026-10-12 | 53.6% |
 | [CloudGym](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cloudgym) | 2026-09-30 | 34.3% |
-| [Thinkingbox](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=thinkingbox) | 2026-08-20 | 65.4% |
+| [Thinkingbox](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=thinkingbox) | 2026-08-20 | 66.5% |
 | [MCPEvol-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mcpevol-bench) | 2026-07-16 | 60.9% |
 | [DynamicMCPBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=dynamicmcpbench) | 2026-07-10 | 51.2% |
 | [ToolBench-X](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=toolbench-x) | 2026-06-24 | 51.3% |
@@ -479,10 +521,10 @@
 | [MCP-Universe](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mcp-universe) | 2025-08-20 | 44.6% |
 | [τ²-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=tau2-bench) | 2025-06-09 | 87.9% |
 | [CRMArena-Pro](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=crmarena-pro) | 2025-05-24 | 35.1% |
-| [ComplexFuncBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=complexfuncbench) | 2025-01-17 | 61% |
+| [ComplexFuncBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=complexfuncbench) | 2025-01-17 | 74% |
 | [TheAgentCompany](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=theagentcompany) | 2024-12-18 | 42.9% |
 | [CRMArena](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=crmarena) | 2024-11-04 | 64.3% |
-| [ToolSandbox](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=toolsandbox) | 2024-08-08 | 73% |
+| [ToolSandbox](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=toolsandbox) | 2024-08-08 | 81% |
 | [AppWorld](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=appworld) | 2024-07-26 | 92.8% |
 | [AssistantBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=assistantbench) | 2024-07-22 | 50.7% |
 | [AgentDojo](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=agentdojo) | 2024-06-19 | 77.3% |
@@ -512,7 +554,7 @@
 - **下载数据** · [CSV](exports/benchmarks.csv) · [BibTeX](exports/benchmarks.bib) · [llms.txt](llms.txt)
 - **相关项目** · [Agent Memory](https://github.com/H20Zhang/Agent-Memory-Radar#field-map) · [Agentic RAG](https://github.com/H20Zhang/Agentic-RAG-Radar#field-map) · [Data Agent](https://github.com/H20Zhang/Data-Agent-Radar#field-map)
 
-[![上次检索新基准](https://img.shields.io/badge/Discovery%20Scan-2026--12--21-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md)
+[![上次检索新基准](https://img.shields.io/badge/Discovery%20Scan-2026--12--28-0D9488?style=flat-square&labelColor=1E293B)](library/timeline.md)
 
 <a id="contribute"></a>
 

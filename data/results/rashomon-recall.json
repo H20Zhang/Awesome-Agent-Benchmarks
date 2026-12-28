@@ -1,0 +1,295 @@
+{
+  "benchmark_id": "rashomon-recall",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Rashomon Recall (LSREP) 原文表 2 与表 1：主轨记录可公开重建的六位真实 WildChat 用户历史（1,390 次检查点提问，Qwen4-35B-A3B 回答、GLM-5.3 Flash 裁判）上 7 套记忆配置精确准确率（%）；辅轨记录表 1 Muse 配置（Muse Spark 1.2 回答 / 1.3 裁判）在六位真实用户与合成集 S1–S7/S9 的表现及无记忆下限。",
+    "en": "Extracted from Rashomon Recall (LSREP) Tables 2 and 1: primary track records exact accuracy (%) for 7 memory configurations on the releasable six real WildChat users (1,390 checkpoint queries, Qwen4-35B-A3B answering / GLM-5.3 Flash judge); secondary tracks record Table 1 Muse-setup real and synthetic results plus the no-memory floor."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-six-people-qwen4-35b-a3b",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 六位真实用户纵向检查点精确准确率（1,390 问，Qwen4-35B-A3B，%）",
+        "en": "Table 2 Primary · Six Real Users Longitudinal Checkpoint Exact Accuracy (1,390 Q, Qwen4-35B-A3B, %)"
+      },
+      "task": "Longitudinal state-replay conversational QA across 4 checkpoints on six real >256K-token WildChat user histories.",
+      "split": "LSREP Six Real People (6 WildChat users, 4,319 turns, 1,390 checkpoint asks; Table 2)",
+      "protocol_version": "arXiv:2612.34986v1 · Table 2 (Qwen4-35B-A3B answerer / GLM-5.3 Flash judge / Gemma 4 E4B shared local writer)",
+      "metric": {
+        "id": "exact-accuracy",
+        "family": "accuracy",
+        "label": "Exact Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2 六位公开 WildChat 真实用户历史（每人 >256K 词元、4 检查点共 1,390 问），统一 Qwen4-35B-A3B 回答、GLM-5.3 Flash 裁判、Gemma 4 E4B 本地写入器；A-Mem/Mem0/Graphiti 按各自默认本地嵌入器与 Top-10 配置运行。",
+        "en": "Table 2 six public WildChat histories (>256K tokens each, 1,390 asks across 4 checkpoints), unified Qwen4-35B-A3B answerer, GLM-5.3 Flash judge, and shared local Gemma 4 E4B writer; A-Mem/Mem0/Graphiti use their documented local embedders and top-10 outputs."
+      },
+      "entries": [
+        {
+          "id": "rr-t2-ice-own",
+          "method": "ICE (own budget)",
+          "model": "Qwen4-35B-A3B",
+          "score": 60.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [55.9, 64.2]; 31,548 avg prompt tokens; correct-or-partial 79.7%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "ICE (own budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t2-ice-2k",
+          "method": "ICE (2K budget)",
+          "model": "Qwen4-35B-A3B",
+          "score": 49.5,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [45.2, 53.8]; 4,537 avg prompt tokens; correct-or-partial 69.6%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "ICE (2K budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t2-vec-own",
+          "method": "Plain vector search (own budget)",
+          "model": "Qwen4-35B-A3B",
+          "score": 47.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [42.9, 51.9]; 32,504 avg prompt tokens; dated messages; correct-or-partial 65.8%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Plain vector search (own budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t2-amem",
+          "method": "A-Mem",
+          "model": "Qwen4-35B-A3B",
+          "score": 42.4,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [37.8, 47.0]; 17,735 avg prompt tokens; all-MiniLM-L6-v2 top-10; correct-or-partial 60.7%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "A-Mem",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t2-vec-2k",
+          "method": "Plain vector search (2K budget)",
+          "model": "Qwen4-35B-A3B",
+          "score": 31.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [27.6, 36.1]; 4,870 avg prompt tokens; dated messages; correct-or-partial 45.6%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Plain vector search (2K budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t2-mem0",
+          "method": "Mem0",
+          "model": "Qwen4-35B-A3B",
+          "score": 30.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [26.6, 34.9]; 3,460 avg prompt tokens; nomic-embed-text top-10; correct-or-partial 54.5%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Mem0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t2-graphiti",
+          "method": "Graphiti",
+          "model": "Qwen4-35B-A3B",
+          "score": 16.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [13.1, 19.3]; 3,263 avg prompt tokens; nomic-embed-text top-10; correct-or-partial 29.7%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "Graphiti",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-six-people-muse",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 六位真实用户 Muse 配置（Muse Spark 1.2 回答 / 1.3 裁判，%）",
+        "en": "Table 1 Secondary · Six Real People Muse Setup (Muse Spark 1.2 answerer / 1.3 judge, %)"
+      },
+      "task": "Cross-backbone replication of the 1,390 six-real-people checkpoint asks including 256K Long Context.",
+      "split": "LSREP Six Real People (1,390 asks; Table 1)",
+      "protocol_version": "arXiv:2612.34986v1 · Table 1 (Muse Spark 1.2 / Muse Spark 1.3 judge)",
+      "metric": {
+        "id": "exact-accuracy",
+        "family": "accuracy",
+        "label": "Exact Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "rr-t1-real-ice",
+          "method": "ICE (own budget)",
+          "model": "Muse Spark 1.2",
+          "score": 61.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 1",
+          "conditions": "ICE minus Vector +10.2 pp [+5.9, +14.2]",
+          "model_id": "muse-spark",
+          "method_name": "ICE (own budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t1-real-vec",
+          "method": "Plain vector search (own budget)",
+          "model": "Muse Spark 1.2",
+          "score": 50.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 1",
+          "conditions": "Dated messages",
+          "model_id": "muse-spark",
+          "method_name": "Plain vector search (own budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t1-real-lc",
+          "method": "Long Context (256K)",
+          "model": "Muse Spark 1.2",
+          "score": 44.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 1",
+          "conditions": "Newest 256K tokens of history",
+          "model_id": "muse-spark",
+          "method_name": "Long Context (256K)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-synthetic-muse",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · LSREP 合成套件 S1–S7/S9（2,397 问，Muse 配置，%）",
+        "en": "Table 1 Secondary · LSREP Synthetic Suite S1–S7/S9 (2,397 Q, Muse setup, %)"
+      },
+      "task": "Longitudinal state-replay QA across 8 planned synthetic histories where plain vector search outscores ICE.",
+      "split": "LSREP Synthetic S1–S7, S9 (2,397 asks; Table 1)",
+      "protocol_version": "arXiv:2612.34986v1 · Table 1 (Muse setup)",
+      "metric": {
+        "id": "exact-accuracy",
+        "family": "accuracy",
+        "label": "Exact Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "rr-t1-syn-vec",
+          "method": "Plain vector search (own budget)",
+          "model": "Muse Spark 1.2",
+          "score": 91.9,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 1",
+          "conditions": "Dated messages; beats ICE by +1.8 pp",
+          "model_id": "muse-spark",
+          "method_name": "Plain vector search (own budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t1-syn-ice",
+          "method": "ICE (own budget)",
+          "model": "Muse Spark 1.2",
+          "score": 90.1,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 1",
+          "model_id": "muse-spark",
+          "method_name": "ICE (own budget)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "rr-t1-syn-lc",
+          "method": "Long Context (256K)",
+          "model": "Muse Spark 1.2",
+          "score": 86.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 1",
+          "model_id": "muse-spark",
+          "method_name": "Long Context (256K)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "参照线 · 无记忆近期轮次下限（表 2，Qwen4-35B-A3B）",
+        "en": "Reference Controls · No-Memory Recent-Turns Floor (Table 2, Qwen4-35B-A3B)"
+      },
+      "task": "No-memory lower bound answering from recent turns alone.",
+      "split": "LSREP Six Real People (1,390 asks; Table 2 reference control)",
+      "protocol_version": "arXiv:2612.34986v1 · Table 2 reference control",
+      "metric": {
+        "id": "exact-accuracy",
+        "family": "accuracy",
+        "label": "Exact Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "rr-t2-nomem",
+          "method": "No memory (recent turns only)",
+          "model": "Qwen4-35B-A3B",
+          "score": 11.2,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34986v1",
+          "source_locator": "Table 2",
+          "conditions": "95% CI [8.6, 13.9]; 2,840 avg prompt tokens; correct-or-partial 14.0%",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "No memory (recent turns only)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

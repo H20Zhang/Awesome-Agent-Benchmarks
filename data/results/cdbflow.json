@@ -1,0 +1,160 @@
+{
+  "benchmark_id": "cdbflow",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 CDBFlow 原文表 3（1,000 道保留表测试题，每系统 5 次运行均值，0–100 分，GPT-6.2-Sol 裁判）：主轨记录全部 9 套受测系统的加权总分 Overall（4 款通用大模型 + 5 套基于 Qwen3.8-27B 的 Text-to-SQL 方法，其中 SDE-SQL/GBV-SQL/BASE-SQL 在 40K 训练集上 LoRA 微调 1 轮，FGCSQL/CIR-SQL 直接推理）。",
+    "en": "Extracted from CDBFlow Table 3 (1,000 held-out-table test questions, 5-run average per system, 0–100 scored by GPT-6.2-Sol): primary track records weighted Overall score across all 9 systems (4 general LLMs + 5 Text-to-SQL methods built on Qwen3.8-27B, where SDE-SQL/GBV-SQL/BASE-SQL use 1-epoch LoRA on the 40K train split and FGCSQL/CIR-SQL run inference-only)."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-overall-final-answer",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 1,000 道保留表测试题最终答案总分 (0–100)",
+        "en": "Table 3 Primary · 1,000 Held-Out-Table Test Overall Score (0–100)"
+      },
+      "task": "End-to-end Chinese database QA workflow from 152-table catalog discovery through multi-step SQL execution to final Chinese answer.",
+      "split": "CDBFlow Test (1,000 questions on 42 held-out tables across 8 DBs; 5-run avg; Table 3)",
+      "protocol_version": "arXiv:2612.17886v1 · Table 3 (SQLite, 1 retry/SQL, 5 runs, GPT-6.2-Sol 0–100 judge)",
+      "metric": {
+        "id": "overall-answer-score",
+        "family": "normalized-score",
+        "label": "Overall Answer Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表3：CDBFlow 测试集 1,000 道中文数据库问答工作流题目（跨 8 库 42 张保留表，含 659 单表、171 库内多表、170 跨库，948 可答与 52 不可答，80% 需至少两步 SQL；每条 SQL 允许 1 次重试，每系统 5 次运行均值，GPT-6.2-Sol 按 0–100 打分），报告 Easy/Medium/Hard、Single/Within-DB/Cross-DB、Unanswerable 与 Overall 总分。",
+        "en": "Table 3: Full CDBFlow test set (1,000 Chinese database QA workflow questions on 42 held-out tables across 8 SQLite DBs: 659 single-table, 171 within-DB multi-table, 170 cross-DB; 948 answerable + 52 unanswerable; 80% requiring >=2 SQL steps; 1 SQL retry, 5-run mean per system, GPT-6.2-Sol 0–100 judge)."
+      },
+      "entries": [
+        {
+          "id": "cdbf-gpt61sol",
+          "method": "GPT-6.1-Sol",
+          "model": "GPT-6.1-Sol",
+          "score": 55.21,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "Easy 66.58, Med 67.72, Hard 47.25; Single 46.04, Within-DB 57.77, Cross-DB 88.20, Unans 89.67",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-cirsql",
+          "method": "CIR-SQL (Qwen3.8-27B)",
+          "model": "Qwen3.8-27B",
+          "score": 48.77,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "Inference-only; Easy 68.74, Med 62.29, Hard 37.60; Single 42.49, Within-DB 41.23, Cross-DB 80.71, Unans 88.06",
+          "model_id": "qwen3-8-27b",
+          "method_name": "CIR-SQL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-basesql",
+          "method": "BASE-SQL (Qwen3.8-27B LoRA)",
+          "model": "Qwen3.8-27B",
+          "score": 46.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "1-epoch LoRA on 40K train; Easy 64.09, Med 58.66, Hard 37.08; Single 39.87, Within-DB 44.36, Cross-DB 76.09, Unans 58.73",
+          "model_id": "qwen3-8-27b",
+          "method_name": "BASE-SQL ( LoRA)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-fgcsql",
+          "method": "FGCSQL (Qwen3.8-27B)",
+          "model": "Qwen3.8-27B",
+          "score": 45.5,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "Inference-only; Easy 63.06, Med 57.27, Hard 35.72; Single 38.59, Within-DB 43.56, Cross-DB 74.21, Unans 63.94",
+          "model_id": "qwen3-8-27b",
+          "method_name": "FGCSQL",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-sdesql",
+          "method": "SDE-SQL (Qwen3.8-27B LoRA)",
+          "model": "Qwen3.8-27B",
+          "score": 44.63,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "1-epoch LoRA on 40K train; Easy 65.87, Med 52.99, Hard 34.76; Single 38.16, Within-DB 33.73, Cross-DB 80.66, Unans 49.90",
+          "model_id": "qwen3-8-27b",
+          "method_name": "SDE-SQL ( LoRA)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-gbvsql",
+          "method": "GBV-SQL (Qwen3.8-27B LoRA)",
+          "model": "Qwen3.8-27B",
+          "score": 44.17,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "1-epoch LoRA on 40K train; Easy 62.61, Med 54.53, Hard 34.57; Single 39.11, Within-DB 32.98, Cross-DB 75.07, Unans 63.17",
+          "model_id": "qwen3-8-27b",
+          "method_name": "GBV-SQL ( LoRA)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-dsv41flash",
+          "method": "DeepSeek-v4.1-flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 42.01,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "Easy 57.73, Med 51.93, Hard 33.46; Single 35.93, Within-DB 39.68, Cross-DB 67.95, Unans 58.77",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-gpt6luna",
+          "method": "GPT-6-luna",
+          "model": "GPT-6 Luna",
+          "score": 39.58,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "Easy 52.92, Med 56.75, Hard 29.41; Single 35.64, Within-DB 43.77, Cross-DB 50.65, Unans 77.69",
+          "model_id": "gpt-6-luna",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cdbf-qwen38-27b",
+          "method": "Qwen3.8-27B",
+          "model": "Qwen3.8-27B",
+          "score": 30.73,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.17886v1",
+          "source_locator": "Table 3",
+          "conditions": "Base general LLM; Easy 35.23, Med 32.80, Hard 28.54; Single 25.65, Within-DB 36.06, Cross-DB 45.05, Unans 32.65",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

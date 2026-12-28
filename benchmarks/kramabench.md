@@ -15,8 +15,8 @@
 | **领域与演进阶段** | Data Agents · ↗ 过渡 (Transition) · `2025-06-06†` |
 | **核心考察** | 在杂乱异构数据湖上完成发现、清洗、整合、分析与建模的端到端管线。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.06541) · [💻 代码](https://github.com/mitdbg/Kramabench) · [📦 数据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 项目](https://kramabench.org/) · [📊 结构化结果 JSON](../data/results/kramabench.json) · [📚 引用 65](https://www.semanticscholar.org/paper/80ef8f88487dadb5573e16af7d75fec35695955b) |
-| **相关评测** | [FDABench2](fdabench2.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [AI4Sci-Bench](ai4sci-bench.md) · [Dream-Folding-Bench](dream-folding-bench.md) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2506.06541) · [💻 代码](https://github.com/mitdbg/Kramabench) · [📦 数据](https://huggingface.co/datasets/eugenie-y/KramaBench) · [🌐 项目](https://kramabench.org/) · [📊 结构化结果 JSON](../data/results/kramabench.json) · [📚 引用 73](https://openalex.org/W4417119060) |
+| **相关评测** | [FDABench2](fdabench2.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) · [AI4Sci-Bench](ai4sci-bench.md) · [FEAL](feal.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -26,7 +26,7 @@
   <img alt="KramaBench 主轨道成绩对比图（Overall score）" src="../assets/charts/kramabench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall score (%) · 24 条已记录结果 · 10 个骨干模型 · 已记录最佳：73.7%（RADAR / DeepSeek-V4-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/kramabench.json)</sub>
+<sub>Overall score (%) · 26 条已记录结果 · 11 个骨干模型 · 已记录最佳：73.7%（RADAR / DeepSeek-V4-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/kramabench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

@@ -1,0 +1,266 @@
+{
+  "benchmark_id": "codar-bio-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 Codar-Bio-Bench 原文表 7 与表 4（20 项开放式组学研究，总分 0–100 = 研究 50 分 + 多模态图表核验 50 分，经误差封顶，裁判固定 gpt-6.1-sol）：主轨记录表 7 在统一 Codar 框架下全部 7 款前沿模型全分母得分 Score_20（均 20/20 有效交付，反映真实前沿上限 91.76）；辅轨记录表 4 固定 DeepSeek-V4.1-Flash-1017 横评 8 套代理框架的 Score_20（最高 79.32）。",
+    "en": "Extracted from Codar-Bio-Bench Tables 7 and 4 (20 open-ended omics studies, Score_20 out of 100 = 50 research + 50 multimodal figure audit with error caps, judged by gpt-6.1-sol): primary track records Table 7 frontier backbones inside Codar (all 7 models with 20/20 valid bundles, reflecting the true 91.76 ceiling), while secondary track records Table 4 agent-harness comparison on fixed DeepSeek-V4.1-Flash-1017 (8 harnesses, best 79.32)."
+  },
+  "tracks": [
+    {
+      "track_id": "table7-models-in-codar-score20",
+      "primary": true,
+      "label": {
+        "zh": "表 7 主轨 · Codar 框架下 7 款前沿模型 Score_20 (0–100)",
+        "en": "Table 7 Primary · 7 Frontier Base Models inside Codar Score_20 (0–100)"
+      },
+      "task": "Open-ended public-data bioinformatics studies (20 tasks, 0.39 MB–16.4 GB) scored on research quality and figure-to-source-table verification.",
+      "split": "Full 20-Task Codar-Bio-Bench (v0.6.0, unified Codar harness; Table 7)",
+      "protocol_version": "arXiv:2612.25928v1 · Table 7 (Codar 256K general profile, 2h/task, gpt-6.1-sol 4-signal multimodal judge)",
+      "metric": {
+        "id": "score-20",
+        "family": "normalized-score",
+        "label": "Score_20 (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表7：Codar-Bio-Bench（v0.6.0）全部 20 项开放式生物信息研究任务（覆盖 6 大组学领域、0.39 MB–16.4 GB 本地数据、11 中 / 9 英、单题 2 小时预算），统一运行于 Codar 通用框架（256K 上下文，全部 20/20 有效交付），采用 gpt-6.1-sol 四信号多模态评分协议，报告总分 Score_20（研究 50 + 图表 50 经封顶）、研究分 Res.、图表分 Fig.、严格通过题数 Strict（S>=70 且 L>=2 且无核心误差）、L3 题数、轨迹分 Traj.、均值词元与耗时。",
+        "en": "Table 7: Full Codar-Bio-Bench (v0.6.0, 20 open-ended bioinformatics studies spanning 6 omics areas, 0.39 MB–16.4 GB staged datasets, 11 zh / 9 en prompts, 2h/task budget), evaluated inside the unified Codar general harness (256K context, 20/20 valid bundles each) under the gpt-6.1-sol 4-signal multimodal judge, reporting Score_20 (out of 100), Res. (/50), Fig. (/50), Strict pass count (/20), L3 count, Traj. (/100), mean tokens (M), and runtime (min)."
+      },
+      "entries": [
+        {
+          "id": "cbb-m-gpt63astra",
+          "method": "Codar · GPT-6.3-Astra (Medium)",
+          "model": "GPT-6.3-Astra",
+          "score": 91.76,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 7",
+          "conditions": "Res 43.59, Fig 48.18, >=70: 19/20, Strict 17/20 (85%), L3 11/20, Traj 84.12, 0.701M tok, 9.65 min",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "Codar · (Medium)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-m-kimik31pro",
+          "method": "Codar · Kimi-K3.1-Pro (High)",
+          "model": "Kimi K3.1 Pro",
+          "score": 82.45,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 7",
+          "conditions": "Res 42.70, Fig 39.75, >=70: 19/20, Strict 15/20 (75%), L3 9/20, Traj 76.62, 4.448M tok, 33.27 min",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Codar · (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-m-glm54",
+          "method": "Codar · GLM-5.4 (Max)",
+          "model": "GLM-5.4",
+          "score": 80.74,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 7",
+          "conditions": "Res 41.64, Fig 39.10, >=70: 17/20, Strict 13/20 (65%), L3 7/20, Traj 74.62, 11.828M tok, 39.37 min",
+          "model_id": "glm-5-4",
+          "method_name": "Codar · (Max)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-m-dsv41flash",
+          "method": "Codar · DeepSeek-V4.1-Flash-1017 (High)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 79.32,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 7",
+          "conditions": "Res 40.14, Fig 39.18, >=70: 18/20, Strict 13/20 (65%), L3 4/20, Traj 65.25, 12.122M tok, 24.96 min",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codar · (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-m-hy4",
+          "method": "Codar · Hy4 (High)",
+          "model": "Hy4",
+          "score": 76.15,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 7",
+          "conditions": "Res 39.54, Fig 36.61, >=70: 17/20, Strict 13/20 (65%), L3 5/20, Traj 68.75, 5.938M tok, 33.94 min",
+          "model_id": "hy4",
+          "method_name": "Codar · (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-m-qwen4max",
+          "method": "Codar · Qwen4-Max (High)",
+          "model": "Qwen4-Max",
+          "score": 74.73,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 7",
+          "conditions": "Res 38.70, Fig 36.78, >=70: 15/20, Strict 12/20 (60%), L3 4/20, Traj 73.12, 6.358M tok, 24.67 min",
+          "model_id": "qwen4-max",
+          "method_name": "Codar · (High)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-m-minimaxm4",
+          "method": "Codar · MiniMax-M4 (High)",
+          "model": "MiniMax M4",
+          "score": 72.39,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 7",
+          "conditions": "Res 38.14, Fig 34.26, >=70: 13/20, Strict 10/20 (50%), L3 2/20, Traj 61.75, 7.596M tok, 29.76 min",
+          "model_id": "minimax-m4",
+          "method_name": "Codar · (High)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-agents-deepseek-v4-1-flash-score20",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 固定 DeepSeek-V4.1-Flash 横评 8 套代理框架 Score_20 (0–100)",
+        "en": "Table 4 Secondary · 8 Agent Harnesses on Fixed DeepSeek-V4.1-Flash-1017 Score_20 (0–100)"
+      },
+      "task": "Controlled agent-harness comparison fixing DeepSeek-V4.1-Flash-1017 across 20 open-ended bioinformatics studies.",
+      "split": "Full 20-Task Codar-Bio-Bench (fixed DeepSeek-V4.1-Flash-1017; Table 4)",
+      "protocol_version": "arXiv:2612.25928v1 · Table 4 (fixed DeepSeek-V4.1-Flash-1017, 8 agent harnesses)",
+      "metric": {
+        "id": "score-20",
+        "family": "normalized-score",
+        "label": "Score_20 (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：固定 DeepSeek-V4.1-Flash-1017 骨干横评 8 套代理框架（前 3 项来自主归档，后 5 项来自早期批次）。",
+        "en": "Table 4: 8 agent frameworks fixed on DeepSeek-V4.1-Flash-1017 (top 3 from primary archive, bottom 5 from earlier batch)."
+      },
+      "entries": [
+        {
+          "id": "cbb-a-codar",
+          "method": "Codar (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 79.32,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "20/20 delivered, Res 40.14, Fig 39.18, Strict 13/20, L3 4, Traj 65.25",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codar",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-a-codex",
+          "method": "Codex v0.172.0 (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 76.97,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "20/20 delivered, Res 39.76, Fig 37.21, Strict 12/20, L3 6, Traj 66.75",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex v0.172.0",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-a-claudecode",
+          "method": "Claude Code (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 68.58,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "20/20 delivered, Res 35.35, Fig 33.23, Strict 7/20, L3 3, Traj 64.75",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-a-omicos",
+          "method": "OmicOS (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 66.43,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "20/20 delivered, Res 35.44, Fig 32.22, Strict 6/20, L3 1, Traj 57.62",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OmicOS",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-a-open-science",
+          "method": "open-science v1.19.6 (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 63.69,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "19/20 delivered (Score_del 67.04), Strict 6/20, L3 3, Traj 51.62",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "open-science v1.19.6",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-a-openscience",
+          "method": "OpenScience v2.0.153 (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 63.0,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "20/20 delivered, Res 37.14, Fig 31.18, Strict 6/20, L3 2, Traj 58.38",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "OpenScience v2.0.153",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-a-evoscientist",
+          "method": "EvoScientist v0.4.4 (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 53.01,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "17/20 delivered (Score_del 62.37), Strict 3/20, L3 0, Traj 54.38",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "EvoScientist v0.4.4",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "cbb-a-wispscience",
+          "method": "Wisp Science v1.26.0 (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 44.7,
+          "date": "2026-12-16",
+          "source": "https://arxiv.org/html/2612.25928v1",
+          "source_locator": "Table 4",
+          "conditions": "15/20 delivered (Score_del 59.60), Strict 2/20, L3 0, Traj 54.62",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Wisp Science v1.26.0",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

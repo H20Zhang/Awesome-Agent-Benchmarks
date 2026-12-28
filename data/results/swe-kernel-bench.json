@@ -1,10 +1,10 @@
 {
   "benchmark_id": "swe-kernel-bench",
   "tracking_status": "live",
-  "verified_at": "2026-12-21",
-  "sota_checked_at": "2026-12-21",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "biweekly",
-  "next_sota_check_at": "2027-01-04",
+  "next_sota_check_at": "2027-01-11",
   "extraction_source": "primary-paper",
   "comparability_notes": {
     "zh": "提取自 SWE-kernel-bench 原文表 8（arXiv:2612.21630v1，首发 160 项源自 10 个生产库已合并 PR 的 CUDA/Triton/CuTe GPU 内核优化任务，NVIDIA H100 单次评测）：主轨道记录 gpu-tools 模式（8 次编译/校验/计时/NCU 剖析工具调用预算）下同时满足数值正确且相对维护者金标加速比 ≥ 1.0× 的主通过率 %Pass (%)；辅助轨道记录无 GPU 反馈 oneshot 模式的 %Pass (%)；注：Opus 5 用 Claude Code、GPT-5.6 Sol 用 Codex，其余模型用 mini-SWE-agent。",

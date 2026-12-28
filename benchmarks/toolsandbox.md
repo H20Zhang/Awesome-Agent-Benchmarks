@@ -28,7 +28,7 @@
   <img alt="ToolSandbox 主轨道成绩对比图（Average Milestone Similarity (0–100)）" src="../assets/charts/toolsandbox-light.svg" width="100%" />
 </picture>
 
-<sub>Average Milestone Similarity (0–100) (%) · 20 条已记录结果 · 13 个骨干模型 · 已记录最佳：73%（Default Prompting / GPT-4o） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/toolsandbox.json)</sub>
+<sub>Average Milestone Similarity (0–100) (%) · 27 条已记录结果 · 19 个骨干模型 · 已记录最佳：80.99%（Greedy (vLLM BF16, MOPD) / LFM3-1.7B） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/toolsandbox.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

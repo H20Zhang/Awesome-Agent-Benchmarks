@@ -15,7 +15,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-06-11†` |
 | **Core Focus** | Evaluates long-horizon web search on questions constructed to have large candidate spaces and structurally complex constraint graphs. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Live and evolving corpora` · `Web and live search` · `Code and research workspaces` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.12837) · [📦 Data](https://huggingface.co/datasets/meituan-longcat/LoHoSearch) · [📊 Results JSON](../data/results/lohosearch.json) · [📚 Citations: 10](https://www.semanticscholar.org/paper/744f895e1aa9a6c1f919ac6d37beb03ca2424056) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2606.12837) · [📦 Data](https://huggingface.co/datasets/meituan-longcat/LoHoSearch) · [📊 Results JSON](../data/results/lohosearch.json) · [📚 Citations: 8](https://openalex.org/W7164571323) |
 | **Related Benchmarks** | [LiveBrowseComp](livebrowsecomp.en.md) · [BrowseComp](browsecomp.en.md) · [WANDR](wandr.en.md) · [MERRIN](merrin.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -26,7 +26,7 @@
   <img alt="LoHoSearch primary-track score comparison chart (Mean two-judge accuracy (%))" src="../assets/charts/lohosearch-light.svg" width="100%" />
 </picture>
 
-<sub>Mean two-judge accuracy (%) · 6 recorded entries · 3 backbone models · Best recorded: 34.74% (Direct · GPT-5.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lohosearch.json)</sub>
+<sub>Mean two-judge accuracy (%) · 25 recorded entries · 16 backbone models · Best recorded: 52.02% (Direct · GPT-6 Astra) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/lohosearch.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

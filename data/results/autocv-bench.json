@@ -1,0 +1,188 @@
+{
+  "benchmark_id": "autocv-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 AutoCV-Bench 原文表 1（全集 46 项计算机视觉工程任务、统一 0–100 归一化均分 s100）：主轨记录单模型端到端 Independent CV Agent（OpenHands）及独立编程代理基线（共 5 项，人类专家参考 67.4）；辅轨记录 CV Expert 规划器委派固定 Claude Code + Claude Sonnet 5.5 编码的双模型配置（model_id 记为 null 以防双模型混淆）。",
+    "en": "Extracted from AutoCV-Bench Table 1 (all 46 CV engineering tasks, unified 0–100 score s100): primary track records single-model end-to-end Independent CV Agent (OpenHands) plus standalone coding-agent baseline (Human Expert reference 67.4); secondary track records CV Expert planner delegation to fixed Claude Code + Claude Sonnet 5.5 (model_id set to null to avoid attributing dual-model scores to a single backbone)."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-independent-cv-agent-s100",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · Independent CV Agent 46 题统一均分 s100 (0–100)",
+        "en": "Table 1 Primary · Independent CV Agent 46-Task Mean s100 (0–100)"
+      },
+      "task": "Autonomous single-agent computer vision engineering across 46 application-level tasks in 6 domains and 5 modeling paradigms.",
+      "split": "Full AutoCV-Bench (46 tasks, 77 datasets; Independent CV Agent; Table 1)",
+      "protocol_version": "arXiv:2612.29408v1 · Table 1 (Independent CV Agent on OpenHands, tiered GPU/time budgets R1/R2/R3)",
+      "metric": {
+        "id": "s100-mean",
+        "family": "normalized-score",
+        "label": "Unified Mean Score s100 (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：AutoCV-Bench 全集 46 项应用级计算机视觉工程任务（6 大行业域、77 份公开数据集、5 类建模范式 SMA-Std/SMA-Shift/CMD/MMP-Free/MMP-Train，分级 GPU/时间预算），报告单模型 Independent CV Agent（OpenHands）与双模型 CV Expert（委派固定 Claude Code + Claude Sonnet 5.5）的统一 0–100 均分 s100、单次平均成本（美元）与超时率（人类专家参考 67.4，独立编程代理基线 50.7）。",
+        "en": "Table 1: Full AutoCV-Bench (46 application-level CV engineering problems across 6 domains, 77 public datasets, and 5 modeling paradigms SMA-Std/SMA-Shift/CMD/MMP-Free/MMP-Train under tiered GPU/time budgets), reporting unified 0–100 mean score s100, mean cost per run ($), and timeout rate for Independent CV Agent (OpenHands) vs. CV Expert (delegating to fixed Claude Code + Claude Sonnet 5.5); Human Expert reference 67.4, standalone coding agent 50.7."
+      },
+      "entries": [
+        {
+          "id": "acv-ind-fable52",
+          "method": "Independent CV Agent · Claude Fable 5.2 (OpenHands)",
+          "model": "Claude Fable 5.2",
+          "score": 72.1,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $22.78/run, 0% timeout (Human Expert 67.4)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Independent CV Agent · (OpenHands)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "acv-ind-neon",
+          "method": "Independent CV Agent · Gemini 4 Neon (OpenHands)",
+          "model": "Gemini 4 Neon",
+          "score": 71.2,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $11.22/run, 48% timeout rate",
+          "model_id": "gemini-4-neon",
+          "method_name": "Independent CV Agent · (OpenHands)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "acv-ind-gpt6astra",
+          "method": "Independent CV Agent · GPT-6 Astra (OpenHands)",
+          "model": "GPT-6 Astra",
+          "score": 68.5,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $22.61/run, 2% timeout rate",
+          "model_id": "gpt-6-astra",
+          "method_name": "Independent CV Agent · (OpenHands)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "acv-ind-muse",
+          "method": "Independent CV Agent · Muse Wonder Full (OpenHands)",
+          "model": "Muse Wonder Full",
+          "score": 64.0,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $8.16/run, 2% timeout rate",
+          "model_id": "muse-wonder-full",
+          "method_name": "Independent CV Agent · (OpenHands)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "acv-coding-baseline",
+          "method": "Standalone Coding Agent (Claude Code + Sonnet 5.5)",
+          "model": "Claude Sonnet 5.5",
+          "score": 50.7,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Standalone coding-agent baseline without CV-expert loop",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Standalone Coding Agent (Claude Code + Sonnet 5.5)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-cv-expert-delegation-s100",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · CV Expert 规划器委派编码 46 题均分 s100 (0–100)",
+        "en": "Table 1 Secondary · CV Expert Planner Delegation 46-Task Mean s100 (0–100)"
+      },
+      "task": "Two-tier CV Expert planner delegating implementation to fixed Claude Code + Claude Sonnet 5.5 across all 46 tasks.",
+      "split": "Full AutoCV-Bench (46 tasks; CV Expert dual-model delegation; Table 1)",
+      "protocol_version": "arXiv:2612.29408v1 · Table 1 (CV Expert planner + fixed Claude Code / Claude Sonnet 5.5 coder)",
+      "metric": {
+        "id": "s100-mean",
+        "family": "normalized-score",
+        "label": "Unified Mean Score s100 (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：CV Expert 双模型委派配置（前沿规划器 + 固定 Claude Code / Claude Sonnet 5.5 编码器），平均成本降至 $6.59/run（降幅 59%）。",
+        "en": "Table 1: CV Expert dual-model delegation (frontier planner + fixed Claude Code / Claude Sonnet 5.5 coder), cutting mean cost by 59% to $6.59/run."
+      },
+      "entries": [
+        {
+          "id": "acv-exp-neon",
+          "method": "CV Expert (Gemini 4 Neon + Claude Sonnet 5.5)",
+          "model": "Gemini 4 Neon + Claude Sonnet 5.5",
+          "score": 72.8,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $8.57/run (-24%), 30% planner share, 8.0 rounds, 11% timeout",
+          "model_id": null,
+          "method_name": "CV Expert (Gemini 4 Neon + Claude Sonnet 5.5)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "acv-exp-fable52",
+          "method": "CV Expert (Claude Fable 5.2 + Claude Sonnet 5.5)",
+          "model": "Claude Fable 5.2 + Claude Sonnet 5.5",
+          "score": 70.2,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $6.33/run (-72%), 61% planner share, 4.0 rounds, 0% timeout",
+          "model_id": null,
+          "method_name": "CV Expert (Claude Fable 5.2 + Claude Sonnet 5.5)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "acv-exp-gpt6astra",
+          "method": "CV Expert (GPT-6 Astra + Claude Sonnet 5.5)",
+          "model": "GPT-6 Astra + Claude Sonnet 5.5",
+          "score": 68.5,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $7.65/run (-66%), 35% planner share, 10.0 rounds, 0% timeout",
+          "model_id": null,
+          "method_name": "CV Expert (GPT-6 Astra + Claude Sonnet 5.5)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "acv-exp-muse",
+          "method": "CV Expert (Muse Wonder Full + Claude Sonnet 5.5)",
+          "model": "Muse Wonder Full + Claude Sonnet 5.5",
+          "score": 66.5,
+          "date": "2026-12-17",
+          "source": "https://arxiv.org/html/2612.29408v1",
+          "source_locator": "Table 1",
+          "conditions": "Mean cost $3.81/run (-53%), 21% planner share, 6.0 rounds, 0% timeout",
+          "model_id": null,
+          "method_name": "CV Expert (Muse Wonder Full + Claude Sonnet 5.5)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

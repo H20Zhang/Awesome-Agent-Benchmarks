@@ -1,0 +1,409 @@
+{
+  "benchmark_id": "openphysics-bench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 OpenPhysics-Bench 原文表 3 与表 4（全集 50 题 Full 与 20 题 Lite，6 小时 / 8 CPU / 30 GB 内存 Harbor 容器预算，0–100 里程碑标度：20=冻结文献参考线、50=L3 超越参考、100=L4 预设科研突破）：主轨记录全部 20 套模型-框架配置在 Full 50 题上的无权重均分，辅轨记录 Lite 20 题均分。GPT-6.1 Sol 与 Hy4 每题 3 次运行取均值（150 次），其余 18 套每题 1 次（50 次）。",
+    "en": "Extracted from OpenPhysics-Bench Tables 3 and 4 (Full 50 tasks and Lite 20 tasks, 6h / 8 CPU / 30 GB Harbor containers, 0–100 milestone scale where 20=frozen reference, 50=L3 cap, 100=L4 advance target): primary track records all 20 model-harness configurations on Full (50 tasks), and secondary track records Lite (20 tasks). GPT-6.1 Sol and Hy4 average 3 runs/task (150 runs); the other 18 configs run 1 trial/task (50 runs)."
+  },
+  "tracks": [
+    {
+      "track_id": "table4-full-50-score",
+      "primary": true,
+      "label": {
+        "zh": "表 4 主轨 · Full 50 题开放物理科研均分 (0–100)",
+        "en": "Table 4 Primary · Full 50-Task Open Physics Score (0–100)"
+      },
+      "task": "Autonomous research across 50 programmatically verified physics tasks (41 open problems + 9 reproductions) within 6 hours on 8 CPU cores.",
+      "split": "Full OpenPhysics-Bench (50 tasks across 7 physics subdomains; 1,200 runs; Table 4)",
+      "protocol_version": "arXiv:2612.18501v1 · Table 4 (Harbor, 6h / 8 CPU / 30 GB, L0–L4 milestone-capped 0–100 score)",
+      "metric": {
+        "id": "full-50-score",
+        "family": "normalized-score",
+        "label": "Full 50-Task Mean Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：OpenPhysics-Bench 全集 50 题（41 项开放问题 + 9 项复现，7 大物理子领域，Harbor 容器 6 小时 / 8 CPU / 30 GB 预算，配对原生代码框架与网页搜索，0–100 里程碑封顶评分：L2 参考线=20、L3 改进封顶=50、L4 科研目标=100；总计 1,200 次运行），报告 Full 50 题均分、95% 置信区间、Lite 20 题均分及开放/复现里程碑达成数。",
+        "en": "Table 4: Full OpenPhysics-Bench (50 tasks across 7 physics subdomains: 41 open problems + 9 reproductions; Harbor containers with 6h / 8 CPU / 30 GB budget, native coding harnesses with web search; milestone-capped 0–100 scale with L2 reference=20, L3 cap=50, L4 target=100; 1,200 total runs), reporting Full 50-task score, 95% bootstrap CI, Lite 20-task score, and open/reproduction milestone counts."
+      },
+      "entries": [
+        {
+          "id": "opb-f-gpt62astra",
+          "method": "GPT-6.2 Astra + Codex CLI 0.166.0",
+          "model": "GPT-6.2 Astra",
+          "score": 50.9,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 43.6–58.5; Lite 63.2; Open L2+ 38, L3+ 30, L4 10; Repro L3+ 9, L4 8 (50 runs)",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-gpt62sol",
+          "method": "GPT-6.2 Sol + Codex CLI 0.166.0",
+          "model": "GPT-6.2 Sol",
+          "score": 46.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 39.3–54.6; Lite 59.7; Open L3+ 25, L4 10; $28.72/task (50 runs)",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-fable52",
+          "method": "Claude Fable 5.2 + Claude Code 2.1.326",
+          "model": "Claude Fable 5.2",
+          "score": 45.9,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 38.9–53.2; Lite 57.5; Open L3+ 27, L4 10; Repro L4 7 (50 runs)",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-opus55",
+          "method": "Claude Opus 5.5 + Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 42.0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 34.8–49.7; Lite 53.3; Open L3+ 25, L4 10 (50 runs)",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-gpt61sol",
+          "method": "GPT-6.1 Sol + Codex CLI 0.166.0",
+          "model": "GPT-6.1 Sol",
+          "score": 41.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 35.7–48.2; Lite 52.8; Open L3+ 25.3, L4 7.7 (150 runs, 3x/task)",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-gem4neon",
+          "method": "Gemini 4 Neon + Antigravity CLI",
+          "model": "Gemini 4 Neon",
+          "score": 41.4,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 33.9–49.1; Lite 58.4; Open L3+ 23, L4 8 (50 runs)",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-gpt61terra",
+          "method": "GPT-6.1 Terra + Codex CLI 0.166.0",
+          "model": "GPT-6.1 Terra",
+          "score": 38.6,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 32.5–45.2; Lite 49.5; Open L3+ 22, L4 7 (50 runs)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-sonnet55",
+          "method": "Claude Sonnet 5.5 + Claude Code",
+          "model": "Claude Sonnet 5.5",
+          "score": 37.0,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 31.2–43.2; Lite 45.3; Open L3+ 25, L4 6 (50 runs)",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-gem4carbon",
+          "method": "Gemini 4 Carbon + Antigravity CLI",
+          "model": "Gemini 4 Carbon",
+          "score": 35.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 29.2–41.6; Lite 49.6; Open L3+ 22, L4 6; $13.67/task (50 runs)",
+          "model_id": "gemini-4-carbon",
+          "method_name": "Antigravity CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-gem4hydrogen",
+          "method": "Gemini 4 Hydrogen + Antigravity CLI",
+          "model": "Gemini 4 Hydrogen",
+          "score": 31.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 26.1–38.0; Lite 41.5; Open L3+ 22, L4 5 (50 runs)",
+          "model_id": "gemini-4-hydrogen",
+          "method_name": "Antigravity CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-kimik31pro",
+          "method": "Kimi K3.1 Pro + Claude Code 2.1.317",
+          "model": "Kimi K3.1 Pro",
+          "score": 27.1,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 21.0–33.8; Lite 33.9; Open L3+ 14, L4 5 (50 runs)",
+          "model_id": "kimi-k3-1-pro",
+          "method_name": "Claude Code 2.1.317",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-minimaxm4",
+          "method": "MiniMax M4 + Claude Code 2.1.326",
+          "model": "MiniMax M4",
+          "score": 26.6,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 20.8–33.0; Lite 33.3; Open L3+ 18, L4 6 (50 runs)",
+          "model_id": "minimax-m4",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-grok47",
+          "method": "Grok 4.7 + Grok Build 1.0.77",
+          "model": "Grok 4.7",
+          "score": 24.7,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 19.3–30.9; Lite 31.1; Open L3+ 15, L4 5 (50 runs)",
+          "model_id": "grok-4-7",
+          "method_name": "Grok Build 1.0.77",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-haiku55",
+          "method": "Claude Haiku 5.5 + Claude Code 2.1.326",
+          "model": "Claude Haiku 5.5",
+          "score": 22.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 18.4–27.8; Lite 29.3; Open L3+ 14, L4 3 (50 runs)",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-hy4",
+          "method": "Hy4 + Claude Code 2.1.326",
+          "model": "Hy4",
+          "score": 21.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 16.7–26.5; Lite 26.3; Open L3+ 12.3, L4 2.7 (150 runs, 3x/task)",
+          "model_id": "hy4",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-gpt6luna",
+          "method": "GPT-6 Luna + Codex CLI 0.166.0",
+          "model": "GPT-6 Luna",
+          "score": 20.7,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 16.0–26.2; Lite 24.9; Open L3+ 11, L4 3 (50 runs)",
+          "model_id": "gpt-6-luna",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-dsv41flash",
+          "method": "DeepSeek V4.1 Flash + Codex CLI 0.166.0",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 20.7,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 16.2–26.0; Lite 23.1; Open L3+ 11, L4 4; $1.84/task (50 runs)",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-glm53",
+          "method": "GLM 5.3 + Claude Code",
+          "model": "GLM-5.3",
+          "score": 19.1,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 15.0–24.0; Lite 21.4; Open L3+ 11, L4 1 (50 runs)",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-minimaxm31",
+          "method": "MiniMax M3.1 Flash + Claude Code 2.1.326",
+          "model": "MiniMax-M3.1-Flash",
+          "score": 17.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 12.7–23.8; Lite 24.0; Open L3+ 8, L4 3 (50 runs)",
+          "model_id": "minimax-m3-1-flash",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-f-nemotron3u",
+          "method": "Nemotron 3 Ultra + Claude Code 2.1.326",
+          "model": "Nemotron 3 Ultra",
+          "score": 6.1,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "95% CI 3.3–10.2; Lite 7.8; Open L3+ 1, L4 1 (50 runs)",
+          "model_id": "nemotron-3-ultra",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-lite-20-score",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · Lite 20 题物理科研子集均分 (0–100)",
+        "en": "Table 4 Secondary · Lite 20-Task Physics Subset Score (0–100)"
+      },
+      "task": "Lower-cost 20-task Lite subset (10 easy, 10 medium) spanning all 7 physics subdomains.",
+      "split": "OpenPhysics-Bench Lite (20 tasks; Table 4)",
+      "protocol_version": "arXiv:2612.18501v1 · Table 4 (Lite 20 tasks)",
+      "metric": {
+        "id": "lite-20-score",
+        "family": "normalized-score",
+        "label": "Lite 20-Task Mean Score (0–100)",
+        "unit": "points",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表4：Lite 20 题子集（10 易 + 10 中，覆盖全部 7 子领域）均分（0–100）。",
+        "en": "Table 4: 20-task Lite subset (10 easy, 10 medium across all 7 subdomains) mean score (0–100)."
+      },
+      "entries": [
+        {
+          "id": "opb-l-gpt62astra",
+          "method": "GPT-6.2 Astra + Codex CLI 0.166.0",
+          "model": "GPT-6.2 Astra",
+          "score": 63.2,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "Full 50.9",
+          "model_id": "gpt-6-2-astra",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-l-gpt62sol",
+          "method": "GPT-6.2 Sol + Codex CLI 0.166.0",
+          "model": "GPT-6.2 Sol",
+          "score": 59.7,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "Full 46.8",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-l-gem4neon",
+          "method": "Gemini 4 Neon + Antigravity CLI",
+          "model": "Gemini 4 Neon",
+          "score": 58.4,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "Full 41.4",
+          "model_id": "gemini-4-neon",
+          "method_name": "Antigravity CLI",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-l-fable52",
+          "method": "Claude Fable 5.2 + Claude Code 2.1.326",
+          "model": "Claude Fable 5.2",
+          "score": 57.5,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "Full 45.9",
+          "model_id": "claude-fable-5-2",
+          "method_name": "Claude Code 2.1.326",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-l-opus55",
+          "method": "Claude Opus 5.5 + Claude Code",
+          "model": "Claude Opus 5.5",
+          "score": 53.3,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "Full 42.0",
+          "model_id": "claude-opus-5-5",
+          "method_name": "Claude Code",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "opb-l-gpt61sol",
+          "method": "GPT-6.1 Sol + Codex CLI 0.166.0",
+          "model": "GPT-6.1 Sol",
+          "score": 52.8,
+          "date": "2026-12-11",
+          "source": "https://arxiv.org/html/2612.18501v1",
+          "source_locator": "Table 4",
+          "conditions": "Full 41.8",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Codex CLI 0.166.0",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

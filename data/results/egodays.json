@@ -1,0 +1,461 @@
+{
+  "benchmark_id": "egodays",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 EgoDays 原文表 3 与表 4：主轨记录 10 套离线/在线视频记忆方法在全集 1,000 题（4 次选项轮换均值，固定 Qwen2.5-VL-7B 回答器，StreamForest-7B 与 StreamTTT-4B 使用各自训练骨干）上的总准确率（%）；辅轨记录表 4 的 4 骨干 VLM 缩放结果与 GT evidence/No video 参照线。",
+    "en": "Extracted from EgoDays Tables 3 and 4: primary track records overall 4-rotation MCQ accuracy (%) across 10 offline/online video-memory methods on all 1,000 questions (fixed Qwen2.5-VL-7B answerer; StreamForest-7B and StreamTTT-4B use their own trained backbones); secondary tracks record Table 4 multi-VLM backbone scaling and GT/No-video controls."
+  },
+  "tracks": [
+    {
+      "track_id": "table3-egodays-overall-qwen2-5-vl-7b",
+      "primary": true,
+      "label": {
+        "zh": "表 3 主轨 · 全集 1,000 题四轮换选择题总准确率（固定 Qwen2.5-VL-7B，%）",
+        "en": "Table 3 Primary · Full 1,000-Q 4-Rotation MCQ Overall Accuracy (fixed Qwen2.5-VL-7B, %)"
+      },
+      "task": "Recalling within-day, cross-day, routine, and deviation details over 28-day (498.8 h total) 1 fps egocentric video streams.",
+      "split": "Full EgoDays (5 profiles × 28 days, 1,000 4-way MCQs averaged over 4 option rotations; Table 3)",
+      "protocol_version": "arXiv:2612.32646v1 · Table 3 (1 fps stream, Qwen2.5-VL-7B answerer / 64-frame cap; trained methods own weights)",
+      "metric": {
+        "id": "mcq-accuracy",
+        "family": "accuracy",
+        "label": "Overall MCQ Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 3 全集 1,000 题四次选项轮换均值（随机 25%）；除 StreamForest-7B 与 StreamTTT-4B 使用各自训练流式模型外，其余 8 套方法统一使用 Qwen2.5-VL-7B 回答，帧输入上限 64 帧 512×512。",
+        "en": "Table 3 full 1,000 MCQs averaged over 4 option rotations (chance 25%); 8 methods share fixed Qwen2.5-VL-7B (<=64 frames at 512x512), while StreamForest-7B and StreamTTT-4B use their own trained streaming models."
+      },
+      "entries": [
+        {
+          "id": "ego-t3-aks",
+          "method": "AKS (Offline)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 43.4,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "64 frames; Within Ev 46.2 / Temp 60.7, Cross S 30.2 / M 46.6, Routine 45.1, Deviation 31.7",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "AKS (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-videotree",
+          "method": "VideoTree (Offline)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 37.4,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "<=64 frames, caption tree; Routine 41.8, Deviation 27.3",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "VideoTree (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-uniform",
+          "method": "Uniform (Offline)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 37.1,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "64 frames; Routine 40.4, Deviation 27.8",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Uniform (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-reservoir",
+          "method": "Reservoir (Online)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 36.4,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "1 fps, 64-frame reservoir; Routine 36.0, Deviation 29.4",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Reservoir (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-streamforest",
+          "method": "StreamForest-7B (Online, trained)",
+          "score": 32.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "1 fps, 64 MiB event tree (~28K tokens, Qwen2-7B trained backbone); best Routine 46.9, worst Deviation 20.4",
+          "model_id": null,
+          "method_name": "StreamForest-7B (Online, trained)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-fluxmem",
+          "method": "FluxMem (Online)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 32.6,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "1 fps, 2 GiB visual token memory; Routine 34.3, Deviation 24.2",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "FluxMem (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-fifo",
+          "method": "FIFO (Online)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 29.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "1 fps, 64 recent frames; Routine 30.4, Deviation 28.2",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "FIFO (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-simplestream",
+          "method": "SimpleStream (Online)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 29.2,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "1 fps, 4 frames; Routine 29.9, Deviation 26.1",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "SimpleStream (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-streamttt",
+          "method": "StreamTTT-4B (Online, trained)",
+          "score": 28.0,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "1 fps, 2 GiB KV + fast weights (trained 4B model); Routine 30.1, Deviation 24.2",
+          "model_id": null,
+          "method_name": "StreamTTT-4B (Online, trained)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t3-egorag",
+          "method": "EgoRAG (Online)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 24.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "1 fps, unbounded caption index; Routine 30.8, Deviation 21.5",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "EgoRAG (Online)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table4-vlm-backbones-overall",
+      "primary": false,
+      "label": {
+        "zh": "表 4 辅轨 · 多 VLM 回答骨干缩放（LLaVA-OV-7B / InternVL3.5-8B / Qwen2.5-VL-32B）",
+        "en": "Table 4 Secondary · Multi-VLM Backbone Scaling (LLaVA-OV-7B / InternVL3.5-8B / Qwen2.5-VL-32B)"
+      },
+      "task": "Overall EgoDays MCQ accuracy across stronger and alternative VLM answering backbones under the same 64-frame protocol.",
+      "split": "Full 1,000 EgoDays MCQs (Table 4)",
+      "protocol_version": "arXiv:2612.32646v1 · Table 4",
+      "metric": {
+        "id": "mcq-accuracy",
+        "family": "accuracy",
+        "label": "Overall MCQ Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "ego-t4-aks-q32b",
+          "method": "AKS (Offline)",
+          "model": "Qwen2.5-VL-32B",
+          "score": 49.7,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen2-5-vl-32b",
+          "method_name": "AKS (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-aks-ivl8b",
+          "method": "AKS (Offline)",
+          "model": "InternVL3.5-8B",
+          "score": 46.2,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "internvl3-5-8b",
+          "method_name": "AKS (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-res-q32b",
+          "method": "Reservoir (Online)",
+          "model": "Qwen2.5-VL-32B",
+          "score": 43.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen2-5-vl-32b",
+          "method_name": "Reservoir (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-uni-q32b",
+          "method": "Uniform (Offline)",
+          "model": "Qwen2.5-VL-32B",
+          "score": 42.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen2-5-vl-32b",
+          "method_name": "Uniform (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-vt-q32b",
+          "method": "VideoTree (Offline)",
+          "model": "Qwen2.5-VL-32B",
+          "score": 42.0,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen2-5-vl-32b",
+          "method_name": "VideoTree (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-vt-ivl8b",
+          "method": "VideoTree (Offline)",
+          "model": "InternVL3.5-8B",
+          "score": 40.7,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "internvl3-5-8b",
+          "method_name": "VideoTree (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-res-ivl8b",
+          "method": "Reservoir (Online)",
+          "model": "InternVL3.5-8B",
+          "score": 39.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "internvl3-5-8b",
+          "method_name": "Reservoir (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-uni-ivl8b",
+          "method": "Uniform (Offline)",
+          "model": "InternVL3.5-8B",
+          "score": 39.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "internvl3-5-8b",
+          "method_name": "Uniform (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-aks-llava7b",
+          "method": "AKS (Offline)",
+          "model": "LLaVA-OV-7B",
+          "score": 32.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "llava-ov-7b",
+          "method_name": "AKS (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-res-llava7b",
+          "method": "Reservoir (Online)",
+          "model": "LLaVA-OV-7B",
+          "score": 31.2,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "llava-ov-7b",
+          "method_name": "Reservoir (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-vt-llava7b",
+          "method": "VideoTree (Offline)",
+          "model": "LLaVA-OV-7B",
+          "score": 30.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "llava-ov-7b",
+          "method_name": "VideoTree (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-uni-llava7b",
+          "method": "Uniform (Offline)",
+          "model": "LLaVA-OV-7B",
+          "score": 30.4,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "llava-ov-7b",
+          "method_name": "Uniform (Offline)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-fifo-ivl8b",
+          "method": "FIFO (Online)",
+          "model": "InternVL3.5-8B",
+          "score": 28.0,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "internvl3-5-8b",
+          "method_name": "FIFO (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-fifo-q32b",
+          "method": "FIFO (Online)",
+          "model": "Qwen2.5-VL-32B",
+          "score": 26.4,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen2-5-vl-32b",
+          "method_name": "FIFO (Online)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-t4-fifo-llava7b",
+          "method": "FIFO (Online)",
+          "model": "LLaVA-OV-7B",
+          "score": 26.0,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "llava-ov-7b",
+          "method_name": "FIFO (Online)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "reference-controls",
+      "primary": false,
+      "label": {
+        "zh": "参照线 · 标注证据帧 Oracle（GT evidence）与无视频下限（表 3–4）",
+        "en": "Reference Controls · Annotated GT Evidence Oracle and No-Video Floor (Tables 3–4)"
+      },
+      "task": "Upper-bound oracle (ground-truth evidence frames) and blind no-video floor on EgoDays.",
+      "split": "Full 1,000 EgoDays MCQs (Tables 3–4 reference controls)",
+      "protocol_version": "arXiv:2612.32646v1 · Tables 3–4 reference controls",
+      "metric": {
+        "id": "mcq-accuracy",
+        "family": "accuracy",
+        "label": "Overall MCQ Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "ego-ref-gt-q32b",
+          "method": "GT evidence (Oracle)",
+          "model": "Qwen2.5-VL-32B",
+          "score": 82.0,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "qwen2-5-vl-32b",
+          "method_name": "GT evidence (Oracle)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-ref-gt-q7b",
+          "method": "GT evidence (Oracle)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 77.7,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "Routine 80.1%, Deviation 65.2%",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "GT evidence (Oracle)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-ref-gt-ivl8b",
+          "method": "GT evidence (Oracle)",
+          "model": "InternVL3.5-8B",
+          "score": 76.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "internvl3-5-8b",
+          "method_name": "GT evidence (Oracle)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-ref-gt-llava7b",
+          "method": "GT evidence (Oracle)",
+          "model": "LLaVA-OV-7B",
+          "score": 58.0,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 4",
+          "model_id": "llava-ov-7b",
+          "method_name": "GT evidence (Oracle)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "ego-ref-novideo-q7b",
+          "method": "No video",
+          "model": "Qwen2.5-VL-7B",
+          "score": 20.7,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32646v1",
+          "source_locator": "Table 3",
+          "conditions": "Blind text-only baseline (chance 25%)",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "No video",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

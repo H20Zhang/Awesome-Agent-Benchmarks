@@ -1,10 +1,10 @@
 {
   "benchmark_id": "livebrowsecomp",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2027-01-01",
+  "next_sota_check_at": "2027-01-27",
   "tracks": [
     {
       "track_id": "paper-unified-search-agent-avg4",
@@ -104,6 +104,125 @@
           "model_id": "glm-5-1",
           "method_name": "Direct / Base",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "ichnia-dec2026-native-harness-accuracy",
+      "primary": false,
+      "label": {
+        "zh": "Ichnia（2026-12）· 原生深度研究脚手架 LiveBrowseComp 准确率 (%)",
+        "en": "Ichnia (Dec 2026) · Native Research Harnesses LiveBrowseComp Accuracy (%)"
+      },
+      "task": "Fresh-fact agentic web search on LiveBrowseComp evaluated under each open-source research agent's native harness (arXiv:2612.34550v1 Table 1).",
+      "split": "LiveBrowseComp · arXiv:2612.34550v1 Table 1 (native research harnesses)",
+      "protocol_version": "arXiv:2612.34550v1 · 2026-12-21 · Table 1 (native research harnesses, Accuracy %)",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "Ichnia 论文（arXiv:2612.34550v1 表 1，2026-12-21）：各深度研究智能体使用自身原生脚手架在 LiveBrowseComp 上报告的准确率（%），因非原论文 2026-05 统一 250 步 avg@4 协议且含实时网页漂移，置于独立非主轨道。",
+        "en": "Ichnia paper (arXiv:2612.34550v1 Table 1, 2026-12-21): LiveBrowseComp accuracy (%) using each agent's own native open-source research harness; kept separate from the May 2026 unified-scaffold avg@4 primary track due to harness and live-web temporal differences."
+      },
+      "entries": [
+        {
+          "id": "ichnia-base-35b-3b",
+          "method": "Ichnia-base (35B/3B)",
+          "model": "Ichnia-base (35B/3B)",
+          "score": 57.6,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34550v1",
+          "source_locator": "Table 1",
+          "conditions": "Compact agent (35B total / 3B active); native research harness",
+          "model_id": null,
+          "method_name": "Ichnia-base (35B/3B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "aquila-pro-397b-17b",
+          "method": "Aquila-pro (397B/17B)",
+          "model": "Aquila-pro (397B/17B)",
+          "score": 53.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34550v1",
+          "source_locator": "Table 1",
+          "conditions": "397B total / 17B active reference system; native research harness",
+          "model_id": null,
+          "method_name": "Aquila-pro (397B/17B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "iris-pro-397b-17b",
+          "method": "Iris-pro (397B/17B)",
+          "model": "Iris-pro (397B/17B)",
+          "score": 53.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34550v1",
+          "source_locator": "Table 1",
+          "conditions": "397B total / 17B active reference system; reproduced under native research harness",
+          "model_id": null,
+          "method_name": "Iris-pro (397B/17B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "arex-2-27b",
+          "method": "AREX-2 (27B)",
+          "model": "AREX-2 (27B)",
+          "score": 53.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34550v1",
+          "source_locator": "Table 1",
+          "conditions": "27B dense compact agent; reproduced under native research harness",
+          "model_id": null,
+          "method_name": "AREX-2 (27B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "iris-mini-35b-3b",
+          "method": "Iris-mini (35B/3B)",
+          "model": "Iris-mini (35B/3B)",
+          "score": 51.6,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34550v1",
+          "source_locator": "Table 1",
+          "conditions": "35B total / 3B active; reproduced under native research harness",
+          "model_id": null,
+          "method_name": "Iris-mini (35B/3B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "aquila-mini-35b-3b",
+          "method": "Aquila-mini (35B/3B)",
+          "model": "Aquila-mini (35B/3B)",
+          "score": 48.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34550v1",
+          "source_locator": "Table 1",
+          "conditions": "35B total / 3B active; native research harness",
+          "model_id": null,
+          "method_name": "Aquila-mini (35B/3B)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "apodex-1-0-mini-35b-3b",
+          "method": "Apodex-1.0-mini (35B/3B)",
+          "model": "Apodex-1.0-mini (35B/3B)",
+          "score": 32.8,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34550v1",
+          "source_locator": "Table 1",
+          "conditions": "35B total / 3B active; third-party reproduction cited in Ichnia Table 1",
+          "model_id": null,
+          "method_name": "Apodex-1.0-mini (35B/3B)",
+          "source_kind": "method-paper"
         }
       ]
     }

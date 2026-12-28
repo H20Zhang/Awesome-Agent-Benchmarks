@@ -18,7 +18,7 @@
 | **Core Focus** | Large-scale mobile UI control dataset of 15,283 human demonstrations across 833 Android apps with paired high-level goals and low-level step instructions, screenshots, and accessibility trees designed to measure in-domain vs. OOD scaling laws. |
 | **Evaluation Facets** | `Mobile GUI control` · `Visual grounding and element localization` · `Multimodal and GUI` · `Offline execution traces` · `Execution success` · `Trajectory quality` · `Deterministic metric` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2406.03679) · [💻 Code](https://github.com/google-research/google-research/tree/master/android_control) · [📊 Results JSON](../data/results/androidcontrol.json) · [📚 Citations: 275](https://www.semanticscholar.org/paper/d8ba1f488269420ed8440c31dfa987b8782c62f1) |
-| **Related Benchmarks** | [GUIOdyssey](gui-odyssey.en.md) · [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [ClickWise](clickwise.en.md) · [ScreenSpot](screenspot.en.md) |
+| **Related Benchmarks** | [GUIOdyssey](gui-odyssey.en.md) · [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [Atypical-GUI-Bench](atypical-gui-bench.en.md) · [ClickWise](clickwise.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="AndroidControl primary-track score comparison chart (High-Level Step Accuracy (%))" src="../assets/charts/androidcontrol-light.svg" width="100%" />
 </picture>
 
-<sub>High-Level Step Accuracy (%) · 14 recorded entries · 5 backbone models · Best recorded: 71.5% (LoRA LT-all-r64 / PaLM 2S) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/androidcontrol.json)</sub>
+<sub>High-Level Step Accuracy (%) · 29 recorded entries · 15 backbone models · Best recorded: 71.5% (LoRA LT-all-r64 / PaLM 2S) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/androidcontrol.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

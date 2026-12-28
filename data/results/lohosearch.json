@@ -1,14 +1,14 @@
 {
   "benchmark_id": "lohosearch",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-26",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
-    "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
-    "en": "Extracted verbatim from source-reviewed primary-paper evidence tables in the benchmark note, preserving per-track protocols, denominators, and experimental conditions without cross-protocol ranking or current-SOTA claims."
+    "zh": "主轨道保留 v2 与 v4（2026-12-18）同一 544 题、共享搜索与浏览协议下的两裁判平均准确率（Claude-Opus-4.6 15.62% 与 DeepSeek-V4-Flash 10.02% 在 v2/v4 间完全一致），新增 v4 表 1 全部 13 款后续模型成绩（最高 GPT-6 Astra 52.02%）；v4 附录 G 表 6 的 200K 上下文自动压缩代理框架对照（Claude Code / Codex，最长 8 小时/题）单独置于非主轨道。",
+    "en": "The primary track preserves the unified 544-question two-judge ReAct search-and-browse protocol across v2 and v4 (2026-12-18; anchor models Claude-Opus-4.6 at 15.62% and DeepSeek-V4-Flash at 10.02% match identically), appending all 13 newly evaluated models from v4 Table 1 (led by GPT-6 Astra at 52.02%). Appendix G Table 6 deployed-agent harness runs (Claude Code / Codex with 200K auto-compaction and up to 8h/question) are separated into a non-primary track."
   },
   "tracks": [
     {
@@ -75,6 +75,175 @@
           "source_locator": "Table 2, p. 5; Appendix A, pp. 10–11",
           "source_kind": "benchmark-paper",
           "model_id": "deepseek-v4-flash",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-6-astra",
+          "method": "GPT-6 Astra",
+          "model": "GPT-6 Astra",
+          "score": 52.02,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Closed; ECE 28%; confirmed-unique 385-Q subset 51.95%",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-6-astra",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gpt-5-6-sol",
+          "method": "GPT-5.6 Sol",
+          "model": "GPT-5.6 Sol",
+          "score": 51.65,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Closed; ECE 42%; confirmed-unique 385-Q subset 53.25%",
+          "source_kind": "benchmark-paper",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gemini-3-8-flash",
+          "method": "Gemini-3.8-Flash",
+          "model": "Gemini 3.8 Flash",
+          "score": 48.35,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Closed; ECE 48%; confirmed-unique 385-Q subset 50.13%",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "kimi-k3",
+          "method": "Kimi-K3",
+          "model": "Kimi-K3",
+          "score": 42.46,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Open; ECE 46%; confirmed-unique 385-Q subset 43.90%",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-opus-5",
+          "method": "Claude-Opus-5",
+          "model": "Claude Opus 5",
+          "score": 35.85,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Closed; ECE 23%; confirmed-unique 385-Q subset 36.10%",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-5",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "deepseek-v4-1-flash",
+          "method": "DeepSeek-V4.1-Flash",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 22.79,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Open; ECE 39%; confirmed-unique 385-Q subset 22.86%",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "glm-5-3",
+          "method": "GLM-5.3",
+          "model": "GLM-5.3",
+          "score": 20.96,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Open; ECE 51%; confirmed-unique 385-Q subset 22.34%",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "kimi-k2-6",
+          "method": "Kimi-K2.6",
+          "model": "Kimi-K2.6",
+          "score": 15.53,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Open; ECE 56%; confirmed-unique 385-Q subset 16.49%",
+          "source_kind": "benchmark-paper",
+          "model_id": "kimi-k2-6",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "gemini-3-1-pro",
+          "method": "Gemini-3.1-Pro",
+          "model": "Gemini 3.1 Pro",
+          "score": 13.32,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Closed; ECE 72%; confirmed-unique 385-Q subset 13.77%",
+          "source_kind": "benchmark-paper",
+          "model_id": "gemini-3-1-pro",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "glm-5-1",
+          "method": "GLM-5.1",
+          "model": "GLM-5.1",
+          "score": 12.77,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Open; ECE 58%; confirmed-unique 385-Q subset 13.51%",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-1",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "claude-opus-4-7",
+          "method": "Claude-Opus-4.7",
+          "model": "Claude Opus 4.7",
+          "score": 10.29,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Closed; ECE 35%; confirmed-unique 385-Q subset 10.91%",
+          "source_kind": "benchmark-paper",
+          "model_id": "claude-opus-4-7",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "minimax-m3",
+          "method": "MiniMax-M3",
+          "model": "MiniMax-M3",
+          "score": 2.94,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Open; ECE 49%; confirmed-unique 385-Q subset 3.38%",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m3",
+          "method_name": "Direct / Base"
+        },
+        {
+          "id": "minimax-m2-7",
+          "method": "MiniMax-M2.7",
+          "model": "MiniMax-M2.7",
+          "score": 2.48,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Table 1; Table 4",
+          "conditions": "Open; ECE 59%; confirmed-unique 385-Q subset 2.99%",
+          "source_kind": "benchmark-paper",
+          "model_id": "minimax-m2-7",
           "method_name": "Direct / Base"
         }
       ]
@@ -144,6 +313,112 @@
           "source_kind": "benchmark-paper",
           "model_id": "deepseek-v4-flash",
           "method_name": "Discard-all + Verify"
+        }
+      ]
+    },
+    {
+      "track_id": "v4-table6-agent-harnesses",
+      "primary": false,
+      "label": {
+        "zh": "v4 附录 G 表 6 · 部署代理框架对照（Claude Code / Codex vs ReAct）",
+        "en": "v4 Appendix G Table 6 · Deployed Agent Harnesses (Claude Code / Codex vs ReAct)"
+      },
+      "task": "Evaluates deployed coding/search agent harnesses (Claude Code and Codex) vs. ReAct baseline on all 544 LoHoSearch questions with 200K context window and 90% auto-compaction.",
+      "split": "Full 544 questions · Appendix G Table 6",
+      "protocol_version": "arXiv 2606.12837v4 · 2026-12-18 · Appendix G Table 6 (200K context, 90% auto-compaction, up to 8h/question)",
+      "metric": {
+        "id": "mean-two-judge-accuracy",
+        "family": "accuracy",
+        "label": "Mean two-judge accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "v4 附录 G 表 6：固定模型对比 Claude Code、Codex 与 ReAct 基线，200K 上下文窗口、90% 自动压缩、单题最长 8 小时；DeepSeek-V4.1-Flash-1017 与 GLM-5.3 分别报告，不能与主表无压缩单轨混排。",
+        "en": "v4 Appendix G Table 6: Claude Code, Codex, and ReAct baseline per model with 200K context window, 90% automatic compaction, and up to 8 hours per question; separated from the main Table 1 ReAct track."
+      },
+      "entries": [
+        {
+          "id": "claude-code-deepseek-v4-1-flash-1017",
+          "method": "Claude Code (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 54.5,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Appendix G Table 6",
+          "conditions": "+23.16 pp over ReAct baseline (31.34%); 200K context with 90% auto-compaction, up to 8h/question",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-deepseek-v4-1-flash-1017",
+          "method": "Codex (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 47.52,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Appendix G Table 6",
+          "conditions": "+16.18 pp over ReAct baseline (31.34%); 200K context with 90% auto-compaction, up to 8h/question",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "Codex"
+        },
+        {
+          "id": "react-deepseek-v4-1-flash-1017",
+          "method": "ReAct baseline (DeepSeek-V4.1-Flash-1017)",
+          "model": "DeepSeek-V4.1-Flash",
+          "score": 31.34,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Appendix G Table 6",
+          "conditions": "Table 6 ReAct baseline for DeepSeek-V4.1-Flash-1017 checkpoint",
+          "source_kind": "benchmark-paper",
+          "model_id": "deepseek-v4-1-flash",
+          "method_name": "ReAct baseline"
+        },
+        {
+          "id": "claude-code-glm-5-3",
+          "method": "Claude Code (GLM-5.3)",
+          "model": "GLM-5.3",
+          "score": 47.15,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Appendix G Table 6",
+          "conditions": "+26.19 pp over ReAct baseline (20.96%); 200K context with 90% auto-compaction, up to 8h/question",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Claude Code"
+        },
+        {
+          "id": "codex-glm-5-3",
+          "method": "Codex (GLM-5.3)",
+          "model": "GLM-5.3",
+          "score": 43.66,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Appendix G Table 6",
+          "conditions": "+22.70 pp over ReAct baseline (20.96%); 200K context with 90% auto-compaction, up to 8h/question",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "Codex"
+        },
+        {
+          "id": "react-glm-5-3",
+          "method": "ReAct baseline (GLM-5.3)",
+          "model": "GLM-5.3",
+          "score": 20.96,
+          "date": "2026-12-18",
+          "source": "https://arxiv.org/html/2606.12837v4",
+          "source_locator": "Appendix G Table 6",
+          "conditions": "Table 6 ReAct baseline for GLM-5.3",
+          "source_kind": "benchmark-paper",
+          "model_id": "glm-5-3",
+          "method_name": "ReAct baseline"
         }
       ]
     }

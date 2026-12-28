@@ -1,8 +1,8 @@
 {
   "benchmark_id": "androidworld",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "paused",
   "next_sota_check_at": null,
   "extraction_source": "official-leaderboard",

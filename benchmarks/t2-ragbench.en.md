@@ -15,8 +15,8 @@
 | **Area & Stage** | RAG / Agentic Retrieval · ↗ Transition · `2025-05-14†` |
 | **Core Focus** | Evaluates end-to-end retrieval and numerical reasoning over real financial reports containing both text and tables, using context-independent questions. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Databases and tables` · `Answer quality` · `Retrieval quality` · `Robustness and safety` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.eacl-long.8/) · [💻 Code](https://github.com/uhh-hcds/g4kmu-paper) · [📦 Data](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 Results JSON](../data/results/t2-ragbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/ddaa0ae18f1c2ae8f1e6633848ab883cb200f43e) |
-| **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [SpreadRAG](spreadrag.en.md) · [LeakDojo](leakdojo.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.eacl-long.8/) · [💻 Code](https://github.com/uhh-hcds/g4kmu-paper) · [📦 Data](https://huggingface.co/datasets/G4KMU/t2-ragbench) · [📊 Results JSON](../data/results/t2-ragbench.json) · [📚 Citations: 35](https://openalex.org/W7140119915) |
+| **Related Benchmarks** | [NTCIR-19 R2C2](ntcir19-r2c2.en.md) · [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [SpreadRAG](spreadrag.en.md) · [LeakDojo](leakdojo.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->

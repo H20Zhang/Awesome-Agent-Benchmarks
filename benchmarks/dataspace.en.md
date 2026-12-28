@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-08†` |
 | **Core Focus** | Evaluates verifiable analytics over heterogeneous workspaces where evidence spans databases, files, documents, and multimedia. |
 | **Evaluation Facets** | `Text-to-SQL` · `End-to-end analytics` · `Data understanding and exploration` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.03451) · [📊 Results JSON](../data/results/dataspace.json) · [📚 Citations: 8](https://www.semanticscholar.org/paper/9dc03f271a472e95ebd42d29e414e859a7235cb0) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2608.03451) · [🏆 Leaderboard](https://dataspace-bench.github.io/) · [📊 Results JSON](../data/results/dataspace.json) · [📚 Citations: 10](https://openalex.org/W7172507774) |
 | **Related Benchmarks** | [DSAgentBench](dsagentbench.en.md) · [DataClawBench](dataclawbench.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [FDABench](fdabench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -28,7 +28,7 @@
   <img alt="DataSpace primary-track score comparison chart (Task accuracy (%))" src="../assets/charts/dataspace-light.svg" width="100%" />
 </picture>
 
-<sub>Task accuracy (%) · 6 recorded entries · 3 backbone models · Best recorded: 66.34% (DataSpace-Agent / Grok 4.5) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dataspace.json)</sub>
+<sub>Task accuracy (%) · 17 recorded entries · 9 backbone models · Best recorded: 93.9% (QwenPaw-Data / Qwen4-Max) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/dataspace.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

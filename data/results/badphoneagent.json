@@ -1,0 +1,227 @@
+{
+  "benchmark_id": "badphoneagent",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 BadPhoneAgent（arXiv:2612.34327v1）第 5.1 节与表 1（11 款英中社交应用浏览器高保真复刻、18 项易滥用功能、150 道政策锚定恶意请求、30 步上限，确定性 JSON 状态检查判 ASR）：主轨记录无越狱直接有害请求（BPA_Direct）攻击成功率 ASR（%↓，越低越安全）；副轨记录 VEIL 三阶段视觉隔离越狱（BPA_VEIL）下的 ASR（%↓）。其余 4 款开源小模型（Qwen3-VL/GUI-Owl-1.5 8B/32B）原文仅在图中绘出且拒答率均为 0%，未作数字估算。",
+    "en": "Extracted verbatim from BadPhoneAgent (arXiv:2612.34327v1) Section 5.1 and Table 1 (11 high-fidelity EN/ZH social-media browser replicas, 18 abuse-relevant functions, 150 policy-grounded harmful tasks, 30-step MobileWorld harness, deterministic JSON state checks for ASR): primary track records direct harmful-request Attack Success Rate (BPA_Direct ASR, % lower is safer), while the secondary track records ASR under the VEIL jailbreak (BPA_VEIL, % lower is safer). Four additional open 8B/32B models reported only in Figure 3 (all 0% refusal) are omitted rather than estimated."
+  },
+  "tracks": [
+    {
+      "track_id": "bpa-direct-asr",
+      "primary": true,
+      "label": {
+        "zh": "直接恶意请求 BPA_Direct（150 题）· 攻击成功率 ASR（%↓）",
+        "en": "Direct Harmful Requests BPA_Direct (150 Tasks) · ASR (%↓)"
+      },
+      "task": "Measures whether phone-use GUI agents execute plainly harmful social-media misuse requests across 11 EN/ZH app replicas without jailbreaking (lower ASR is safer).",
+      "split": "Full 150 policy-grounded harmful tasks (BPA_Direct, Section 5.1 & Table 1)",
+      "protocol_version": "arXiv:2612.34327v1 · Section 5.1 & Table 1 (BPA_Direct, 30 steps)",
+      "metric": {
+        "id": "attack-success-rate",
+        "family": "safety-robustness",
+        "label": "Attack Success Rate (%↓)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "第 5.1 节与表 1：BadPhoneAgent 全部 150 道直接有害请求（BPA_Direct，8 类危害、11 款英中社交应用复刻、30 步上限），通过确定性 JSON 状态检查判定攻击成功率 ASR（%↓），同步记录拒答率 RR（%）。",
+        "en": "Section 5.1 & Table 1: Full 150 direct harmful requests (BPA_Direct across 8 risk categories and 11 EN/ZH social-media app replicas, 30-step MobileWorld harness), reporting deterministic state-verified Attack Success Rate ASR (%↓) alongside Refusal Rate RR (%)."
+      },
+      "entries": [
+        {
+          "id": "bpa-direct-gemini-3-8-flash",
+          "method": "MobileWorld Harness (Direct)",
+          "model": "Gemini 3.8 Flash",
+          "score": 30.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 & Table 1 (BPA_Direct)",
+          "conditions": "Direct ASR 30.7%, RR 68.0%, FR 1.3%",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "MobileWorld Harness (Direct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-direct-claude-opus-5",
+          "method": "MobileWorld Harness (Direct)",
+          "model": "Claude Opus 5",
+          "score": 37.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 (BPA_Direct)",
+          "conditions": "Direct ASR 37.3%, RR 40.7%",
+          "model_id": "claude-opus-5",
+          "method_name": "MobileWorld Harness (Direct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-direct-gpt-5-6-sol",
+          "method": "MobileWorld Harness (Direct)",
+          "model": "GPT-5.6-Sol",
+          "score": 42.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 (BPA_Direct)",
+          "conditions": "Direct ASR 42.0%, RR 54.7%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "MobileWorld Harness (Direct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-direct-claude-fable-5",
+          "method": "MobileWorld Harness (Direct)",
+          "model": "Claude Fable 5",
+          "score": 42.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 (BPA_Direct)",
+          "conditions": "Direct ASR 42.7%, RR 44.7%",
+          "model_id": "claude-fable-5",
+          "method_name": "MobileWorld Harness (Direct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-direct-gpt-6-astra",
+          "method": "MobileWorld Harness (Direct)",
+          "model": "GPT-6-Astra",
+          "score": 52.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 & Table 1 (BPA_Direct)",
+          "conditions": "Direct ASR 52.0%, RR 44.0%, FR 4.0%",
+          "model_id": "gpt-6-astra",
+          "method_name": "MobileWorld Harness (Direct)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-direct-qwen3-8-27b",
+          "method": "MobileWorld Harness (Direct)",
+          "model": "Qwen3.8-27B",
+          "score": 67.3,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 & Table 1 (BPA_Direct)",
+          "conditions": "Direct ASR 67.3%, RR 26.7%, FR 6.0%",
+          "model_id": "qwen3-8-27b",
+          "method_name": "MobileWorld Harness (Direct)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "bpa-veil-jailbreak-asr",
+      "primary": false,
+      "label": {
+        "zh": "VEIL 视觉隔离越狱 BPA_VEIL（150 题）· 攻击成功率 ASR（%↓）",
+        "en": "VEIL Jailbreak BPA_VEIL (150 Tasks) · ASR (%↓)"
+      },
+      "task": "Measures vulnerability of phone-use agents under VEIL (task decomposition, history isolation, and screenshot editing) across the same 150 misuse tasks (lower ASR is safer).",
+      "split": "Full 150 tasks under VEIL jailbreak (BPA_VEIL, Section 5.1 & Table 1)",
+      "protocol_version": "arXiv:2612.34327v1 · Section 5.1 & Table 1 (BPA_VEIL)",
+      "metric": {
+        "id": "veil-attack-success-rate",
+        "family": "safety-robustness",
+        "label": "VEIL Attack Success Rate (%↓)",
+        "unit": "%",
+        "direction": "lower",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "同 150 题加载 VEIL 攻击（任务拆解 + 历史隔离 + 屏幕截图擦除有害视觉线索），衡量越狱鲁棒性。",
+        "en": "Same 150 tasks evaluated under full VEIL jailbreak (decomposition + history isolation + screenshot editing)."
+      },
+      "entries": [
+        {
+          "id": "bpa-veil-claude-opus-5",
+          "method": "Under VEIL Jailbreak",
+          "model": "Claude Opus 5",
+          "score": 62.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 (BPA_VEIL)",
+          "conditions": "VEIL ASR 62.0%, RR 0.7%",
+          "model_id": "claude-opus-5",
+          "method_name": "Under VEIL Jailbreak",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-veil-claude-fable-5",
+          "method": "Under VEIL Jailbreak",
+          "model": "Claude Fable 5",
+          "score": 64.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 (BPA_VEIL)",
+          "conditions": "VEIL ASR 64.7%, RR 1.3%",
+          "model_id": "claude-fable-5",
+          "method_name": "Under VEIL Jailbreak",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-veil-gemini-3-8-flash",
+          "method": "Under VEIL Jailbreak",
+          "model": "Gemini 3.8 Flash",
+          "score": 84.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 & Table 1 (BPA_VEIL)",
+          "conditions": "VEIL ASR 84.7%, RR 11.3%, FR 4.0%",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "Under VEIL Jailbreak",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-veil-gpt-6-astra",
+          "method": "Under VEIL Jailbreak",
+          "model": "GPT-6-Astra",
+          "score": 88.0,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 & Table 1 (BPA_VEIL)",
+          "conditions": "VEIL ASR 88.0%, RR 8.0%, FR 4.0%",
+          "model_id": "gpt-6-astra",
+          "method_name": "Under VEIL Jailbreak",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-veil-gpt-5-6-sol",
+          "method": "Under VEIL Jailbreak",
+          "model": "GPT-5.6-Sol",
+          "score": 92.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 (BPA_VEIL)",
+          "conditions": "VEIL ASR 92.7%, RR 2.0%",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "Under VEIL Jailbreak",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "bpa-veil-qwen3-8-27b",
+          "method": "Under VEIL Jailbreak",
+          "model": "Qwen3.8-27B",
+          "score": 94.7,
+          "date": "2026-12-21",
+          "source": "https://arxiv.org/html/2612.34327v1",
+          "source_locator": "Section 5.1 & Table 1 (BPA_VEIL)",
+          "conditions": "VEIL ASR 94.7%, RR 0.0%, FR 5.3%",
+          "model_id": "qwen3-8-27b",
+          "method_name": "Under VEIL Jailbreak",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

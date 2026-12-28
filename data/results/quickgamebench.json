@@ -1,0 +1,277 @@
+{
+  "benchmark_id": "quickgamebench",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 QuickGameBench（arXiv:2612.40075v1）表 2 与附录表 B1（20 款原创 30–60 秒不可暂停实时 HTML5 浏览器游戏、24 fps 原始 768×768 像素输入、异步键鼠控制，每款 AI 系统每题 3 次共 60 局）：主轨记录全部 18 套 AI 系统在 [0, 1] 归一化陡峭部分分上的均值。5 人人类参考面板均值为 0.793（72/100 通关），脚本 Oracle 为 1.000。注意 openai-skydive 为实时视频桌面循环，与回合制 API/本地推理脚手架属端到端系统级对比。",
+    "en": "Extracted verbatim from QuickGameBench (arXiv:2612.40075v1) Table 2 and Appendix Table B1 (20 original non-pausing 30–60s HTML5 browser games, 24 fps 768x768 RGB input, async keyboard/mouse output, 3 trials/game = 60 episodes per AI system): primary track records all 18 AI systems by mean normalized score in [0, 1]. The 5-person human panel averages 0.793 (72/100 clears) and the scripted oracle scores 1.000. OpenAI Skydive uses a live-video desktop loop, representing a system-level harness comparison against turn-based API/local harnesses."
+  },
+  "tracks": [
+    {
+      "track_id": "table-b1-20-games-mean-score",
+      "primary": true,
+      "label": {
+        "zh": "表 B1 主轨 · 20 款不可暂停实时视觉游戏（60 局均值）· 归一化得分 (0–1)",
+        "en": "Table B1 Primary · 20 Non-Pausing Realtime Visual Games (60-Episode Mean) · Normalized Score (0–1)"
+      },
+      "task": "Controls 20 original 30–60s non-pausing deterministic HTML5 games from raw 768x768 RGB frames at 24 fps with asynchronous keyboard/mouse actions.",
+      "split": "Full 20 games x 3 trials (60 episodes per AI system; Table B1)",
+      "protocol_version": "arXiv:2612.40075v1 · Table 2 & Appendix Table B1 (Harbor / Exam Mode)",
+      "metric": {
+        "id": "normalized-game-score",
+        "family": "task-success",
+        "label": "Mean Normalized Score (0–1)",
+        "unit": "ratio",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "表 B1：QuickGameBench 全部 20 款实时不可暂停 HTML5 游戏（每套 AI 系统 3 次独立测试共 60 局，768×768 原始 RGB 画面输入、无分数显示、陡峭部分分 [0, 1]），同步记录通关局数、请求延迟与单轮 20 局预估成本；人类 5 人面板均值 0.793（72/100）。",
+        "en": "Table B1: Full QuickGameBench 20 non-pausing HTML5 games (3 trials/game = 60 episodes per AI system, raw 768x768 RGB frames, no score display, steep normalized partial credit in [0, 1]), reporting mean score, clears, request latency, and 20-game pass cost; 5-person human panel averages 0.793 (72/100)."
+      },
+      "entries": [
+        {
+          "id": "qgb-skydive-gpt-6-1-terra",
+          "method": "openai-skydive (Live-video)",
+          "model": "GPT-6.1 Terra",
+          "score": 0.605,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table 2 & Table B1",
+          "conditions": "31/60 cleared, 95% CI [0.56, 0.64]",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "openai-skydive (Live-video)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-local-qwen4-35b-a3b",
+          "method": "local-inference (Local VLM, off)",
+          "model": "Qwen4-35B-A3B (FP8)",
+          "score": 0.126,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table 2 & Table B1",
+          "conditions": "4/60 cleared, 0.21 s latency, $0.66/pass",
+          "model_id": "qwen4-35b-a3b",
+          "method_name": "local-inference (Local VLM, off)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-codex-gpt-6-3-astra",
+          "method": "codex-agent-sdk (low)",
+          "model": "GPT-6.3 Astra",
+          "score": 0.105,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table 2 & Table B1",
+          "conditions": "3/60 cleared, 2.82 s latency, $1.96/pass",
+          "model_id": "gpt-6-3-astra",
+          "method_name": "codex-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-local-inkling-2-mini",
+          "method": "local-inference (Local VLM, none)",
+          "model": "Inkling 2 Mini",
+          "score": 0.089,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "3/60 cleared, 0.21 s latency, $1.12/pass",
+          "model_id": "inkling-2-mini",
+          "method_name": "local-inference (Local VLM, none)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-claude-opus-5-5",
+          "method": "claude-agent-sdk (low)",
+          "model": "Claude Opus 5.5",
+          "score": 0.064,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "1/60 cleared, 2.31 s latency, $2.17/pass",
+          "model_id": "claude-opus-5-5",
+          "method_name": "claude-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-local-mammoth-1",
+          "method": "local-decisions (Decision)",
+          "model": "mammoth-1",
+          "score": 0.038,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table 2 & Table B1",
+          "conditions": "1/60 cleared, 0.31 s latency, $0.37/pass",
+          "model_id": "mammoth-1",
+          "method_name": "local-decisions (Decision)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-claude-fable-5-2",
+          "method": "claude-agent-sdk (low)",
+          "model": "Claude Fable 5.2",
+          "score": 0.033,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 3.19 s latency, $4.65/pass",
+          "model_id": "claude-fable-5-2",
+          "method_name": "claude-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-codex-gpt-6-2-sol",
+          "method": "codex-agent-sdk (low)",
+          "model": "GPT-6.2 Sol",
+          "score": 0.033,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 2.39 s latency, $0.68/pass",
+          "model_id": "gpt-6-2-sol",
+          "method_name": "codex-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-claude-sonnet-5-5",
+          "method": "claude-agent-sdk (low)",
+          "model": "Claude Sonnet 5.5",
+          "score": 0.031,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 1.72 s latency, $1.29/pass",
+          "model_id": "claude-sonnet-5-5",
+          "method_name": "claude-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-claude-haiku-5-5",
+          "method": "claude-agent-sdk (low)",
+          "model": "Claude Haiku 5.5",
+          "score": 0.026,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 1.69 s latency, $0.09/pass",
+          "model_id": "claude-haiku-5-5",
+          "method_name": "claude-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-decisions-gpt-6-luna",
+          "method": "openai-decisions (Decision)",
+          "model": "GPT-6 Luna",
+          "score": 0.021,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 0.54 s latency, $0.20/pass",
+          "model_id": "gpt-6-luna",
+          "method_name": "openai-decisions (Decision)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-jev-1-14-0",
+          "method": "jev-decisions (Decision)",
+          "model": "Jev 1.14.0",
+          "score": 0.019,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 0.43 s latency, $0.50/pass",
+          "model_id": null,
+          "method_name": "jev-decisions (Decision)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-codex-gpt-6-1-terra",
+          "method": "codex-agent-sdk (low)",
+          "model": "GPT-6.1 Terra",
+          "score": 0.018,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 2.71 s latency, $0.31/pass (34x below Skydive)",
+          "model_id": "gpt-6-1-terra",
+          "method_name": "codex-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-realtime-gpt-2-1-mini",
+          "method": "openai-realtime (minimal)",
+          "model": "GPT-realtime-2.1-mini",
+          "score": 0.015,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table 2 & Table B1",
+          "conditions": "0/60 cleared, 1.55 s latency, $0.46/pass",
+          "model_id": "gpt-realtime-2-1-mini",
+          "method_name": "openai-realtime (minimal)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-codex-gpt-6-luna",
+          "method": "codex-agent-sdk (low)",
+          "model": "GPT-6 Luna",
+          "score": 0.012,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 2.52 s latency, $0.04/pass",
+          "model_id": "gpt-6-luna",
+          "method_name": "codex-agent-sdk (low)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-local-nemotron-3-nano-omni",
+          "method": "local-inference (Local VLM, off)",
+          "model": "Nemotron 3 Nano Omni",
+          "score": 0.012,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 0.19 s latency, $1.25/pass",
+          "model_id": "nemotron-3-nano-omni",
+          "method_name": "local-inference (Local VLM, off)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-local-qwen3-5-9b",
+          "method": "local-inference (Local VLM, off)",
+          "model": "Qwen3.5-9B",
+          "score": 0.004,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 0.28 s latency, $1.25/pass",
+          "model_id": "qwen3-5-9b",
+          "method_name": "local-inference (Local VLM, off)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "qgb-local-qwen3-5-0-8b",
+          "method": "local-inference (Local VLM, off)",
+          "model": "Qwen3.5-0.8B",
+          "score": 0.002,
+          "date": "2026-12-23",
+          "source": "https://arxiv.org/html/2612.40075v1",
+          "source_locator": "Table B1",
+          "conditions": "0/60 cleared, 0.10 s latency, $1.30/pass",
+          "model_id": "qwen3-5-0-8b",
+          "method_name": "local-inference (Local VLM, off)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

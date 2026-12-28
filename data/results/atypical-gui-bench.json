@@ -1,0 +1,225 @@
+{
+  "benchmark_id": "atypical-gui-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "逐字提取自 IntentLoc 论文（arXiv:2612.32063v1）附录 L 表 14（7B 规模 10 款模型在 Atypical-GUI-Bench 全部 1,000 条真实非典型视觉偏移样本上的 Top-1 点落框定位准确率 %）与正文表 5（3B 规模对照副轨）。注意表中各 7B 模型预训练/微调数据规模不同，其中 Qwen2.5-VL-7B-Finetuned、GUI-Actor-7B 与 IntentLoc-GUI-7B（GUI-Actor Data）共享完全一致的骨干与训练数据。",
+    "en": "Extracted verbatim from IntentLoc (arXiv:2612.32063v1) Appendix L Table 14 (10 7B models evaluated on all 1,000 manually curated in-the-wild atypical visual-shift GUI grounding examples, Top-1 point-in-bbox accuracy %) and main Table 5 (3B comparison on secondary track). Note training data scales vary across open 7B models, while Qwen2.5-VL-7B-Finetuned, GUI-Actor-7B, and IntentLoc-GUI-7B (GUI-Actor Data) share identical backbone and training data."
+  },
+  "tracks": [
+    {
+      "track_id": "table14-7b-overall-grounding-acc",
+      "primary": true,
+      "label": {
+        "zh": "附表 14 主轨 · 1,000 条非典型视觉偏移 GUI 定位准确率（7B 模型，%）",
+        "en": "Table 14 Primary · 1,000 Atypical Visual-Shift GUI Grounding Accuracy (7B Models, %)"
+      },
+      "task": "Top-1 point-in-bounding-box GUI localization across 1,000 real-world screenshots exhibiting 6 natural observation shifts (multi-panel, long screenshot, device mockup, multi-window, partial UI, photographed screen).",
+      "split": "Full Atypical-GUI-Bench (1,000 examples across 6 shift categories; Table 14)",
+      "protocol_version": "arXiv:2612.32063v1 · Appendix L Table 14 (7B scale, Top-1 point-in-bbox)",
+      "metric": {
+        "id": "grounding-accuracy",
+        "family": "localization-accuracy",
+        "label": "Overall Grounding Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 14：Atypical-GUI-Bench 全部 1,000 条人工策展非典型视觉偏移截图（Device mockup 233、Long screenshot 250、Multi-panel design 320、Multi-window 90、Partial UI 67、Photographed screen 40），报告 10 款 7B 模型的分类与总体点落框准确率（%）。",
+        "en": "Table 14: Full Atypical-GUI-Bench 1,000 manually curated real-world atypical screenshots (233 Device mockup, 250 Long screenshot, 320 Multi-panel design, 90 Multi-window, 67 Partial UI, 40 Photographed screen), reporting per-shift and overall Top-1 point-in-bbox accuracy (%) across 10 7B models."
+      },
+      "entries": [
+        {
+          "id": "agb-intentloc-gui-7b-plus",
+          "method": "Crosshair Attention (GUI-Actor + 0.25M)",
+          "model": "IntentLoc-GUI-7B",
+          "score": 69.3,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "conditions": "Mockup 70.0, Long 67.2, Multi-panel 66.6, Multi-win 74.4, Partial 73.1, Photo 82.5",
+          "model_id": "intentloc-gui-7b",
+          "method_name": "Crosshair Attention (GUI-Actor + 0.25M)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-intentloc-gui-7b-base",
+          "method": "Crosshair Attention (GUI-Actor Data)",
+          "model": "IntentLoc-GUI-7B",
+          "score": 66.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "conditions": "Mockup 65.2, Long 62.4, Multi-panel 67.8, Multi-win 71.1, Partial 76.1, Photo 72.5 (matched data)",
+          "model_id": "intentloc-gui-7b",
+          "method_name": "Crosshair Attention (GUI-Actor Data)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-ui-venus-ground-7b",
+          "method": "Direct / Base",
+          "model": "UI-Venus-Ground-7B",
+          "score": 61.7,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "ui-venus-ground-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-ui-ins-7b",
+          "method": "Direct / Base",
+          "model": "UI-Ins-7B",
+          "score": 61.6,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "ui-ins-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-gui-actor-7b",
+          "method": "Attention Action Head (GUI-Actor Data)",
+          "model": "GUI-Actor-7B",
+          "score": 58.2,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "gui-actor-7b",
+          "method_name": "Attention Action Head (GUI-Actor Data)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-jedi-7b",
+          "method": "Direct / Base",
+          "model": "JEDI-7B",
+          "score": 57.4,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "jedi-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-qwen2-5-vl-7b-ft",
+          "method": "Coordinate SFT (GUI-Actor Data)",
+          "model": "Qwen2.5-VL-7B",
+          "score": 55.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Coordinate SFT (GUI-Actor Data)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-ui-tars-1-5-7b",
+          "method": "Direct / Base",
+          "model": "UI-TARS-1.5-7B",
+          "score": 54.5,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "ui-tars-1-5-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-qwen2-5-vl-7b",
+          "method": "Direct / Base",
+          "model": "Qwen2.5-VL-7B",
+          "score": 47.8,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "qwen2-5-vl-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-gui-owl-7b",
+          "method": "Direct / Base",
+          "model": "GUI-Owl-7B",
+          "score": 43.9,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Appendix L Table 14 (Overall)",
+          "model_id": "gui-owl-7b",
+          "method_name": "Direct / Base",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table5-3b-overall-grounding-acc",
+      "primary": false,
+      "label": {
+        "zh": "表 5 副轨 · 3B 规模同数据对照定位准确率（%）",
+        "en": "Table 5 Secondary · 3B Matched-Data Grounding Accuracy (%)"
+      },
+      "task": "Matched-data 3B comparison across Qwen2.5-VL-3B-Finetuned, GUI-Actor-3B, and IntentLoc-GUI-3B on all 1,000 atypical GUI examples.",
+      "split": "Full Atypical-GUI-Bench (1,000 examples; 3B scale; Table 5)",
+      "protocol_version": "arXiv:2612.32063v1 · Table 5 (3B matched data)",
+      "metric": {
+        "id": "grounding-accuracy-3b",
+        "family": "localization-accuracy",
+        "label": "3B Grounding Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "agb-3b-intentloc-gui-3b",
+          "method": "Crosshair Attention (GUI-Actor Data)",
+          "model": "IntentLoc-GUI-3B",
+          "score": 56.1,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Table 5 (Overall)",
+          "model_id": "intentloc-gui-3b",
+          "method_name": "Crosshair Attention (GUI-Actor Data)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-3b-gui-actor-3b",
+          "method": "Attention Action Head (GUI-Actor Data)",
+          "model": "GUI-Actor-3B",
+          "score": 43.7,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Table 5 (Overall)",
+          "model_id": null,
+          "method_name": "Attention Action Head (GUI-Actor Data)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "agb-3b-qwen2-5-vl-3b-ft",
+          "method": "Coordinate SFT (GUI-Actor Data)",
+          "model": "Qwen2.5-VL-3B",
+          "score": 39.2,
+          "date": "2026-12-19",
+          "source": "https://arxiv.org/html/2612.32063v1",
+          "source_locator": "Table 5 (Overall)",
+          "model_id": null,
+          "method_name": "Coordinate SFT (GUI-Actor Data)",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

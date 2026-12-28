@@ -1,0 +1,350 @@
+{
+  "benchmark_id": "enterprisesaga",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 EnterpriseSaga 原文表 1 与表 2（966 题、12 系统 809,170 导出文件 / 1.213B 词元，GPT-6.1-sol 裁判）：主轨仅包含 7 套全语料检索与代理系统的 Combined Score (%)，金标证据参考（96.17%）不纳入主轨以免扭曲饱和度；辅轨分别记录 Recall@20 (%) 与 143 题综合（Synthesis）子集排名反转结果。",
+    "en": "Extracted from EnterpriseSaga Tables 1 and 2 (966 questions over 809,170 files / 1.213B tokens across 12 enterprise systems, GPT-6.1-sol judge): primary track records Combined Score (%) strictly across the 7 full-corpus systems (excluding the 96.17% gold-evidence oracle), with Recall@20 (%) and the 143-question Synthesis rank-reversal slice on separate non-primary tracks."
+  },
+  "tracks": [
+    {
+      "track_id": "table1-full-corpus-combined-score",
+      "primary": true,
+      "label": {
+        "zh": "表 1 主轨 · 全语料 966 题组合分 Combined Score (%)",
+        "en": "Table 1 Primary · Full-Corpus 966-Q Combined Score (%)"
+      },
+      "task": "Cross-system evidence retrieval and reasoning across 18 months of an evolving synthetic B2B SaaS company (12 enterprise systems, 809,170 files, 1.213B tokens).",
+      "split": "All 966 questions (580 Open + 386 Blind; 802 Multi-hop, 143 Synthesis, 21 Single-file; Table 1)",
+      "protocol_version": "arXiv:2612.25235v1 · Table 1 (GPT-6.1-sol medium judge; Combined Score = mean per-question Correctness x Subfact Completeness)",
+      "metric": {
+        "id": "combined-score",
+        "family": "quality",
+        "label": "Combined Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表1：EnterpriseSaga 全语料 966 道企业跨系统问答（580 Open + 386 Blind；802 多跳、143 综合、21 单文件；12 套企业系统共 809,170 导出文件、1.213B 词元），GPT-6.1-sol（medium 推理）作为统一裁判，报告 7 套检索与代理系统的正确率 Corr. (%)、子事实完整度 Comp. (%)、逐题乘积均值主指标 Combined Score (%) 与最终 20 文件证据召回率 Recall@20 (%)。",
+        "en": "Table 1: EnterpriseSaga full-corpus evaluation across 966 cross-system enterprise questions (580 Open + 386 Blind; 802 multi-hop, 143 synthesis, 21 single-file) over 809,170 exported files and 1.213B tokens spanning 12 enterprise systems, graded by GPT-6.1-sol (medium reasoning), reporting binary Correctness Corr. (%), subfact Completeness Comp. (%), mean per-question product Combined Score (%), and Recall@20 (%)."
+      },
+      "entries": [
+        {
+          "id": "es-bash-agent",
+          "method": "Bash Agent (GPT-5.6-terra) + GPT-6.1-sol reader",
+          "model": "GPT-5.6-terra",
+          "score": 45.85,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "conditions": "Corr 47.10%, Comp 58.19%, Recall@20 48.20%; Open 45.02%, Blind 47.09%; 1.322M input tokens / 499.7s median",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Bash Agent + GPT-6.1-sol reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-gpt-6-1-sol-agent",
+          "method": "GPT-6.1-sol end-to-end agent",
+          "model": "GPT-6.1 Sol",
+          "score": 43.6,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "conditions": "Corr 45.13%, Comp 54.57%, Recall@20 51.23%; Open 41.82%, Blind 46.29%; 92.8K input tokens / 331.5s median",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "end-to-end agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-hybrid-reranker",
+          "method": "Hybrid (BM25 + Qwen3-Emb-4B) + Qwen3-Reranker-4B + GPT-6.1-sol reader",
+          "model": "GPT-6.1 Sol",
+          "score": 37.28,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "conditions": "Corr 38.72%, Comp 52.06%, Recall@20 51.99%; Open 37.39%, Blind 37.10%; 29.3K input tokens / 13.6s median",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Hybrid (BM25 + Qwen3-Emb-4B) + Qwen3-Reranker-4B + reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-claude-sonnet-5-agent",
+          "method": "Claude Sonnet 5 end-to-end agent",
+          "model": "Claude Sonnet 5",
+          "score": 33.58,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "conditions": "Corr 35.40%, Comp 43.36%, Recall@20 46.74%; Open 32.09%, Blind 35.82%; 292.1K input tokens / 200.5s median",
+          "model_id": "claude-sonnet-5",
+          "method_name": "end-to-end agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-hybrid",
+          "method": "Hybrid RRF (BM25 + Qwen3-Embedding-4B) + GPT-6.1-sol reader",
+          "model": "GPT-6.1 Sol",
+          "score": 25.49,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "conditions": "Corr 26.50%, Comp 39.50%, Recall@20 41.76%; Open 26.52%, Blind 23.94%; 26.9K input tokens / 12.6s median",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Hybrid RRF (BM25 + Qwen3-Embedding-4B) + reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-bm25",
+          "method": "BM25 + GPT-6.1-sol reader",
+          "model": "GPT-6.1 Sol",
+          "score": 20.46,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "conditions": "Corr 21.53%, Comp 35.25%, Recall@20 40.49%; Open 21.91%, Blind 18.28%; 27.0K input tokens / 11.2s median",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "BM25 + reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-dense",
+          "method": "Dense (Qwen3-Embedding-4B) + GPT-6.1-sol reader",
+          "model": "GPT-6.1 Sol",
+          "score": 18.43,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "conditions": "Corr 19.36%, Comp 31.63%, Recall@20 27.74%; Open 17.96%, Blind 19.13%; 28.5K input tokens / 11.5s median",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Dense (Qwen3-Embedding-4B) + reader",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table1-recall-at-20",
+      "primary": false,
+      "label": {
+        "zh": "表 1 辅轨 · 最终 20 文件证据召回率 Recall@20 (%)",
+        "en": "Table 1 Secondary · Final-Selection Evidence Recall@20 (%)"
+      },
+      "task": "Largest recovered fraction of an annotated sufficient file set within up to 20 selected files.",
+      "split": "All 966 questions over 809,170 files (Table 1)",
+      "protocol_version": "arXiv:2612.25235v1 · Table 1 (Recall@20)",
+      "metric": {
+        "id": "recall-at-20",
+        "family": "recall",
+        "label": "Recall@20 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "es-r20-hybrid-reranker",
+          "method": "Hybrid + Qwen3-Reranker-4B",
+          "model": "Qwen3-Reranker-4B",
+          "score": 51.99,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Hybrid + Qwen3-Reranker-4B",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-r20-gpt-6-1-sol",
+          "method": "GPT-6.1-sol agent",
+          "model": "GPT-6.1 Sol",
+          "score": 51.23,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Agent baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-r20-bash-agent",
+          "method": "Bash Agent (GPT-5.6-terra)",
+          "model": "GPT-5.6-terra",
+          "score": 48.2,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Bash Agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-r20-claude-sonnet-5",
+          "method": "Claude Sonnet 5 agent",
+          "model": "Claude Sonnet 5",
+          "score": 46.74,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "model_id": "claude-sonnet-5",
+          "method_name": "Agent baseline",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-r20-hybrid",
+          "method": "Hybrid RRF (BM25 + Qwen3-Embedding-4B)",
+          "model": "Qwen3-Embedding-4B",
+          "score": 41.76,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Hybrid RRF (BM25 + Qwen3-Embedding-4B)",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-r20-bm25",
+          "method": "BM25",
+          "model": "BM25",
+          "score": 40.49,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "BM25",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-r20-dense",
+          "method": "Dense (Qwen3-Embedding-4B)",
+          "model": "Qwen3-Embedding-4B",
+          "score": 27.74,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 1",
+          "model_id": null,
+          "method_name": "Dense (Qwen3-Embedding-4B)",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "track_id": "table2-synthesis-combined-score",
+      "primary": false,
+      "label": {
+        "zh": "表 2 辅轨 · 143 道综合题子集 Combined Score (%)（系统排名反转）",
+        "en": "Table 2 Secondary · 143 Synthesis Questions Combined Score (%) (Rank Reversal)"
+      },
+      "task": "High-coverage enterprise synthesis across complementary artifacts showing retrieval+reranking overtaking end-to-end agents.",
+      "split": "143 Synthesis questions (Table 2)",
+      "protocol_version": "arXiv:2612.25235v1 · Table 2 (Synthesis subset)",
+      "metric": {
+        "id": "combined-score",
+        "family": "quality",
+        "label": "Combined Score (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "es-syn-bash",
+          "method": "Bash Agent + GPT-6.1-sol reader",
+          "model": "GPT-5.6-terra",
+          "score": 46.57,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-5-6-terra",
+          "method_name": "Bash Agent + GPT-6.1-sol reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-syn-rerank",
+          "method": "Hybrid + Qwen3-Reranker-4B + reader",
+          "model": "GPT-6.1 Sol",
+          "score": 43.97,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Hybrid + Qwen3-Reranker-4B + reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-syn-hybrid",
+          "method": "Hybrid RRF + reader",
+          "model": "GPT-6.1 Sol",
+          "score": 43.32,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Hybrid RRF + reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-syn-dense",
+          "method": "Dense (Qwen3-Embedding-4B) + reader",
+          "model": "GPT-6.1 Sol",
+          "score": 37.96,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "Dense (Qwen3-Embedding-4B) + reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-syn-sol",
+          "method": "End-to-end search agent",
+          "model": "GPT-6.1 Sol",
+          "score": 29.55,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "End-to-end search agent",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-syn-bm25",
+          "method": "BM25 + reader",
+          "model": "GPT-6.1 Sol",
+          "score": 22.67,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 2",
+          "model_id": "gpt-6-1-sol",
+          "method_name": "BM25 + reader",
+          "source_kind": "official-leaderboard"
+        },
+        {
+          "id": "es-syn-claude",
+          "method": "End-to-end search agent",
+          "model": "Claude Sonnet 5",
+          "score": 22.5,
+          "date": "2026-10-20",
+          "source": "https://arxiv.org/html/2612.25235v1",
+          "source_locator": "Table 2",
+          "model_id": "claude-sonnet-5",
+          "method_name": "End-to-end search agent",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    }
+  ]
+}

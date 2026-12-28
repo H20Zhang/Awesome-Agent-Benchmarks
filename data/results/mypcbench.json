@@ -1,14 +1,14 @@
 {
   "benchmark_id": "mypcbench",
-  "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
-  "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-24",
-  "extraction_source": "note-evidence",
+  "tracking_status": "live",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "biweekly",
+  "next_sota_check_at": "2027-01-11",
+  "extraction_source": "official-leaderboard-and-paper",
   "comparability_notes": {
-    "zh": "逐字提取自 MyPCBench 论文表 2（184 项任务，computer+bash 双工具表面，100 轮上限）。主轨道记录严格完全通过率 Perfect（%），表 5 纯 GUI（cua-only）消融单列次轨道。",
-    "en": "Extracted verbatim from MyPCBench Table 2 (184 tasks, computer+bash surface, 100-turn cap). Primary track records strict Perfect rate (%); Table 5 cua-only ablation is kept on a separate secondary track."
+    "zh": "主轨记录 MyPCBench 全部 184 题、100 轮上限、computer+bash 官方标准评测的严格完全通过率 Perfect（%），保留原文 2026-06-15 表 2 基线并增补官方排行榜 2026-07-15 修复 Gemini 429 裁判配额错误后的重评与新增模型（Claude Opus 4.6 升至 58.2%，GPT-5.6-sol/luna 均 55.4%）；表 5 纯 GUI 消融与官方榜单单列的 200 步自报提交（Navigator n2 82.6%、Claude Opus 4.8 62.0%、Qwen-CUA 58.7%）分别置于独立副轨。",
+    "en": "Primary track records strict Perfect rate (%) on the canonical 184-task, 100-turn computer+bash protocol, retaining original 2026-06-15 Table 2 baselines while appending the 2026-07-15 official quota-repair rescore and additions from mypcbench.com (Claude Opus 4.6 58.2%, GPT-5.6-sol/luna 55.4%). Table 5 GUI-only ablations and 200-step self-reported submissions (Navigator n2 82.6%, Claude Opus 4.8 62.0%, Qwen-CUA 58.7%) are isolated on separate secondary tracks."
   },
   "tracks": [
     {
@@ -42,6 +42,19 @@
       },
       "entries": [
         {
+          "id": "claude-opus-4-6-cua-bash-rescore-2026-07-15",
+          "method": "CUA + Bash (2026-07-15 rescore)",
+          "model": "Claude Opus 4.6",
+          "score": 58.2,
+          "date": "2026-07-15",
+          "source": "https://mypcbench.com",
+          "source_locator": "leaderboard.json (2026-07-15 quota-repair rescore, 107/184, 100 steps)",
+          "conditions": "107/184 perfect, rubric 85.1, 100-step Computer+bash canonical rescore after Gemini 429 judge repair",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-6",
+          "method_name": "CUA + Bash (2026-07-15 rescore)"
+        },
+        {
           "id": "claude-opus-4-6-cua-bash",
           "method": "CUA + Bash",
           "model": "Claude Opus 4.6",
@@ -49,9 +62,61 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-opus-4-6",
           "method_name": "CUA + Bash"
+        },
+        {
+          "id": "gpt-5-6-sol-cua-bash-2026-07-15",
+          "method": "CUA + Bash (xhigh)",
+          "model": "GPT-5.6-sol",
+          "score": 55.4,
+          "date": "2026-07-15",
+          "source": "https://mypcbench.com",
+          "source_locator": "leaderboard.json (2026-07-15 canonical, 102/184, 100 steps)",
+          "conditions": "102/184 perfect, rubric 85.3, reasoning.effort=xhigh, 100-step Computer+bash",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-sol",
+          "method_name": "CUA + Bash (xhigh)"
+        },
+        {
+          "id": "gpt-5-6-luna-cua-bash-2026-07-15",
+          "method": "CUA + Bash (xhigh)",
+          "model": "GPT-5.6-luna",
+          "score": 55.4,
+          "date": "2026-07-15",
+          "source": "https://mypcbench.com",
+          "source_locator": "leaderboard.json (2026-07-15 canonical, 102/184, 100 steps)",
+          "conditions": "102/184 perfect, rubric 83.2, reasoning.effort=xhigh, 100-step Computer+bash",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-6-luna",
+          "method_name": "CUA + Bash (xhigh)"
+        },
+        {
+          "id": "claude-sonnet-4-6-cua-bash-rescore-2026-07-15",
+          "method": "CUA + Bash (2026-07-15 rescore)",
+          "model": "Claude Sonnet 4.6",
+          "score": 50.5,
+          "date": "2026-07-15",
+          "source": "https://mypcbench.com",
+          "source_locator": "leaderboard.json (2026-07-15 quota-repair rescore, 93/184, 100 steps)",
+          "conditions": "93/184 perfect, rubric 78.5, 100-step Computer+bash canonical rescore",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-sonnet-4-6",
+          "method_name": "CUA + Bash (2026-07-15 rescore)"
+        },
+        {
+          "id": "gpt-5-5-cua-bash-rescore-2026-07-15",
+          "method": "CUA + Bash (2026-07-15 rescore)",
+          "model": "GPT-5.5",
+          "score": 45.1,
+          "date": "2026-07-15",
+          "source": "https://mypcbench.com",
+          "source_locator": "leaderboard.json (2026-07-15 quota-repair rescore, 83/184, 100 steps)",
+          "conditions": "83/184 perfect, rubric 83.6, 100-step Computer+bash canonical rescore",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-5",
+          "method_name": "CUA + Bash (2026-07-15 rescore)"
         },
         {
           "id": "claude-sonnet-4-6-cua-bash",
@@ -61,7 +126,7 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "claude-sonnet-4-6",
           "method_name": "CUA + Bash"
         },
@@ -73,9 +138,22 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-5",
           "method_name": "CUA + Bash"
+        },
+        {
+          "id": "gpt-5-4-mini-cua-bash-rescore-2026-07-15",
+          "method": "CUA + Bash (2026-07-15 rescore)",
+          "model": "GPT-5.4 mini",
+          "score": 23.9,
+          "date": "2026-07-15",
+          "source": "https://mypcbench.com",
+          "source_locator": "leaderboard.json (2026-07-15 quota-repair rescore, 44/184, 100 steps)",
+          "conditions": "44/184 perfect, rubric 53.5, 100-step Computer+bash canonical rescore",
+          "source_kind": "official-leaderboard",
+          "model_id": "gpt-5-4-mini",
+          "method_name": "CUA + Bash (2026-07-15 rescore)"
         },
         {
           "id": "gpt-5-4-mini-cua-bash",
@@ -85,7 +163,7 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-4-mini",
           "method_name": "CUA + Bash"
         },
@@ -97,9 +175,22 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": null,
           "method_name": "CUA + Bash"
+        },
+        {
+          "id": "qwen-3-5-9b-cua-bash-rescore-2026-07-15",
+          "method": "CUA + Bash (2026-07-15 rescore)",
+          "model": "Qwen 3.5 9B",
+          "score": 6.5,
+          "date": "2026-07-15",
+          "source": "https://mypcbench.com",
+          "source_locator": "leaderboard.json (2026-07-15 quota-repair rescore, 12/184, 100 steps)",
+          "conditions": "12/184 perfect, rubric 24.1, 100-step Computer+bash canonical rescore",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen3-5-9b",
+          "method_name": "CUA + Bash (2026-07-15 rescore)"
         },
         {
           "id": "qwen-3-5-9b-cua-bash",
@@ -109,7 +200,7 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 2",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "qwen3-5-9b",
           "method_name": "CUA + Bash"
         }
@@ -153,7 +244,7 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 5 (cua-only)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-5",
           "method_name": "CUA-only"
         },
@@ -165,7 +256,7 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 5 (cua-only)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "gpt-5-4-mini",
           "method_name": "CUA-only"
         },
@@ -177,7 +268,7 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 5 (cua-only)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": null,
           "method_name": "CUA-only"
         },
@@ -189,9 +280,89 @@
           "date": "2026-06-15",
           "source": "https://arxiv.org/html/2606.16748v1",
           "source_locator": "Table 5 (cua-only)",
-          "source_kind": "benchmark-paper",
+          "source_kind": "official-leaderboard",
           "model_id": "qwen3-5-9b",
           "method_name": "CUA-only"
+        }
+      ]
+    },
+    {
+      "track_id": "official-leaderboard-200step-self-reported",
+      "primary": false,
+      "label": {
+        "zh": "官方榜单副轨（200 步上限 · 厂商自报）· 完全通过率 Perfect（%）",
+        "en": "Official Leaderboard Secondary (200-Step Self-Reported) · Perfect Rate (%)"
+      },
+      "task": "Self-reported 200-step submissions listed on the official MyPCBench leaderboard (Computer+bash or Computer-only interfaces).",
+      "split": "Full test set (184 tasks, 200 turns, self-reported)",
+      "protocol_version": "mypcbench.com leaderboard.json (200-step self-reported submissions)",
+      "metric": {
+        "id": "perfect-rate-200step",
+        "family": "task-success",
+        "label": "Perfect Task Rate (%, 200 steps)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "官方榜单标注为 self_reported=true 且步数上限翻倍至 200 步（Navigator n2 为 Computer+bash，其余三项来自 Qwen-CUA 报告且为 Computer-only），不可与主轨 100 步标准评测直接混排。",
+        "en": "Marked self_reported=true on the official leaderboard with 200-step cap (double the canonical 100-step budget; Navigator n2 uses Computer+bash while Qwen-CUA report entries use Computer-only); kept strictly separate from the 100-step primary track."
+      },
+      "entries": [
+        {
+          "id": "mp-200s-navigator-n2",
+          "method": "Computer + bash (200 steps, self-reported)",
+          "model": "Navigator n2",
+          "score": 82.6,
+          "date": "2026-08-26",
+          "source": "https://yutori.com/blog/introducing-n2",
+          "source_locator": "mypcbench.com leaderboard.json (152/184, rubric 96.16, 200 steps)",
+          "conditions": "152/184 perfect, rubric 96.16, avg 109.2 steps, 200-step cap, self-reported",
+          "source_kind": "official-leaderboard",
+          "model_id": "yutori-navigator-n2",
+          "method_name": "Computer + bash (200 steps, self-reported)"
+        },
+        {
+          "id": "mp-200s-claude-opus-4-8",
+          "method": "Computer only (200 steps, Qwen-CUA report)",
+          "model": "Claude Opus 4.8",
+          "score": 62.0,
+          "date": "2026-08-02",
+          "source": "https://github.com/xlang-ai/Qwen-CUA/blob/main/paper/Qwen-CUA.pdf",
+          "source_locator": "mypcbench.com leaderboard.json (114/184, rubric 88.8, 200 steps)",
+          "conditions": "114/184 perfect, rubric 88.8, Computer-only, 200-step cap, self-reported",
+          "source_kind": "official-leaderboard",
+          "model_id": "claude-opus-4-8",
+          "method_name": "Computer only (200 steps, Qwen-CUA report)"
+        },
+        {
+          "id": "mp-200s-qwen-cua",
+          "method": "Computer only (200 steps, self-reported)",
+          "model": "Qwen-CUA",
+          "score": 58.7,
+          "date": "2026-08-02",
+          "source": "https://github.com/xlang-ai/Qwen-CUA/blob/main/paper/Qwen-CUA.pdf",
+          "source_locator": "mypcbench.com leaderboard.json (108/184, rubric 84.3, 200 steps)",
+          "conditions": "108/184 perfect, rubric 84.3, Computer-only, 200-step cap, self-reported",
+          "source_kind": "official-leaderboard",
+          "model_id": "qwen-cua",
+          "method_name": "Computer only (200 steps, self-reported)"
+        },
+        {
+          "id": "mp-200s-qwen-3-7",
+          "method": "Computer only (200 steps, self-reported)",
+          "model": "Qwen-3.7",
+          "score": 51.6,
+          "date": "2026-08-02",
+          "source": "https://github.com/xlang-ai/Qwen-CUA/blob/main/paper/Qwen-CUA.pdf",
+          "source_locator": "mypcbench.com leaderboard.json (95/184, rubric 81.5, 200 steps)",
+          "conditions": "95/184 perfect, rubric 81.5, Computer-only, 200-step cap, self-reported",
+          "source_kind": "official-leaderboard",
+          "model_id": null,
+          "method_name": "Computer only (200 steps, self-reported)"
         }
       ]
     }

@@ -18,7 +18,7 @@
 | **Core Focus** | Foundational cross-platform GUI visual grounding benchmark spanning 600+ screenshots and 1,200+ instructions across Mobile (iOS/Android), Desktop (macOS/Windows), and Web, decomposing text vs. icon/widget localization. |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Mobile GUI control` · `Visual grounding and element localization` · `Web and live search` · `Multimodal and GUI` · `Answer quality` · `Execution success` · `Deterministic metric` |
 | **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2401.10935) · [💻 Code](https://github.com/njucckevin/SeeClick) · [📦 Data](https://huggingface.co/datasets/rootsautomation/ScreenSpot) · [📊 Results JSON](../data/results/screenspot.json) · [📚 Citations: 831](https://www.semanticscholar.org/paper/f9b39a6a7e40986b46f7796f3a805d70d7e3931a) |
-| **Related Benchmarks** | [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [DuplexGUI](duplexgui.en.md) · [OS-Omni](os-omni.en.md) · [ClickWise](clickwise.en.md) |
+| **Related Benchmarks** | [ScreenSpot-Efficiency](screenspot-efficiency.en.md) · [Atypical-GUI-Bench](atypical-gui-bench.en.md) · [DuplexGUI](duplexgui.en.md) · [OS-Omni](os-omni.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
 <!-- BENCHMARK-SCORES:START -->
@@ -28,7 +28,7 @@
   <img alt="ScreenSpot primary-track score comparison chart (Average Grounding Accuracy (%))" src="../assets/charts/screenspot-light.svg" width="100%" />
 </picture>
 
-<sub>Average Grounding Accuracy (%) · 6 recorded entries · 4 backbone models · Best recorded: 53.4% (Direct · SeeClick-9.6B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/screenspot.json)</sub>
+<sub>Average Grounding Accuracy (%) · 20 recorded entries · 18 backbone models · Best recorded: 89.4% (UGround-V1 (72B) / UGround-V1-72B) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/screenspot.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

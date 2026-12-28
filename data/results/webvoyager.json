@@ -1,14 +1,14 @@
 {
   "benchmark_id": "webvoyager",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-26",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "primary-paper",
   "comparability_notes": {
-    "zh": "主轨道锁定 ACL 2024 原文表 1 全量 643 题人工专家评测轨道；GPT-4V 完整轨迹自动评测（3 次均值）独立置于次级轨道。因商业自报分数常私自删减 50–90 题且更换裁判，未混入未标准化数字。",
-    "en": "Primary track pins ACL 2024 Table 1 expert human evaluation over all 643 live tasks; GPT-4V full-trajectory auto-evaluation (3-run mean) is kept on a separate secondary track. Unstandardized pruned vendor self-reports are deliberately excluded."
+    "zh": "主轨道锁定全部 15 个公网网站 643 题人工专家评测轨道，除 ACL 2024 原文表 1 基线外，增补独立论文 Agent-E（arXiv:2407.13032，5 位人工评审员全量 15 站评测、因实时网页日期过期将静态日期顺延 8 个月，达 73.1%）；GPT-4V 完整轨迹自动评测（3 次均值）独立置于次级轨道。商业删题子集与换裁判自报分数仍不混入。",
+    "en": "Primary track pins full 15-site, 643-task human-evaluated completion, retaining ACL 2024 Table 1 baselines and appending independent paper Agent-E (arXiv:2407.13032; 5 human evaluators across all 15 websites with +8-month date shift on expired static-date tasks, reaching 73.1%). GPT-4V full-trajectory auto-eval remains on a separate secondary track, and pruned vendor subsets / swapped-judge reports remain excluded."
   },
   "tracks": [
     {
@@ -41,6 +41,19 @@
         "en": "Matched 643-task human-judged comparison; do not mix with GPT-4V auto-eval or pruned post-2024 subsets."
       },
       "entries": [
+        {
+          "id": "agente-gpt-4-turbo-human",
+          "method": "Agent-E (Hierarchical DOM Distillation)",
+          "model": "GPT-4-Turbo",
+          "score": 73.1,
+          "date": "2024-07-17",
+          "source": "https://arxiv.org/html/2407.13032",
+          "source_locator": "Section 3.2 & Table 3 (Overall, 15 sites, 5 human evaluators)",
+          "conditions": "Text-only hierarchical planner + DOM distillation across all 15 WebVoyager sites (643 tasks divided across 5 human evaluators; expired static dates shifted +8 months in July 2024)",
+          "source_kind": "method-paper",
+          "model_id": "gpt-4-turbo",
+          "method_name": "Agent-E (Hierarchical DOM Distillation)"
+        },
         {
           "id": "webvoyager-gpt-4v-human",
           "method": "WebVoyager (Multimodal SoM)",

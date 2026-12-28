@@ -1,10 +1,10 @@
 {
   "benchmark_id": "memeye",
   "tracking_status": "verified-snapshot",
-  "verified_at": "2026-12-03",
-  "sota_checked_at": "2026-12-03",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-28",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "本结构化记录逐字提取自经原文核验的评测笔记证据表，保留各轨道的原始口径、分母与实验条件；不构成跨协议排行榜或当前 SOTA 声明。",
@@ -613,6 +613,400 @@
           "source_locator": "Table 1",
           "model_id": "gpt-4-1-mini",
           "method_name": "SRAG",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "mgtm-2026-12-gemini25flashlite-mcq-em",
+      "primary": false,
+      "label": {
+        "zh": "2026-12 MGTM 第三方复现 · 选择题 EM（Gemini 2.5 Flash-Lite）",
+        "en": "2026-12 MGTM Third-Party Evaluation · MCQ EM (Gemini 2.5 Flash-Lite)"
+      },
+      "task": "Visual-centric multi-turn agent memory evaluated on MemEye MCQ exact match (4 option rotations) using Gemini 2.5 Flash-Lite.",
+      "split": "Full MemEye non-concat tasks (4 option rotations; Table 4 of arXiv:2612.14626v1)",
+      "protocol_version": "mgtm-2612.14626v1-gemini-2-5-flash-lite-gpt-5-2-judge",
+      "metric": {
+        "id": "mcq-em",
+        "family": "accuracy",
+        "label": "MCQ EM",
+        "unit": "EM",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "提取自 MGTM（arXiv:2612.14626v1）表 4 与附录 G：采用 Gemini 2.5 Flash-Lite 视觉读写与回答、GPT-5.2 开放题裁判、4 种选项轮换平均；因回答骨干不同，不可与原论文 GPT-5.4-mini 主轨混排。",
+        "en": "Extracted from MGTM (arXiv:2612.14626v1) Table 4 & Appendix G: Gemini 2.5 Flash-Lite vision/memory/answering, GPT-5.2 open-answer judge, averaged across 4 option rotations; separate backbone from primary GPT-5.4-mini track."
+      },
+      "entries": [
+        {
+          "id": "mgtm-fc-v",
+          "method": "Full Context (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.5782,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; full context; Gemini 2.5 Flash-Lite; Open Judge 0.3862, BLEU-1 0.1905",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Full Context (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-srag-v",
+          "method": "Semantic RAG (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.5467,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; Semantic RAG; Gemini 2.5 Flash-Lite; Open Judge 0.3901, BLEU-1 0.2074",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Semantic RAG (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-mgtm",
+          "method": "MGTM",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.5202,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; 3-run mean (EM ±0.0000, BLEU-1 0.2800 ±0.0099, Judge 0.4533 ±0.0039); Gemini 2.5 Flash-Lite reader/writer/answerer, Qwen3-Rerank K=100, GPT-5.2 judge; Open Judge 0.4533, BLEU-1 0.2800",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MGTM",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-fc-t",
+          "method": "Full Context (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.5105,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; full context; Gemini 2.5 Flash-Lite; Open Judge 0.3647, BLEU-1 0.1982",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Full Context (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-srag-t",
+          "method": "Semantic RAG (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.4588,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; Semantic RAG; Gemini 2.5 Flash-Lite; Open Judge 0.2808, BLEU-1 0.1669",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Semantic RAG (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-amem-t",
+          "method": "A-MEM (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.453,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; A-MEM; Gemini 2.5 Flash-Lite; Open Judge 0.2540, BLEU-1 0.1311",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "A-MEM (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-reflexion-t",
+          "method": "Reflexion (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.4351,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; Reflexion; Gemini 2.5 Flash-Lite; Open Judge 0.2847, BLEU-1 0.1549",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Reflexion (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-mma-v",
+          "method": "MMA (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.4255,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; MMA; Gemini 2.5 Flash-Lite; Open Judge 0.3030, BLEU-1 0.2062",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MMA (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-memoryos-t",
+          "method": "MemoryOS (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.3252,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; MemoryOS; Gemini 2.5 Flash-Lite; Open Judge 0.1474, BLEU-1 0.1183",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MemoryOS (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-genagent-t",
+          "method": "Generative Agents (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.2523,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; Generative Agents; Gemini 2.5 Flash-Lite; Open Judge 0.1689, BLEU-1 0.0835",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Generative Agents (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-m2a-v",
+          "method": "M2A (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.1802,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; M2A; Gemini 2.5 Flash-Lite; Open Judge 0.0527, BLEU-1 0.0350",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "M2A (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-simplemem-v",
+          "method": "SimpleMem (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.1617,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; SimpleMem; Gemini 2.5 Flash-Lite; Open Judge 0.2039, BLEU-1 0.1041",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "SimpleMem (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-simplemem-t",
+          "method": "SimpleMem (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.1212,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; SimpleMem; Gemini 2.5 Flash-Lite; Open Judge 0.2233, BLEU-1 0.1008",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "SimpleMem (T)",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "mgtm-2026-12-gemini25flashlite-open-judge",
+      "primary": false,
+      "label": {
+        "zh": "2026-12 MGTM 第三方复现 · 开放题评判分（Gemini 2.5 Flash-Lite / GPT-5.2 裁判）",
+        "en": "2026-12 MGTM Third-Party Evaluation · Open Judge (Gemini 2.5 Flash-Lite / GPT-5.2 Judge)"
+      },
+      "task": "Visual-centric multi-turn agent memory evaluated on MemEye open-ended answers with GPT-5.2 judge using Gemini 2.5 Flash-Lite.",
+      "split": "Full MemEye open tasks (Table 4 of arXiv:2612.14626v1)",
+      "protocol_version": "mgtm-2612.14626v1-gemini-2-5-flash-lite-gpt-5-2-judge",
+      "metric": {
+        "id": "open-judge-01",
+        "family": "other",
+        "label": "open Judge (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "提取自 MGTM（arXiv:2612.14626v1）表 4 与附录 G：MGTM 为三次回答与评判均值，取得全部 13 项基线中最高开放题评判分（0.4533）与 BLEU-1（0.2800）。",
+        "en": "Extracted from MGTM (arXiv:2612.14626v1) Table 4 & Appendix G: MGTM (3-run mean) leads all 13 evaluated methods on open-ended GPT-5.2 Judge (0.4533) and BLEU-1 (0.2800)."
+      },
+      "entries": [
+        {
+          "id": "mgtm-mgtm-judge",
+          "method": "MGTM",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.4533,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; 3-run mean (EM ±0.0000, BLEU-1 0.2800 ±0.0099, Judge 0.4533 ±0.0039); Gemini 2.5 Flash-Lite reader/writer/answerer, Qwen3-Rerank K=100, GPT-5.2 judge; MCQ EM 0.5202, BLEU-1 0.2800",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MGTM",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-srag-v-judge",
+          "method": "Semantic RAG (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.3901,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; Semantic RAG; Gemini 2.5 Flash-Lite; MCQ EM 0.5467, BLEU-1 0.2074",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Semantic RAG (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-fc-v-judge",
+          "method": "Full Context (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.3862,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; full context; Gemini 2.5 Flash-Lite; MCQ EM 0.5782, BLEU-1 0.1905",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Full Context (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-fc-t-judge",
+          "method": "Full Context (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.3647,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; full context; Gemini 2.5 Flash-Lite; MCQ EM 0.5105, BLEU-1 0.1982",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Full Context (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-mma-v-judge",
+          "method": "MMA (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.303,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; MMA; Gemini 2.5 Flash-Lite; MCQ EM 0.4255, BLEU-1 0.2062",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MMA (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-reflexion-t-judge",
+          "method": "Reflexion (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.2847,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; Reflexion; Gemini 2.5 Flash-Lite; MCQ EM 0.4351, BLEU-1 0.1549",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Reflexion (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-srag-t-judge",
+          "method": "Semantic RAG (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.2808,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; Semantic RAG; Gemini 2.5 Flash-Lite; MCQ EM 0.4588, BLEU-1 0.1669",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Semantic RAG (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-amem-t-judge",
+          "method": "A-MEM (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.254,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; A-MEM; Gemini 2.5 Flash-Lite; MCQ EM 0.4530, BLEU-1 0.1311",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "A-MEM (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-simplemem-t-judge",
+          "method": "SimpleMem (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.2233,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; SimpleMem; Gemini 2.5 Flash-Lite; MCQ EM 0.1212, BLEU-1 0.1008",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "SimpleMem (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-simplemem-v-judge",
+          "method": "SimpleMem (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.2039,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; SimpleMem; Gemini 2.5 Flash-Lite; MCQ EM 0.1617, BLEU-1 0.1041",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "SimpleMem (V)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-genagent-t-judge",
+          "method": "Generative Agents (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.1689,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; Generative Agents; Gemini 2.5 Flash-Lite; MCQ EM 0.2523, BLEU-1 0.0835",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "Generative Agents (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-memoryos-t-judge",
+          "method": "MemoryOS (T)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.1474,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Text memory; MemoryOS; Gemini 2.5 Flash-Lite; MCQ EM 0.3252, BLEU-1 0.1183",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "MemoryOS (T)",
+          "source_kind": "method-paper"
+        },
+        {
+          "id": "mgtm-m2a-v-judge",
+          "method": "M2A (V)",
+          "model": "Gemini 2.5 Flash-Lite",
+          "score": 0.0527,
+          "date": "2026-12-09",
+          "source": "https://arxiv.org/html/2612.14626v1",
+          "source_locator": "Table 4; Appendix G",
+          "conditions": "Visual memory; M2A; Gemini 2.5 Flash-Lite; MCQ EM 0.1802, BLEU-1 0.0350",
+          "model_id": "gemini-2-5-flash-lite",
+          "method_name": "M2A (V)",
           "source_kind": "method-paper"
         }
       ]

@@ -1,10 +1,10 @@
 {
   "benchmark_id": "wideswe",
   "tracking_status": "paper-snapshot",
-  "verified_at": "2026-12-05",
-  "sota_checked_at": "2026-12-05",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
   "sota_check_cadence": "monthly",
-  "next_sota_check_at": "2026-12-26",
+  "next_sota_check_at": "2027-01-27",
   "extraction_source": "note-evidence",
   "comparability_notes": {
     "zh": "提取自 WideSWE 原文表 1（arXiv:2609.33382v1，120 项跨仓库任务、253 个目标仓库）。主轨道记录严格全目标仓库通过的 Overall Case Success (%)，辅助轨道记录单仓库粒度 Overall Repo Success (%)。",

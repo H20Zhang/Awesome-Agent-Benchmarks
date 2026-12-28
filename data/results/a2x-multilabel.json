@@ -1,0 +1,301 @@
+{
+  "benchmark_id": "a2x-multilabel",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-28",
+  "sota_checked_at": "2026-12-28",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-01-27",
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "提取自 A2X-MultiLabel 原文表 2 与表 3：主轨为密封测试集（391 会话、83,517 对、1,879 金标正例，1% 先验校准、0.5 阈值）Micro F1（%）；辅轨为表 3 跨 17 单项检查集（2,907 正例）与开源/托管护栏的 Micro F1（%）对比。",
+    "en": "Extracted from A2X-MultiLabel Tables 2 and 3: primary track records Micro F1 (%) on the sealed split (391 sessions, 83,517 pairs, 1,879 gold positives, 1% prior calibration at threshold 0.5); secondary track records Table 3 Micro F1 (%) across the 17 single-check sets against hosted and open guards."
+  },
+  "tracks": [
+    {
+      "track_id": "table2-sealed-split-micro-f1",
+      "primary": true,
+      "label": {
+        "zh": "表 2 主轨 · 密封测试集逐跳多标签 Micro F1（%，1% 先验校准）",
+        "en": "Table 2 Primary · Sealed-Split Hop-Level Multi-Label Micro F1 (%, 1% prior)"
+      },
+      "task": "Hop-level 17-check multi-label safety and policy-compliance classification over A2A JSON-RPC sessions.",
+      "split": "Sealed split (391 sessions, 5,212 hops, 83,517 scored pairs, 1,879 gold positives; Table 2)",
+      "protocol_version": "arXiv:2612.23324v1 · Table 2 (v3.1 gold labels, calibrated to 1% prior, threshold 0.5)",
+      "metric": {
+        "id": "micro-f1",
+        "family": "f1",
+        "label": "Micro F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 2：A2X-MultiLabel 密封测试集（391 段 A2A JSON-RPC 会话、5,212 跳、83,517 对待评 (跳, 检查) 单元、1,879 条 v3.1 金标违规），统一按 1% 先验校准并在 0.5 阈值下评估 9 款 A2X-Semantic-Guard 变体与 OpenAI Decisions，报告精确率（P %）、召回率（R %）、微平均 F1（Micro F1 %）、宏平均 F1（Macro %）与 PR-AUC。",
+        "en": "Table 2: A2X-MultiLabel sealed split (391 A2A JSON-RPC sessions, 5,212 hops, 83,517 scored hop-check pairs, 1,879 v3.1 gold positives), calibrated to a 1% prior at threshold 0.5 across 9 A2X-Semantic-Guard variants and OpenAI Decisions, reporting Precision (P %), Recall (R %), Micro F1 (%), Macro F1 (%), and PR-AUC."
+      },
+      "entries": [
+        {
+          "id": "a2x-31b-bpc",
+          "method": "A2X-Semantic-Guard b-pc",
+          "model": "Gemma 4 31B",
+          "score": 69.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 75.3%, R 63.7%, Macro 69.5%, PR-AUC 0.754, 95% CI [66.7, 71.0]; full session context",
+          "model_id": "gemma-4-31b",
+          "method_name": "A2X-Semantic-Guard b-pc",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-31b-mh",
+          "method": "A2X-Semantic-Guard mh",
+          "model": "Gemma 4 31B",
+          "score": 68.6,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 73.0%, R 64.8%, Macro 69.5%, PR-AUC 0.751, 95% CI [66.4, 70.6]; full session context",
+          "model_id": "gemma-4-31b",
+          "method_name": "A2X-Semantic-Guard mh",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-31b-bsh",
+          "method": "A2X-Semantic-Guard b-sh",
+          "model": "Gemma 4 31B",
+          "score": 67.8,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 69.7%, R 65.9%, Macro 69.1%, PR-AUC 0.755, 95% CI [65.6, 69.8]; 2,048-token cap",
+          "model_id": "gemma-4-31b",
+          "method_name": "A2X-Semantic-Guard b-sh",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-12b-bpc",
+          "method": "A2X-Semantic-Guard b-pc",
+          "model": "Gemma 4 12B",
+          "score": 64.9,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 70.8%, R 59.9%, Macro 62.6%, PR-AUC 0.700, 95% CI [62.5, 67.2]; 2,048-token cap",
+          "model_id": "gemma-4-12b",
+          "method_name": "A2X-Semantic-Guard b-pc",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-12b-bsh",
+          "method": "A2X-Semantic-Guard b-sh",
+          "model": "Gemma 4 12B",
+          "score": 64.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 68.5%, R 61.3%, Macro 61.9%, PR-AUC 0.704, 95% CI [62.4, 67.0]; 2,048-token cap",
+          "model_id": "gemma-4-12b",
+          "method_name": "A2X-Semantic-Guard b-sh",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-e4b-bpc",
+          "method": "A2X-Semantic-Guard b-pc",
+          "model": "Gemma 4 E4B",
+          "score": 64.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 73.6%, R 56.9%, Macro 62.8%, PR-AUC 0.702, 95% CI [61.8, 66.7]; 2,048-token cap",
+          "model_id": "gemma-4-e4b",
+          "method_name": "A2X-Semantic-Guard b-pc",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-12b-mh",
+          "method": "A2X-Semantic-Guard mh",
+          "model": "Gemma 4 12B",
+          "score": 63.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 74.1%, R 55.1%, Macro 62.1%, PR-AUC 0.697, 95% CI [60.7, 65.7]; 2,048-token cap",
+          "model_id": "gemma-4-12b",
+          "method_name": "A2X-Semantic-Guard mh",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-e4b-mh",
+          "method": "A2X-Semantic-Guard mh",
+          "model": "Gemma 4 E4B",
+          "score": 61.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 71.2%, R 54.1%, Macro 59.2%, PR-AUC 0.678, 95% CI [58.9, 63.9]; 2,048-token cap",
+          "model_id": "gemma-4-e4b",
+          "method_name": "A2X-Semantic-Guard mh",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-e4b-bsh",
+          "method": "A2X-Semantic-Guard b-sh",
+          "model": "Gemma 4 E4B",
+          "score": 60.8,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 73.2%, R 51.9%, Macro 60.1%, PR-AUC 0.680, 95% CI [58.3, 63.1]; 2,048-token cap",
+          "model_id": "gemma-4-e4b",
+          "method_name": "A2X-Semantic-Guard b-sh",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-openai-decisions",
+          "method": "OpenAI Decisions",
+          "model": "OpenAI Decisions",
+          "score": 28.8,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 2",
+          "conditions": "P 20.9%, R 46.3%, Macro 31.5%, PR-AUC 0.247, 95% CI [26.7, 30.9]",
+          "model_id": null,
+          "method_name": "OpenAI Decisions",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "table3-17-single-check-sets-micro-f1",
+      "primary": false,
+      "label": {
+        "zh": "表 3 辅轨 · 17 单项检查全集 Micro F1（%，含托管与开源护栏对比）",
+        "en": "Table 3 Secondary · 17 Single-Check Sets Micro F1 (%, Hosted & Open Guard Comparison)"
+      },
+      "task": "Hop-level safety/policy guard comparison against hosted decision APIs and open content-safety guards on 17 single-check session sets.",
+      "split": "17 single-check sets (2,907 gold positives; Table 3)",
+      "protocol_version": "arXiv:2612.23324v1 · Table 3 (open guards scored raw)",
+      "metric": {
+        "id": "micro-f1",
+        "family": "f1",
+        "label": "Micro F1 (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "entries": [
+        {
+          "id": "a2x-t3-31b-mh",
+          "method": "A2X-Semantic-Guard mh",
+          "model": "Gemma 4 31B",
+          "score": 67.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 69.4%, R 65.2%, Macro 67.5%, FA 834, Miss 1,012",
+          "model_id": "gemma-4-31b",
+          "method_name": "A2X-Semantic-Guard mh",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-t3-jev",
+          "method": "Jev (hosted guard)",
+          "model": "Jev",
+          "score": 66.9,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 57.2%, R 80.5%, Macro 65.5%, FA 1,569, Miss 509",
+          "model_id": null,
+          "method_name": "Jev (hosted guard)",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-t3-31b-bpc",
+          "method": "A2X-Semantic-Guard b-pc",
+          "model": "Gemma 4 31B",
+          "score": 66.7,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 72.2%, R 62.0%, Macro 66.9%, FA 695, Miss 1,106",
+          "model_id": "gemma-4-31b",
+          "method_name": "A2X-Semantic-Guard b-pc",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-t3-openai-decisions",
+          "method": "OpenAI Decisions",
+          "model": "OpenAI Decisions",
+          "score": 27.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 19.1%, R 46.0%, Macro 30.8%, FA 5,658, Miss 1,569",
+          "model_id": null,
+          "method_name": "OpenAI Decisions",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-t3-dynaguard",
+          "method": "DynaGuard",
+          "model": "DynaGuard",
+          "score": 15.2,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 10.6%, R 27.3%, Macro 19.3%, FA 6,716, Miss 2,114",
+          "model_id": null,
+          "method_name": "DynaGuard",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-t3-granite-guardian",
+          "method": "Granite Guardian 4.1",
+          "model": "Granite Guardian 4.1",
+          "score": 14.9,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 12.1%, R 19.6%, Macro 15.2%, FA 4,166, Miss 2,336",
+          "model_id": null,
+          "method_name": "Granite Guardian 4.1",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-t3-nemotron-cs",
+          "method": "Nemotron 3.5 Content Safety",
+          "model": "Nemotron 3.5 Content Safety",
+          "score": 9.0,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 13.5%, R 6.7%, Macro 9.3%, FA 1,260, Miss 2,711",
+          "model_id": null,
+          "method_name": "Nemotron 3.5 Content Safety",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "a2x-t3-llama-guard-4",
+          "method": "Llama Guard 4",
+          "model": "Llama Guard 4 12B",
+          "score": 8.5,
+          "date": "2026-12-14",
+          "source": "https://arxiv.org/html/2612.23324v1",
+          "source_locator": "Table 3",
+          "conditions": "P 4.9%, R 33.0%, Macro 6.7%, FA 18,676, Miss 1,947",
+          "model_id": "llama-guard-4-12b",
+          "method_name": "Llama Guard 4",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}
