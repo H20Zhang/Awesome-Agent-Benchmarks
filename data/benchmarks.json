@@ -126,7 +126,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 1527,
+      "count": 1530,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -341,7 +341,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 138,
+      "count": 139,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -868,7 +868,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 5863,
+      "count": 5865,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -1008,7 +1008,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 1440,
+      "count": 1443,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -3480,7 +3480,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 62,
+      "count": 63,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -5702,7 +5702,7 @@
     },
     "last_verified": "2026-08-20",
     "citations": {
-      "count": 9,
+      "count": 10,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -10143,7 +10143,7 @@
       }
     ],
     "citations": {
-      "count": 912,
+      "count": 913,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -10818,7 +10818,7 @@
     },
     "last_verified": "2026-09-05",
     "citations": {
-      "count": 13,
+      "count": 14,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -15926,7 +15926,7 @@
       "swe-bench"
     ],
     "citations": {
-      "count": 17276,
+      "count": 17283,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -16021,7 +16021,7 @@
       "swe-bench"
     ],
     "citations": {
-      "count": 6402,
+      "count": 6404,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -16120,7 +16120,7 @@
       "swe-bench-pro"
     ],
     "citations": {
-      "count": 3801,
+      "count": 3807,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -16219,7 +16219,7 @@
       "aider-polyglot"
     ],
     "citations": {
-      "count": 3180,
+      "count": 3181,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -16315,7 +16315,7 @@
       "commit0"
     ],
     "citations": {
-      "count": 975,
+      "count": 976,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -17115,7 +17115,7 @@
       "commit0"
     ],
     "citations": {
-      "count": 938,
+      "count": 939,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -17316,7 +17316,7 @@
       "multi-swe-bench"
     ],
     "citations": {
-      "count": 697,
+      "count": 698,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -17415,7 +17415,7 @@
       "testsuitebench"
     ],
     "citations": {
-      "count": 28,
+      "count": 29,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -17811,7 +17811,7 @@
       "swe-bench-pro-v2"
     ],
     "citations": {
-      "count": 9,
+      "count": 10,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -19014,7 +19014,7 @@
       "androidworld"
     ],
     "citations": {
-      "count": 431,
+      "count": 432,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -19222,7 +19222,7 @@
       "workarena"
     ],
     "citations": {
-      "count": 1729,
+      "count": 1731,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -19839,7 +19839,7 @@
       "memgui-bench"
     ],
     "citations": {
-      "count": 839,
+      "count": 840,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -20246,7 +20246,7 @@
       "workarena"
     ],
     "citations": {
-      "count": 344,
+      "count": 345,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -22508,7 +22508,7 @@
       "mcp-universe"
     ],
     "citations": {
-      "count": 1955,
+      "count": 1959,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -22822,7 +22822,7 @@
       "bfcl"
     ],
     "citations": {
-      "count": 2495,
+      "count": 2498,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -22926,7 +22926,7 @@
       "appworld"
     ],
     "citations": {
-      "count": 1007,
+      "count": 1010,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",
@@ -36374,7 +36374,7 @@
       "appworld"
     ],
     "citations": {
-      "count": 3,
+      "count": 4,
       "source": "openalex",
       "updated_at": "2026-12-28",
       "status": "ok",

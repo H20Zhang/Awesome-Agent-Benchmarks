@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-07-09†` |
 | **Core Focus** | Evaluates tool-using data-science agents on executable causal tasks across all three Pearl rungs, including identification, counterfactuals, uncertainty, and warranted abstention. |
 | **Evaluation Facets** | `Statistics and causality` · `Business semantics and delivery` · `Documents and corpora` · `Databases and tables` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.08093) · [💻 Code](https://github.com/andleb/causalds) · [📚 Citations: 9](https://openalex.org/W7167894926) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2607.08093) · [💻 Code](https://github.com/andleb/causalds) · [📚 Citations: 10](https://openalex.org/W7167894926) |
 | **Related Benchmarks** | [StatABench](statabench.en.md) · [DeltaML-Bench](deltaml-bench.en.md) · [DSGym](dsgym.en.md) · [FDABench2](fdabench2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
