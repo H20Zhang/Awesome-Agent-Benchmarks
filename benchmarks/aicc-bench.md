@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-18` |
 | **核心考察** | 全双工流式语音 RAG 基准（1,092 通双声道英文通话、4.81 小时、1,910 题，覆盖 97.9 万 Web 与 2.5 万软件 Docs 段落），联合评测历史条件检索触发、证据送达与 5 秒/10 秒/Cut/Full 及时口语准确率（Web 5 秒最高 35.9%、Docs 仅 14.0%）。 |
 | **评测维度** | `迭代式搜索` · `实时与变化语料` · `多模态检索` · `可靠性与鲁棒性` · `对话与长期历史` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `检索质量` · `效率与成本` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.30293v1) · [📦 数据](https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls) · [🌐 项目](https://sunggukcha.github.io/aicc-bench/) · [📊 结构化结果 JSON](../data/results/aicc-bench.json) · [📚 引用 0](https://openalex.org/W7253787053) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.30293v1) · [📦 数据](https://huggingface.co/datasets/sungguk/aicc-bench) · [🌐 项目](https://sunggukcha.github.io/aicc-bench/) · [📊 结构化结果 JSON](../data/results/aicc-bench.json) · [📚 引用 0](https://openalex.org/W7253787053) |
 | **相关评测** | [MERRIN](merrin.md) · [EvidenceAgentBench](evidenceagentbench.md) · [StreamDR](streamdr.md) · [InSite-Bench](insite-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -34,9 +34,9 @@
 <!-- EVIDENCE:reading:START -->
 ## 阅读范围
 
-已阅读原文全部 7 节正文（含通话语料统计表 1、保留集 Fixed 调度 BM25 主结果表 3、行为诊断表 4、检索后信息流失分析第 6.1 节、时间截止曲线图 1、Fixed vs Wait 配对调度表 11 及第 7 节结论与 AI 披露声明），并核验官方项目页与 HuggingFace Synthetic-Stereo-Calls 数据集在线可访问；未独立复现实验。
+已阅读原文全部 7 节正文（含通话语料统计表 1、保留集 Fixed 调度 BM25 主结果表 3、行为诊断表 4、检索后信息流失分析第 6.1 节、时间截止曲线图 1、Fixed vs Wait 配对调度表 11 及第 7 节结论与 AI 披露声明），并核验官方项目页与 Hugging Face 上的 AICC Bench 数据集在线可访问；未独立复现实验。
 
-[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls)
+[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/sungguk/aicc-bench)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
@@ -85,4 +85,4 @@ AICC Bench 将 RAG 评测从静态文本推进至 20 ms 帧级全双工语音交
 - **未覆盖缺口与下一步**：当前评测仅在 BM25 主索引（表 11 仅对级联补充稠密检索）与本地开源系统上运行，尚未纳入闭源商用全双工语音 API、自适应真人/仿真交互来电者、多语种声学噪声与打断礼仪/自然度人工评测；下一步控制应在相同 20 ms 双声道框架下引入自适应对话来电者、真实电话声学退化及跨稠密/混合检索器与商用实时语音代理的受控对比。
 <!-- EVIDENCE:limitations:END -->
 
-[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls)
+[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/sungguk/aicc-bench)

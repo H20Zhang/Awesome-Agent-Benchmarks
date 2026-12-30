@@ -37830,7 +37830,7 @@
     "artifacts": {
       "paper": "https://arxiv.org/abs/2612.30293v1",
       "project": "https://sunggukcha.github.io/aicc-bench/",
-      "data": "https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls"
+      "data": "https://huggingface.co/datasets/sungguk/aicc-bench"
     },
     "last_verified": "2026-12-28",
     "published_at": "2026-12-18T08:29:32Z",
