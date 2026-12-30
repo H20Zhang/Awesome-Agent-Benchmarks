@@ -9,7 +9,7 @@
 > [!NOTE]
 > **Comparability rules:** Each cell shows the **highest recorded score using that backbone model family** on the benchmark's primary comparable track and native metric (`↓` marks lower-is-better). `—` means not yet recorded (never zero). Click any method or model label to verify the primary source paper or official board; scores are never averaged across incompatible protocols.
 
-**382** benchmarks with model-family scores × **8** model families · **455** individual models · Discovery scan **2026-12-28**
+**383** benchmarks with model-family scores × **8** model families · **456** individual models · Discovery scan **2026-12-28**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/model-matrix-en-dark.svg" />
@@ -17,7 +17,7 @@
   <img alt="Agent Benchmark Radar model family by flagship benchmark SOTA heatmap" src="../assets/model-matrix-en-light.svg" width="100%" />
 </picture>
 
-[🟣 Agent Memory (75)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (59)](#matrix-rag) · [🟠 Data Agents (71)](#matrix-data) · [🔵 Coding & SWE Agents (60)](#matrix-coding) · [🩷 Computer-Use & GUI Agents (55)](#matrix-gui) · [🟡 Tool-Use & Enterprise Workflows (62)](#matrix-tool) · [Individual Model Coverage (Top 35)](#model-leaderboard)
+[🟣 Agent Memory (75)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (59)](#matrix-rag) · [🟠 Data Agents (71)](#matrix-data) · [🔵 Coding & SWE Agents (60)](#matrix-coding) · [🩷 Computer-Use & GUI Agents (56)](#matrix-gui) · [🟡 Tool-Use & Enterprise Workflows (62)](#matrix-tool) · [Individual Model Coverage (Top 35)](#model-leaderboard)
 
 <a id="matrix-memory"></a>
 ## 🟣 Agent Memory · 75
@@ -317,7 +317,7 @@
 [Back to top](#top)
 
 <a id="matrix-gui"></a>
-## 🩷 Computer-Use & GUI Agents · 55
+## 🩷 Computer-Use & GUI Agents · 56
 
 | Benchmark (Metric) | GPT-5/5.5 | Claude 4/5 | Gemini 3 | o3/o4-mini | DeepSeek | Qwen | GPT-4o/4.1 | Gemini 2.5 | Best Recorded |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -365,6 +365,7 @@
 | [**ScreenSpot-Pro**](../benchmarks/screenspot-pro.en.md)<br><sub>Overall Grounding Accuracy…</sub> | — | — | — | — | — | **71.73%**<br><sub>[GAMA-27B-LoRA (lu…](https://gui-agent.github.io/grounding-leaderboard/)</sub> | **0.8%**<br><sub>[Direct (Single-pa…](https://arxiv.org/html/2504.07981)</sub> | — | **78.81%**<br><sub>[Direct (Singl…](https://gui-agent.github.io/grounding-leaderboard/)</sub> |
 | [**AndroidControl**](../benchmarks/androidcontrol.en.md)<br><sub>High-Level Step Accuracy (%)</sub> | — | — | — | — | — | — | **42.1%**<br><sub>[M3A (Zero-shot)](https://arxiv.org/html/2406.03679)</sub> | **41.8%**<br><sub>[Few-shot FS-5](https://arxiv.org/html/2406.03679)</sub> | **71.5%**<br><sub>[LoRA LT-all-r…](https://arxiv.org/html/2406.03679)</sub> |
 | [**ScreenSpot**](../benchmarks/screenspot.en.md)<br><sub>Average Grounding Accuracy…</sub> | — | — | — | — | — | **5.2%**<br><sub>[Direct](https://arxiv.org/html/2401.10935)</sub> | **18.3%**<br><sub>[Direct](https://arxiv.org/html/2410.05243)</sub> | — | **89.4%**<br><sub>[UGround-V1 (7…](https://arxiv.org/html/2410.05243)</sub> |
+| [**TickCUA Boards**](../benchmarks/tickcua-boards.en.md)<br><sub>Timely Both (%)</sub> | — | — | — | — | — | **98.86%**<br><sub>[Four-epoch LoRA](https://arxiv.org/html/2612.44286v1)</sub> | — | — | **98.86%**<br><sub>[Four-epoch Lo…](https://arxiv.org/html/2612.44286v1)</sub> |
 | [**Atypical-GUI-Bench**](../benchmarks/atypical-gui-bench.en.md)<br><sub>Overall Grounding Accuracy…</sub> | — | — | — | — | — | **55.8%**<br><sub>[Coordinate SFT (G…](https://arxiv.org/html/2612.32063v1)</sub> | — | — | **69.3%**<br><sub>[Crosshair Att…](https://arxiv.org/html/2612.32063v1)</sub> |
 | [**DuplexGUI**](../benchmarks/duplexgui.en.md)<br><sub>Update Joint Execution Succ…</sub> | — | — | — | — | — | **51.11%**<br><sub>[Framework-based d…](https://arxiv.org/html/2612.26760v1)</sub> | — | — | **54.27%**<br><sub>[Framework-bas…](https://arxiv.org/html/2612.26760v1)</sub> |
 | [**ScreenSpot-Efficiency**](../benchmarks/screenspot-efficiency.en.md)<br><sub>H-GATE (0-100)</sub> | — | — | — | — | — | **43**<br><sub>[Qwen3.5-397B-A17B](https://arxiv.org/html/2611.41659v1)</sub> | — | — | **43**<br><sub>[Qwen3.5-397B-A17B](https://arxiv.org/html/2611.41659v1)</sub> |
@@ -452,7 +453,7 @@
 <a id="model-leaderboard"></a>
 ## Individual Backbone Model Coverage (Top 35 Models)
 
-Ranked by number of benchmarks with recorded evaluation entries (top 35 of 455 distinct models):
+Ranked by number of benchmarks with recorded evaluation entries (top 35 of 456 distinct models):
 
 | Model | Family | Weights | Benchmarks | Evaluated Benchmarks |
 |---|---|---|---:|---|

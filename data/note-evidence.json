@@ -46540,6 +46540,94 @@
           "kind": "limitations"
         }
       ]
+    },
+    "tickcua-boards": {
+      "status": "primary-protocol-reviewed",
+      "reviewed_at": "2026-12-30",
+      "status_text": {
+        "zh": "核对了第 3–7 节、附录 A、数据卡及公开的评测流程。这里记录论文报告的结果，未重新训练模型或独立重跑试验。",
+        "en": "I checked the protocol, results and limitations in Sections 3–7 and Appendix A against the public dataset and evaluation instructions. The numbers come from the paper. I did not retrain the models or rerun the experiments for this entry."
+      },
+      "evidence_mode": "quantitative",
+      "note_sha256": {
+        "en": "c18174cd46d5c683e37b4b6b9b91f14b6b928f21bb7f4ba54f0c560f52f4b022",
+        "zh": "e682dd1a0991028c70423d1b85136dc33d9c0a2d3cbf8e8d1c57d743ced6ff5c"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.44286v1",
+          "version": "arXiv:2612.44286v1",
+          "kind": "paper-full-text",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/sungguk/TickCUA-Boards",
+          "version": "TickCUA Boards (2026-12-30)",
+          "kind": "official-protocol",
+          "coverage": [
+            "method",
+            "experimental_setup"
+          ]
+        },
+        {
+          "url": "https://huggingface.co/sungguk/TickCUA-0.2M",
+          "version": "TickCUA-0.2M (2026-12-30)",
+          "kind": "official-protocol",
+          "coverage": [
+            "experimental_setup",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "result-1",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/html/2612.44286v1",
+          "source_locator": "Section 5.3 and Appendix A, Table 7",
+          "row_ids": [
+            "TickCUA",
+            "Qwen3-VL-2B (LoRA)"
+          ],
+          "conditions": {
+            "zh": "表 7 的 512 个新列表，每个列表 4 对试验，3 次拟合共 6,144 对。以 10 Hz 播放，两次首次动作都必须在按钮激活后 600 毫秒内选对已启用的行。",
+            "en": "Table 7, 512 fresh lists, four pairs per list and three fits for 6,144 pairs. At 10 Hz, both first actions must select the correct enabled row within 600 ms of activation."
+          },
+          "metric_labels": {
+            "zh": [
+              "及时成功对数",
+              "总对数",
+              "Both (%)"
+            ],
+            "en": [
+              "Timely pairs",
+              "Total pairs",
+              "Both (%)"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ]
     }
   }
 }

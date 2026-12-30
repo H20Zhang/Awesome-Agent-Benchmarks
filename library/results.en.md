@@ -4,12 +4,13 @@
 [Back to main README](../README.md#result-snapshots) · [中文](results.md) · [Last 6m Timeline](timeline.en.md) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Evaluation recipes](evaluation-recipes.en.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md)
 
 > [!NOTE]
-> 430 benchmarks carry structured results. SOTA inspection is saturation-aware: saturated (≥80%) benchmarks default to paused (with iconic live boards on a 90-day quarterly override), while frontier and climbing benchmarks refresh on staggered 14–30 day schedules.
+> 431 benchmarks carry structured results. SOTA inspection is saturation-aware: saturated (≥80%) benchmarks default to paused (with iconic live boards on a 90-day quarterly override), while frontier and climbing benchmarks refresh on staggered 14–30 day schedules.
 
-**Paper snapshot**: 323 · **Source snapshot**: 31 · **Leaderboard snapshot**: 76 &nbsp;|&nbsp; **SOTA Schedule:** Biweekly (14d) `87` · Monthly (30d) `252` · Quarterly (90d) `24` · Paused (sat.) `67`
+**Paper snapshot**: 324 · **Source snapshot**: 31 · **Leaderboard snapshot**: 76 &nbsp;|&nbsp; **SOTA Schedule:** Biweekly (14d) `87` · Monthly (30d) `252` · Quarterly (90d) `24` · Paused (sat.) `68`
 
 | Benchmark | Source type | Tracks | Last Checked | Cadence | Next Check | Raw record |
 |---|---|---:|---|---|---|---|
+| [TickCUA Boards](../benchmarks/tickcua-boards.en.md) <!-- benchmark-id:tickcua-boards --> | Paper snapshot | 1 | 2026-12-30 | Paused (sat.) | — | [JSON](../data/results/tickcua-boards.json) |
 | [Auth2State](../benchmarks/auth2state.en.md) <!-- benchmark-id:auth2state --> | Paper snapshot | 4 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/auth2state.json) |
 | [EvolvingResearch Benchmark](../benchmarks/evolvingresearch.en.md) <!-- benchmark-id:evolvingresearch --> | Paper snapshot | 3 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/evolvingresearch.json) |
 | [ALET](../benchmarks/alet.en.md) <!-- benchmark-id:alet --> | Paper snapshot | 2 | 2026-12-28 | Paused (sat.) | — | [JSON](../data/results/alet.json) |

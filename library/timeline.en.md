@@ -1,32 +1,33 @@
 <a id="top"></a>
-# All Benchmarks by Release Time (433)
+# All Benchmarks by Release Time (434)
 
 [Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Awesome-Agent-Benchmarks/) · [简体中文](timeline.md)
 
 **Browse** · [Frontier](../views/frontier.md) · **Timeline** · [Most tested](../views/most-tested.md) · [Executable](../library/by-facet.en.md#open-executable-ready)<br>
 **Analyze** · [Models](../matrix/model-x-benchmark.md) · [Methods](../matrix/method-adoption.md) · [Research gaps](../docs/opportunities.en.md#open-opportunities)
 
-[Last 6 Months (279)](#recent-6m) · [2026-12](#month-2026-12) · [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [Earlier Archive (154)](#earlier-archive) · [2026](#year-2026) · [2025](#year-2025) · [2024](#year-2024) · [2023](#year-2023) · [2022 & Earlier](#year-legacy)
+[Last 6 Months (280)](#recent-6m) · [2026-12](#month-2026-12) · [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [Earlier Archive (154)](#earlier-archive) · [2026](#year-2026) · [2025](#year-2025) · [2024](#year-2024) · [2023](#year-2023) · [2022 & Earlier](#year-legacy)
 
 > [!NOTE]
 > **Legend:** 🔵 `<50%` Frontier · 🟡 `50–80%` Active Climb · 🔴 `≥80%` Near-Saturated · ⚪ Unbounded/Protocol · 🆕 Last 6m · 🛡️ Lower-is-better (bar tracks solved/defended progress) · **†** Unverified historical date · `—` Unknown/N/A, never `0`. Dates link to sources; month-only boundary records are included by interval overlap.
 
 <a id="recent-6m"></a>
-## Last Six Months (2026-06-28 — 2026-12-28) · 279
+## Last Six Months (2026-06-28 — 2026-12-28) · 280
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/latest-radar-en-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/latest-radar-en-light.svg" />
-  <img alt="Last six months release radar (2026-06-28 — 2026-12-28, 279 records)" src="../assets/latest-radar-en-light.svg" width="100%" />
+  <img alt="Last six months release radar (2026-06-28 — 2026-12-28, 280 records)" src="../assets/latest-radar-en-light.svg" width="100%" />
 </picture>
 
 <!-- TABLE-FIRST:RECENT:START -->
 
 <a id="month-2026-12"></a>
-### 2026-12 · 133 records
+### 2026-12 · 134 records
 
 | Benchmark & Summary | Release & Eval | Artifacts & Cites | Tested | Recorded Best (Model / Method) | Saturation |
 |---|---|---|---|---|---|
+| [**TickCUA Boards**](../benchmarks/tickcua-boards.en.md) <!-- benchmark-id:tickcua-boards --> 🆕<br><sub>🩷 GUI · An agent watches a job list and must select the right row within 600 ms of activation in two trials with reversed alerts and identical final screens.</sub> | [2026-12-28](https://arxiv.org/abs/2612.44286v1)<br><sub>🔭 Deterministic</sub> | [📄](https://arxiv.org/abs/2612.44286v1) [💻](https://huggingface.co/sungguk/TickCUA-0.2M) [📦](https://huggingface.co/datasets/sungguk/TickCUA-Boards) [🌐](https://sunggukcha.github.io/tickcua/) [📊](../assets/charts/tickcua-boards-light.svg)<br><sub>📚 —</sub> | 2 entries<br><sub>2 models</sub> | **98.86%**<br><sub>[Four-epoch LoRA · Qwen3-VL-2B](https://arxiv.org/html/2612.44286v1) · Timely Both (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓▓` **99%** |
 | [**Auth2State**](../benchmarks/auth2state.en.md) <!-- benchmark-id:auth2state --> 🆕<br><sub>🟣 Memory · Personalized dynamic memory-authorization benchmark auditing 60 personas, 491 facts, and 72 lifecycle events across write decisions, real Mem0/LangMem store states, and downstream answers, revealing a 37-57 point privacy drop under default ingestion.</sub> | [2026-12-24](https://arxiv.org/abs/2612.40465v1)<br><sub>🔭 Deterministic</sub> | [📄](https://arxiv.org/abs/2612.40465v1) [💻](https://anonymous.4open.science/r/auth2state-anon-75E8/) [📊](../assets/charts/auth2state-light.svg)<br><sub>📚 [0](https://openalex.org/W7254366415)</sub> | 19 entries<br><sub>9 models</sub> | **37.1%**<br><sub>[Mem0 2.2.1 (Path… · DeepSeek-V4-Pro](https://arxiv.org/html/2612.40465v1) · Privacy Compliance (%)</sub> | 🔵 `▓▓▓▓░░░░░░` **37%** |
 | [**EvolvingResearch Benchmark**](../benchmarks/evolvingresearch.en.md) <!-- benchmark-id:evolvingresearch --> 🆕<br><sub>🟢 Retrieval · Multi-turn deep research benchmark (150 tasks, 543 human-reviewed turns across Deepening, Withdrawal, Direction Switching, and Mixed scenarios) scoring continuing satisfaction (Q), newly applicable satisfaction (U), and scope compliance (P) under evolving requirement graphs.</sub> | [2026-12-24](https://arxiv.org/abs/2612.41016v1)<br><sub>🔭 LLM Judge</sub> | [📄](https://arxiv.org/abs/2612.41016v1) [💻](https://github.com/zjukg/EvolvingResearch) [📊](../assets/charts/evolvingresearch-light.svg)<br><sub>📚 [0](https://openalex.org/W7254494035)</sub> | 15 entries<br><sub>5 models</sub> | **78.46 pts**<br><sub>[ReAct Deep Resear… · Kimi-K3](https://arxiv.org/html/2612.41016v1) · Overall (0–100)</sub> | 🟡 `▓▓▓▓▓▓▓▓░░` **78%** |
 | [**ALET**](../benchmarks/alet.en.md) <!-- benchmark-id:alet --> 🆕<br><sub>🟡 Tool · Multi-turn Turkish conversational function-calling benchmark and TFCL leaderboard spanning 100 native Turkish dialogues across 11 domains (298 action decisions excluding 192 trivial post-result stops), 28 evaluated configurations (13,720 predictions), and conversation-cluster bootstrap + Holm significance auditing.</sub> | [2026-12-23](https://arxiv.org/abs/2612.39880v1)<br><sub>🔭 Deterministic</sub> | [📄](https://arxiv.org/abs/2612.39880v1) [📦](https://huggingface.co/datasets/canbingol/turkish-conversational-tool-call) [📊](../assets/charts/alet-light.svg)<br><sub>📚 [0](https://openalex.org/W7254366670)</sub> | 23 entries<br><sub>15 models</sub> | **90.94%**<br><sub>[Reasoning On · BF… · Gemma 4 26B A4B](https://arxiv.org/html/2612.39880v1) · Decision Accuracy (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **91%** |

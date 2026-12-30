@@ -4,12 +4,13 @@
 [返回主入口](../README.zh-CN.md#result-snapshots) · [English](results.en.md) · [近 6 月时间轴](timeline.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [评测组合](evaluation-recipes.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md)
 
 > [!NOTE]
-> 430 个基准已有结构化结果。SOTA 巡检按饱和度自动排期：已饱和（≥80%）基准默认暂停例行巡检（少数标志性活榜保持 90 天低频复查），前沿/攻坚基准按 14–30 天错峰核验。
+> 431 个基准已有结构化结果。SOTA 巡检按饱和度自动排期：已饱和（≥80%）基准默认暂停例行巡检（少数标志性活榜保持 90 天低频复查），前沿/攻坚基准按 14–30 天错峰核验。
 
-**论文快照**: 323 · **来源快照**: 31 · **榜单快照**: 76 &nbsp;|&nbsp; **SOTA 巡检：** 双周 (14d) `87` · 月度 (30d) `252` · 低频季检 (90d) `24` · 已饱和暂停 `67`
+**论文快照**: 324 · **来源快照**: 31 · **榜单快照**: 76 &nbsp;|&nbsp; **SOTA 巡检：** 双周 (14d) `87` · 月度 (30d) `252` · 低频季检 (90d) `24` · 已饱和暂停 `68`
 
 | Benchmark | 来源类型 | 轨道数 | 上次检查 | 巡检周期 | 下次检查 | 原始记录 |
 |---|---|---:|---|---|---|---|
+| [TickCUA Boards](../benchmarks/tickcua-boards.md) <!-- benchmark-id:tickcua-boards --> | 论文快照 | 1 | 2026-12-30 | 已饱和暂停 | — | [JSON](../data/results/tickcua-boards.json) |
 | [Auth2State](../benchmarks/auth2state.md) <!-- benchmark-id:auth2state --> | 论文快照 | 4 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/auth2state.json) |
 | [EvolvingResearch Benchmark](../benchmarks/evolvingresearch.md) <!-- benchmark-id:evolvingresearch --> | 论文快照 | 3 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/evolvingresearch.json) |
 | [ALET](../benchmarks/alet.md) <!-- benchmark-id:alet --> | 论文快照 | 2 | 2026-12-28 | 已饱和暂停 | — | [JSON](../data/results/alet.json) |

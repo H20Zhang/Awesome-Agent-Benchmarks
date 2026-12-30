@@ -2,17 +2,17 @@
   "schema_version": 4,
   "generated_from_scan": "2026-12-28",
   "totals": {
-    "benchmarks": 433,
-    "benchmarks_with_results": 430,
-    "benchmarks_with_charts": 426,
-    "total_tracks": 1189,
-    "total_entries": 8881,
-    "unique_models": 455,
-    "unique_methods": 1487,
+    "benchmarks": 434,
+    "benchmarks_with_results": 431,
+    "benchmarks_with_charts": 427,
+    "total_tracks": 1190,
+    "total_entries": 8883,
+    "unique_models": 456,
+    "unique_methods": 1489,
     "saturation_tiers": {
       "frontier": 122,
       "climbing": 217,
-      "saturated": 83,
+      "saturated": 84,
       "unbounded": 11
     },
     "saturation_by_area": {
@@ -43,7 +43,7 @@
       "computer-use": {
         "frontier": 16,
         "climbing": 31,
-        "saturated": 9,
+        "saturated": 10,
         "unbounded": 0
       },
       "tool-workflow": {
@@ -58,7 +58,7 @@
       "biweekly": 87,
       "monthly": 252,
       "quarterly": 24,
-      "paused": 67,
+      "paused": 68,
       "unscheduled": 3
     }
   },
@@ -121723,6 +121723,124 @@
           "source_kind": "benchmark-paper"
         }
       }
+    },
+    "tickcua-boards": {
+      "id": "tickcua-boards",
+      "name": "TickCUA Boards",
+      "area": "computer-use",
+      "released": "2026-12-28",
+      "evolution_role": "frontier",
+      "importance": 3,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2026-12-30",
+      "sota_checked_at": "2026-12-30",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
+      "primary_track": {
+        "track_id": "paper-fresh-512-timely-both",
+        "label": {
+          "zh": "表 7 · 512 个新列表 · 两种顺序均及时正确 (%)",
+          "en": "Table 7 · 512 fresh lists · Timely Both (%)"
+        },
+        "metric_label": "Timely Both (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "Fresh 512 lists, 2,048 pairs per fit, three fits",
+        "entries": [
+          {
+            "id": "tickcua-boards-qwen3-vl-2b",
+            "method_name": "Four-epoch LoRA",
+            "method": "Four-epoch LoRA",
+            "model_id": "qwen3-vl-2b",
+            "model_display": "Qwen3-VL-2B",
+            "model_family": "Qwen",
+            "matrix_group": "qwen",
+            "open_weights": true,
+            "score": 98.86,
+            "normalized_pct": 98.86,
+            "date": "2026-12-28",
+            "source": "https://arxiv.org/html/2612.44286v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "tickcua-boards-tickcua",
+            "method_name": "Visual key and command-conditioned memory",
+            "method": "Visual key and command-conditioned memory",
+            "model_id": "tickcua",
+            "model_display": "TickCUA",
+            "model_family": "TickCUA",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 97.51,
+            "normalized_pct": 97.51,
+            "date": "2026-12-28",
+            "source": "https://arxiv.org/html/2612.44286v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 2,
+      "unique_methods": 2,
+      "unique_models": 2,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": {
+        "score": 98.86,
+        "normalized_pct": 98.86,
+        "system": "Qwen3-VL-2B (LoRA)",
+        "metric": "Timely Both (%)",
+        "source": "https://arxiv.org/html/2612.44286v1"
+      },
+      "best_recorded": {
+        "score": 98.86,
+        "normalized_pct": 98.86,
+        "method_name": "Four-epoch LoRA",
+        "model_display": "Qwen3-VL-2B",
+        "model_id": "qwen3-vl-2b",
+        "source": "https://arxiv.org/html/2612.44286v1",
+        "date": "2026-12-28",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 98.86,
+      "saturation_tier": "saturated",
+      "sota_by_group": {
+        "qwen": {
+          "score": 98.86,
+          "normalized_pct": 98.86,
+          "method_name": "Four-epoch LoRA",
+          "model_display": "Qwen3-VL-2B",
+          "model_id": "qwen3-vl-2b",
+          "source": "https://arxiv.org/html/2612.44286v1",
+          "date": "2026-12-28",
+          "source_kind": "benchmark-paper"
+        }
+      },
+      "sota_by_model": {
+        "qwen3-vl-2b": {
+          "score": 98.86,
+          "normalized_pct": 98.86,
+          "method_name": "Four-epoch LoRA",
+          "source": "https://arxiv.org/html/2612.44286v1",
+          "date": "2026-12-28",
+          "source_kind": "benchmark-paper"
+        },
+        "tickcua": {
+          "score": 97.51,
+          "normalized_pct": 97.51,
+          "method_name": "Visual key and command-conditioned memory",
+          "source": "https://arxiv.org/html/2612.44286v1",
+          "date": "2026-12-28",
+          "source_kind": "benchmark-paper"
+        }
+      }
     }
   },
   "models": [
@@ -127212,6 +127330,18 @@
       ]
     },
     {
+      "id": "qwen3-vl-2b",
+      "display": "Qwen3-VL-2B",
+      "family": "Qwen",
+      "matrix_group": "qwen",
+      "open_weights": true,
+      "benchmark_count": 2,
+      "benchmarks": [
+        "macarena",
+        "tickcua-boards"
+      ]
+    },
+    {
       "id": "qwen3-8-omni-flash",
       "display": "Qwen3.8-Omni-Flash",
       "family": "Qwen",
@@ -128967,17 +129097,6 @@
       ]
     },
     {
-      "id": "qwen3-vl-2b",
-      "display": "Qwen3-VL-2B",
-      "family": "Qwen",
-      "matrix_group": "qwen",
-      "open_weights": true,
-      "benchmark_count": 1,
-      "benchmarks": [
-        "macarena"
-      ]
-    },
-    {
       "id": "qwen3-vl-32b",
       "display": "Qwen3-VL-32B",
       "family": "Qwen",
@@ -129294,6 +129413,17 @@
       "benchmark_count": 1,
       "benchmarks": [
         "toolbench"
+      ]
+    },
+    {
+      "id": "tickcua",
+      "display": "TickCUA",
+      "family": "TickCUA",
+      "matrix_group": "other",
+      "open_weights": false,
+      "benchmark_count": 1,
+      "benchmarks": [
+        "tickcua-boards"
       ]
     },
     {
@@ -146309,6 +146439,26 @@
       ]
     },
     {
+      "id": "four-epoch-lora",
+      "name": "Four-epoch LoRA",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "tickcua-boards",
+          "benchmark_name": "TickCUA Boards",
+          "area": "computer-use",
+          "score": 98.86,
+          "normalized_pct": 98.86,
+          "unit": "%",
+          "metric_label": "Timely Both (%)",
+          "model_display": "Qwen3-VL-2B",
+          "model_id": "qwen3-vl-2b",
+          "source": "https://arxiv.org/html/2612.44286v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
       "id": "framework-based-duplex",
       "name": "Framework-based duplex",
       "benchmark_count": 1,
@@ -163244,6 +163394,26 @@
           "model_display": "GPT-5.2",
           "model_id": "gpt-5-2",
           "source": "https://arxiv.org/html/2611.38462v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "visual-key-and-command-conditioned-memory",
+      "name": "Visual key and command-conditioned memory",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "tickcua-boards",
+          "benchmark_name": "TickCUA Boards",
+          "area": "computer-use",
+          "score": 97.51,
+          "normalized_pct": 97.51,
+          "unit": "%",
+          "metric_label": "Timely Both (%)",
+          "model_display": "TickCUA",
+          "model_id": "tickcua",
+          "source": "https://arxiv.org/html/2612.44286v1",
           "source_kind": "benchmark-paper"
         }
       ]

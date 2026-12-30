@@ -20,7 +20,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/landscape-zh-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/landscape-zh-light.svg" />
-  <img alt="Agent Benchmark Radar 三领域演进全景（433 个基准，覆盖奠基、过渡与前沿阶段）" src="../assets/landscape-zh-light.svg" width="100%" />
+  <img alt="Agent Benchmark Radar 三领域演进全景（434 个基准，覆盖奠基、过渡与前沿阶段）" src="../assets/landscape-zh-light.svg" width="100%" />
 </picture>
 
 <a id="frontier-shifts"></a>

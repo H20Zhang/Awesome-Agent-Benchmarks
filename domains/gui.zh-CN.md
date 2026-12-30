@@ -1,5 +1,5 @@
 <a id="top"></a>
-# 🩷 Computer-Use & GUI Agents · 完整饱和度榜单（56 项）
+# 🩷 Computer-Use & GUI Agents · 完整饱和度榜单（57 项）
 
 [首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](gui.md)
 
@@ -8,7 +8,7 @@
 
 **领域** · [记忆](memory.zh-CN.md) · [检索](rag.zh-CN.md) · [数据](data.zh-CN.md) · [编程](coding.zh-CN.md) · **界面** · [工具](tool.zh-CN.md)
 
-**56 个基准** · 🔵 16 前沿（<50%） · 🟡 31 攻坚（50–80%） · 🔴 9 近饱和（≥80%） · ⚪ 0 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-gui) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-gui) · [🏠 返回精简主页](../README.zh-CN.md#registry-gui)
+**57 个基准** · 🔵 16 前沿（<50%） · 🟡 31 攻坚（50–80%） · 🔴 10 近饱和（≥80%） · ⚪ 0 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-gui) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-gui) · [🏠 返回精简主页](../README.zh-CN.md#registry-gui)
 
 <!-- DOMAIN-FULL:AREA:computer-use:START -->
 
@@ -69,10 +69,11 @@
 | [**Mind2Web**](../benchmarks/mind2web.md) <!-- benchmark-id:mind2web --><br><sub>首个大规模真实世界通用网页智能体基准，覆盖 137 个真实网站与 31 个领域的 2,350 项多步任务，并确立了跨任务、跨网站与跨领域三层离线泛化评测体系。</sub> | [2023-06-09](https://arxiv.org/abs/2306.06070)<br><sub>🏛️ 确定性指标</sub> | [📄](https://arxiv.org/abs/2306.06070) [💻](https://github.com/OSU-NLP-Group/Mind2Web) [📦](https://huggingface.co/datasets/osunlp/Mind2Web) [🌐](https://osu-nlp-group.github.io/Mind2Web/) [📊](../assets/charts/mind2web-light.svg)<br><sub>📚 [1,826](https://www.semanticscholar.org/paper/58f8925a8b87054ad0635a6398a7fe24935b1604)</sub> | 16 条<br><sub>3 模型</sub> | **52%**<br><sub>[MindAct · Flan-T5-XL](https://arxiv.org/html/2306.06070) · Cross-Task Step SR (%)</sub> | 🟡 `▓▓▓▓▓░░░░░` **52%** |
 | [**MiniWoB++**](../benchmarks/miniwob-plus-plus.md) <!-- benchmark-id:miniwob-plus-plus --><br><sub>涵盖 100+ 合成 HTML/JS 微型网页任务与稀疏二元奖励的交互式浏览器基准，通过随机布局、同义词指令与多目标控件评测开创了程序化网页智能体评估范式。</sub> | [2018-02-24](https://arxiv.org/abs/1802.08802)<br><sub>📜 确定性指标</sub> | [📄](https://arxiv.org/abs/1802.08802) [💻](https://github.com/Farama-Foundation/miniwob-plusplus) [🌐](https://miniwob.farama.org/) [🏆](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) [📊](../assets/charts/miniwob-plus-plus-light.svg)<br><sub>📚 [432](https://openalex.org/W2786616516)</sub> | 13 条<br><sub>9 模型</sub> | **74.9%**<br><sub>[OrbyAgent · Claude 3.5 Sonn…](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · Success Rate (%)</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **75%** |
 
-### 🔴 近饱和（≥80%） · 9
+### 🔴 近饱和（≥80%） · 10
 
 | Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |
 |---|---|---|---|---|---|
+| [**TickCUA Boards**](../benchmarks/tickcua-boards.md) <!-- benchmark-id:tickcua-boards --> 🆕<br><sub>给出一条指令和一串任务列表画面，要求在告警顺序相反、最终画面相同的两次试验中，都于按钮激活后 600 毫秒内选对行。</sub> | [2026-12-28](https://arxiv.org/abs/2612.44286v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.44286v1) [💻](https://huggingface.co/sungguk/TickCUA-0.2M) [📦](https://huggingface.co/datasets/sungguk/TickCUA-Boards) [🌐](https://sunggukcha.github.io/tickcua/) [📊](../assets/charts/tickcua-boards-light.svg)<br><sub>📚 —</sub> | 2 条<br><sub>2 模型</sub> | **98.86%**<br><sub>[Four-epoch LoRA · Qwen3-VL-2B](https://arxiv.org/html/2612.44286v1) · Timely Both (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓▓` **99%** |
 | [**ClickWise**](../benchmarks/clickwise.md) <!-- benchmark-id:clickwise --> 🆕<br><sub>覆盖 97 款真实 Ubuntu 与 Android 应用共 3,473 对指令—截图的 GUI 定位可操作性基准，系统评测 Actionable 点击与 Missing/Blocked/Disabled 拒答及恢复定位，揭示开源专用 GUI 模型在遮挡与禁用控件上几乎零拒答（≤2.0%）的结构盲区。</sub> | [2026-12-07](https://arxiv.org/abs/2612.11116v2)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.11116v2) [💻](https://github.com/yoonsik-park/clickwise) [📦](https://huggingface.co/datasets/yoonsik-park/clickwise) [📊](../assets/charts/clickwise-light.svg)<br><sub>📚 [0](https://openalex.org/W7248870107)</sub> | 30 条<br><sub>15 模型</sub> | **92.7%**<br><sub>[Vanilla Grounding · GPT-6.1 Sol](https://arxiv.org/html/2612.11116v2) · Overall Score (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **93%** |
 | [**EgoUseBench**](../benchmarks/egousebench.md) <!-- benchmark-id:egousebench --> 🆕<br><sub>依托 74+ 小时真实第一视角穿戴视频与本地持久化 Amazon/YouTube/Google Maps 仿真构建的 693 项 Ego Use 基准，以同源 200 题三元组对比显式 Computer-Use（均值 86.1%）、离线（64.2%）与在线动态演进（63.4%，相对降 26.3%），揭示跨帧状态修订与开源闭源 48 pp 断层。</sub> | [2026-11-25](https://arxiv.org/abs/2611.34466v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2611.34466v2) [📦](https://huggingface.co/datasets/yurun-chen/EgoUseBench) [📊](../assets/charts/egousebench-light.svg)<br><sub>📚 [0](https://openalex.org/W7240055825)</sub> | 19 条<br><sub>7 模型</sub> | **87%**<br><sub>[BrowserGym (20 st… · GPT-6.1 Terra](https://arxiv.org/html/2611.34466v2) · Online Ego Use SR (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **87%** |
 | [**Seam**](../benchmarks/seam.md) <!-- benchmark-id:seam --> 🆕<br><sub>面向跨屏幕组合式危害的 OSWorld 安全基准（150 条规则、27 类危害、8 类推理操作、600 场景 × 5 字节等价最小对变体 = 3,000 实例），以零 LLM 裁判的纯服务端日志核验揭露代理“看见并识别出跨屏危害却仍提交确认”的知行割裂。</sub> | [2026-11-17](https://arxiv.org/abs/2611.22971v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2611.22971v1) [💻](https://github.com/Yuxuan2003/SEAM) [📦](https://huggingface.co/datasets/yuxuanzhou/SEAM) [🌐](https://yuxuan2003.github.io/SEAM/) [📊](../assets/charts/seam-light.svg)<br><sub>📚 [4](https://openalex.org/W7236082719)</sub> | 30 条<br><sub>10 模型</sub> | **17.5% ↓**<br><sub>[Direct (high) · DeepSeek-V4.1-F…](https://arxiv.org/html/2611.22971v1) · Compositional Harm Ra…</sub> | 🔴 `▓▓▓▓▓▓▓▓░░` **83%**<br><sub>🛡️ 已解/防御 (17.5% ↓)</sub> |

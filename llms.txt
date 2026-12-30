@@ -1,14 +1,14 @@
 # Agent Benchmark Radar
 
-> Evidence-first, bilingual (EN/ZH) registry of **433** reusable AI agent benchmarks across Agent Memory (89), RAG / Agentic Retrieval (84), Data Agents (79), Coding & SWE Agents (60), Computer-Use & GUI Agents (56), Tool-Use & Enterprise Workflows (65). Discovery scan: **2026-12-28**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
+> Evidence-first, bilingual (EN/ZH) registry of **434** reusable AI agent benchmarks across Agent Memory (89), RAG / Agentic Retrieval (84), Data Agents (79), Coding & SWE Agents (60), Computer-Use & GUI Agents (57), Tool-Use & Enterprise Workflows (65). Discovery scan: **2026-12-28**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
 
 ## Core Files & Guides
 
-- [README.md](README.md): Primary English reading surface (Latest releases + 6-domain Flagship & Frontier <50% spotlight across 433 benchmarks)
-- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface（最新动态 + 六大领域核心与前沿未解速览，共 433 项基准）
+- [README.md](README.md): Primary English reading surface (Latest releases + 6-domain Flagship & Frontier <50% spotlight across 434 benchmarks)
+- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface（最新动态 + 六大领域核心与前沿未解速览，共 434 项基准）
 - [domains/memory.md](domains/memory.md) / [domains/rag.md](domains/rag.md) / [domains/data.md](domains/data.md) / [domains/coding.md](domains/coding.md) / [domains/gui.md](domains/gui.md) / [domains/tool.md](domains/tool.md): Complete saturation-tiered 6-column scorecards by domain (EN; `.zh-CN.md` for ZH)
-- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all 433 benchmarks (EN)
-- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all 433 benchmarks (ZH)
+- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all 434 benchmarks (EN)
+- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all 434 benchmarks (ZH)
 - [views/frontier.md](views/frontier.md): Pre-filtered Frontier Unsolved (<50% saturation) benchmarks sorted hardest-first (EN)
 - [views/frontier.zh-CN.md](views/frontier.zh-CN.md): 预过滤前沿未解（<50% 饱和度）基准按最难优先排序 (ZH)
 - [views/most-tested.md](views/most-tested.md): Pre-sorted Most Evaluated & Most Cited benchmarks (EN)
@@ -65,7 +65,7 @@ Format: `opportunity_id | area | title | benchmarks | next_coordinate`
 - business-semantic-correctness | data-agent | Business-semantic correctness | warehouse-reliability-bench, spider-2, data-exploration-benchmark | Join business ground truth, clarification quality, SQL execution, and deliverable consistency in one end-to-end protocol.
 - auditable-research-improvement | data-agent | Auditable research improvement | mle-bench, deltaml-bench, ai4ai-bench | Build cross-repository, cross-budget attribution protocols that preserve experiment trajectories, source changes, and final reproduction.
 
-## Benchmark Index (433)
+## Benchmark Index (434)
 
 Format: `id | date | name | area | role | primary_url | note_en | note_zh | summary_en`
 
@@ -393,8 +393,9 @@ Format: `id | date | name | area | role | primary_url | note_en | note_zh | summ
 - mbpp | 2021-08-16 | MBPP | coding-swe | precursor | https://arxiv.org/abs/2108.07732 | benchmarks/mbpp.en.md | benchmarks/mbpp.md | Crowd-sourced benchmark of 974 entry-level Python programming tasks pairing short natural-language descriptions with three assertion test cases, evaluating few-shot and fine-tuned program synthesis alongside interactive refinement.
 - humaneval | 2021-07-07 | HumanEval | coding-swe | precursor | https://arxiv.org/abs/2107.03374 | benchmarks/humaneval.en.md | benchmarks/humaneval.md | Evaluates functional correctness of standalone Python function synthesis from docstrings across 164 hand-written problems using sandboxed unit-test execution and the unbiased pass@k estimator.
 
-### Computer-Use & GUI Agents (56)
+### Computer-Use & GUI Agents (57)
 
+- tickcua-boards | 2026-12-28 | TickCUA Boards | computer-use | frontier | https://arxiv.org/abs/2612.44286v1 | benchmarks/tickcua-boards.en.md | benchmarks/tickcua-boards.md | An agent watches a job list and must select the right row within 600 ms of activation in two trials with reversed alerts and identical final screens.
 - h2wa | 2026-12-23 | H²WA | computer-use | frontier | https://arxiv.org/abs/2612.39754v2 | benchmarks/h2wa.en.md | benchmarks/h2wa.md | Live-service bilingual (EN/KO) web agent controllability benchmark of 283 tasks across 15 live websites protected by a 4-layer commit firewall, measuring compliance across 6 switchable operator policies and multi-turn user-pressure robustness on helpfulness-vs-harmlessness conflicts.
 - quickgamebench | 2026-12-23 | QuickGameBench | computer-use | frontier | https://arxiv.org/abs/2612.40075v1 | benchmarks/quickgamebench.en.md | benchmarks/quickgamebench.md | Non-pausing realtime visual computer-control benchmark of 20 original 30-60s deterministic HTML5 games (24 fps 768x768 RGB input, async keyboard/mouse output, no score display), exposing a 34x harness gap for GPT-6.1 Terra between live-video Skydive (0.605) and turn-based Codex SDK (0.018) against a 0.793 human panel.
 - mobicli | 2026-12-22 | MobiCLI | computer-use | frontier | https://arxiv.org/abs/2612.37049v1 | benchmarks/mobicli.en.md | benchmarks/mobicli.md | Offline Android GUI+CLI hybrid mobile agent benchmark spanning 122 tasks (63 CLI, 59 hybrid GUI-CLI) across 18 real apps and 5 CLI-advantaged workflow scenarios, demonstrating that shell integration lifts frontier models from 7.4% to 55.7% while specialized phone-use models collapse below 2%.

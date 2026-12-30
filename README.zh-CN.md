@@ -15,13 +15,13 @@
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
 
-## 基准目录 (433)
+## 基准目录 (434)
 
 - [智能体记忆](#registry-memory) (89) — 回忆过去的对话。
 - [检索与 RAG](#registry-rag) (84) — 查找证据并回答问题。
 - [数据分析](#registry-data) (79) — 查询数据库，分析表格。
 - [编程与软件工程](#registry-coding) (60) — 编程与调试。
-- [界面操作](#registry-gui) (56) — 操作网页和应用。
+- [界面操作](#registry-gui) (57) — 操作网页和应用。
 - [工具调用与工作流](#registry-tool) (65) — 调用多个 API。
 - [资源与数据](#reading-paths) · [参与贡献](#contribute)
 
@@ -393,12 +393,13 @@
 
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
 
-## 界面操作 (56)
+## 界面操作 (57)
 
 <!-- DIRECTORY:computer-use:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [TickCUA Boards](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=tickcua-boards) | 2026-12-28 | 98.9% |
 | [H²WA](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=h2wa) | 2026-12-23 | 67% |
 | [QuickGameBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=quickgamebench) | 2026-12-23 | 60.5% |
 | [MobiCLI](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=mobicli) | 2026-12-22 | 57.4% |

@@ -1,0 +1,69 @@
+{
+  "benchmark_id": "tickcua-boards",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2026-12-30",
+  "sota_checked_at": "2026-12-30",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "primary-paper",
+  "comparability_notes": {
+    "zh": "两者使用相同的训练列表。TickCUA 另有位置、事件、身份和记忆监督。此处比较行选择，浏览器实际打开报告的试验另计。",
+    "en": "Both policies use the same training lists. TickCUA also receives position, event, identity and memory labels. The live browser test scores report delivery separately."
+  },
+  "tracks": [
+    {
+      "track_id": "paper-fresh-512-timely-both",
+      "primary": true,
+      "label": {
+        "zh": "表 7 · 512 个新列表 · 两种顺序均及时正确 (%)",
+        "en": "Table 7 · 512 fresh lists · Timely Both (%)"
+      },
+      "task": "Remember which job failed or passed first or last, then open its report after the rows move.",
+      "split": "Fresh 512 lists, 2,048 pairs per fit, three fits",
+      "protocol_version": "arXiv:2612.44286v1 · Section 5.3 and Table 7",
+      "metric": {
+        "id": "timely-both",
+        "family": "task-success",
+        "label": "Timely Both (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "表 7 的 512 个新列表，每个列表 4 对试验，3 次拟合共 6,144 对。以 10 Hz 播放，两次首次动作都必须在按钮激活后 600 毫秒内选对已启用的行。",
+        "en": "Table 7, 512 fresh lists, four pairs per list and three fits for 6,144 pairs. At 10 Hz, both first actions must select the correct enabled row within 600 ms of activation."
+      },
+      "entries": [
+        {
+          "id": "tickcua-boards-qwen3-vl-2b",
+          "method": "Four-epoch LoRA",
+          "model": "Qwen3-VL-2B",
+          "score": 98.86,
+          "date": "2026-12-28",
+          "source": "https://arxiv.org/html/2612.44286v1",
+          "source_locator": "Section 5.3 and Appendix A, Table 7",
+          "conditions": "6,074/6,144 pairs across seeds 17, 29 and 41. Wait and row labels. One turn per image change.",
+          "model_id": "qwen3-vl-2b",
+          "method_name": "Four-epoch LoRA",
+          "source_kind": "benchmark-paper"
+        },
+        {
+          "id": "tickcua-boards-tickcua",
+          "method": "Visual key and command-conditioned memory",
+          "model": "TickCUA",
+          "score": 97.51,
+          "date": "2026-12-28",
+          "source": "https://arxiv.org/html/2612.44286v1",
+          "source_locator": "Section 5.3 and Appendix A, Table 7",
+          "conditions": "5,991/6,144 pairs across seeds 17, 29 and 41. Additional dense supervision for position, events, identity and memory.",
+          "model_id": "tickcua",
+          "method_name": "Visual key and command-conditioned memory",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    }
+  ]
+}

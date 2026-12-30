@@ -41290,5 +41290,93 @@
       "paper_id": "W7254366670",
       "url": "https://openalex.org/W7254366670"
     }
+  },
+  {
+    "id": "tickcua-boards",
+    "name": "TickCUA Boards",
+    "area": "computer-use",
+    "evolution_role": "frontier",
+    "released": "2026-12-28",
+    "importance": 3,
+    "status": "active",
+    "summary": "An agent watches a job list and must select the right row within 600 ms of activation in two trials with reversed alerts and identical final screens.",
+    "capabilities": [
+      "temporal-order",
+      "visual-grounding",
+      "event-conditioned-memory"
+    ],
+    "environment": [
+      "synthetic-job-list",
+      "rgb-stream",
+      "fixed-columns"
+    ],
+    "protocol": [
+      "paired-alert-reversal",
+      "first-action",
+      "activation-relative-deadline"
+    ],
+    "scale": "1,188 lists across splits. The fresh panel has 512 lists, 4,096 histories and 2,048 order pairs per fit.",
+    "measurement_strength": "Hold the set of frames and the final layout fixed, reverse alert order and award credit only for two correct, timely first actions.",
+    "coverage_gap": "Four commands on fixed columns leave open how well the agent handles free-form goals and unfamiliar applications.",
+    "confounders": [
+      "Unequal supervision across policies",
+      "Timing includes the inference queue but excludes capture and dispatch",
+      "Scoring row choice differs from opening a live report"
+    ],
+    "artifacts": {
+      "paper": "https://arxiv.org/abs/2612.44286v1",
+      "code": "https://huggingface.co/sungguk/TickCUA-0.2M",
+      "data": "https://huggingface.co/datasets/sungguk/TickCUA-Boards",
+      "project": "https://sunggukcha.github.io/tickcua/"
+    },
+    "last_verified": "2026-12-30",
+    "published_at": "2026-12-28T05:41:04Z",
+    "first_seen_at": "2026-12-30T06:17:44Z",
+    "radar_published_at": "2026-12-30T06:17:44Z",
+    "time_provenance": "native_v2",
+    "map_delta": "early_signal",
+    "first_public_at": "2026-12-28",
+    "publication_at": null,
+    "data_release_at": null,
+    "release_date_evidence": {
+      "first_public_at": {
+        "source": "https://arxiv.org/abs/2612.44286v1",
+        "precision": "day",
+        "kind": "preprint-v1",
+        "verified_at": "2026-12-30",
+        "status": "checked"
+      }
+    },
+    "review_evidence": {
+      "full_text": "https://arxiv.org/html/2612.44286v1",
+      "checked_at": "2026-12-30",
+      "protocol_source": "https://arxiv.org/html/2612.44286v1",
+      "result_source": "https://arxiv.org/html/2612.44286v1",
+      "score_ceiling": "Timely pairs measure sensitivity to alert order in a fixed GUI. Extra labels and different interfaces prevent attributing the gap to model size alone.",
+      "next_control": "Match training labels and the action interface, then hold out column positions and applications before training.",
+      "publication_type": "recent-discovery"
+    },
+    "citations": {
+      "count": null,
+      "source": "openalex",
+      "updated_at": "2026-12-30",
+      "status": "unmatched"
+    },
+    "facet_assignments": {
+      "gui-capability": [
+        "visual-grounding",
+        "web-action"
+      ],
+      "environment": [
+        "multimodal-gui"
+      ],
+      "objective": [
+        "execution-success",
+        "efficiency"
+      ],
+      "evaluator": [
+        "deterministic"
+      ]
+    }
   }
 ]
