@@ -431,5 +431,6 @@
   "nextduplex": {"zh": "在带噪声与实时插话的 8 kHz 电话客服通话中，于 1.5 秒响应 SLA 内协同调用业务工具并准确完成工单状态更新与免打扰合规控制。", "en": "Conduct full-duplex 8 kHz telephony service calls under noise and barge-in within a 1.5 s SLA while accurately executing backend tools, state updates, and DND compliance."},
   "cloudopsbench": {"zh": "在本地模拟的真实多区域 AWS 环境中执行简短 DevOps 运维工单，全面排查隐蔽资源与依赖并安全完成基础设施变更。", "en": "Execute terse real-world AWS DevOps tickets in an emulated multi-region cloud environment, discovering hidden cross-region/service scope and converging safely."},
   "twintent-bench": {"zh": "在数十个含单属性孪生干扰项的真实 MCP 工具和图文音视频附件中，针对日常间接表达准确判断调用工具、拒答、直答或追问澄清。", "en": "Decide whether to call a tool, abstain, answer directly, or ask a follow-up on everyday indirect multimodal requests amidst ~66 real MCP tools and single-property twin distractors."},
-  "alet": {"zh": "在多轮原生土耳其语客服与任务对话中，准确判断每一轮应调用哪个工具、是否拒调或继续链式调用并精确填写参数。", "en": "Decide when to invoke, chain, or abstain from tools and match exact arguments across multi-turn native Turkish dialogues."}
+  "alet": {"zh": "在多轮原生土耳其语客服与任务对话中，准确判断每一轮应调用哪个工具、是否拒调或继续链式调用并精确填写参数。", "en": "Decide when to invoke, chain, or abstain from tools and match exact arguments across multi-turn native Turkish dialogues."},
+  "tickcua-boards": {"zh": "观察任务列表，在重新排序后打开最先或最后失败或成功的任务报告。", "en": "Remember which job failed or passed first or last, then open its report after the rows move."}
 }

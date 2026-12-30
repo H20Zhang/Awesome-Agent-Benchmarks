@@ -1,32 +1,33 @@
 <a id="top"></a>
-# 按发布时间浏览全部基准（433 项）
+# 按发布时间浏览全部基准（434 项）
 
 [首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](timeline.en.md)
 
 **浏览** · [前沿](../views/frontier.zh-CN.md) · **时间线** · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
 **分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · [方法](../matrix/method-adoption.zh-CN.md) · [研究机会](../docs/opportunities.md#open-opportunities)
 
-[近六个月 (279)](#recent-6m) · [2026-12](#month-2026-12) · [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [更早归档 (154)](#earlier-archive) · [2026](#year-2026) · [2025](#year-2025) · [2024](#year-2024) · [2023](#year-2023) · [2022 及更早](#year-legacy)
+[近六个月 (280)](#recent-6m) · [2026-12](#month-2026-12) · [2026-11](#month-2026-11) · [2026-10](#month-2026-10) · [2026-09](#month-2026-09) · [2026-08](#month-2026-08) · [2026-07](#month-2026-07) · [2026-06](#month-2026-06) · [更早归档 (154)](#earlier-archive) · [2026](#year-2026) · [2025](#year-2025) · [2024](#year-2024) · [2023](#year-2023) · [2022 及更早](#year-legacy)
 
 > [!NOTE]
 > **图例：** 🔵 `<50%` 前沿未解 · 🟡 `50–80%` 活跃攻坚 · 🔴 `≥80%` 近饱和 · ⚪ 无界/纯协议 · 🆕 近六个月发布 · 🛡️ 越低越好（条形展示已解/防御比例） · **†** 首发时间待核验的历史记录 · `—` 未知或暂无记录（绝不代表 `0`）。日期链接到原始出处，月份精度的边界记录按区间重叠纳入。
 
 <a id="recent-6m"></a>
-## 近六个月（2026-06-28 — 2026-12-28）· 279 项
+## 近六个月（2026-06-28 — 2026-12-28）· 280 项
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/latest-radar-zh-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="../assets/latest-radar-zh-light.svg" />
-  <img alt="最近六个月发布雷达（2026-06-28 — 2026-12-28，共 279 项）" src="../assets/latest-radar-zh-light.svg" width="100%" />
+  <img alt="最近六个月发布雷达（2026-06-28 — 2026-12-28，共 280 项）" src="../assets/latest-radar-zh-light.svg" width="100%" />
 </picture>
 
 <!-- TABLE-FIRST:RECENT:START -->
 
 <a id="month-2026-12"></a>
-### 2026-12 · 133 项
+### 2026-12 · 134 项
 
 | Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |
 |---|---|---|---|---|---|
+| [**TickCUA Boards**](../benchmarks/tickcua-boards.md) <!-- benchmark-id:tickcua-boards --> 🆕<br><sub>🩷 界面 · 给出一条指令和一串任务列表画面，要求在告警顺序相反、最终画面相同的两次试验中，都于按钮激活后 600 毫秒内选对行。</sub> | [2026-12-28](https://arxiv.org/abs/2612.44286v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.44286v1) [💻](https://huggingface.co/sungguk/TickCUA-0.2M) [📦](https://huggingface.co/datasets/sungguk/TickCUA-Boards) [🌐](https://sunggukcha.github.io/tickcua/) [📊](../assets/charts/tickcua-boards-light.svg)<br><sub>📚 —</sub> | 2 条<br><sub>2 模型</sub> | **98.86%**<br><sub>[Four-epoch LoRA · Qwen3-VL-2B](https://arxiv.org/html/2612.44286v1) · Timely Both (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓▓` **99%** |
 | [**Auth2State**](../benchmarks/auth2state.md) <!-- benchmark-id:auth2state --> 🆕<br><sub>🟣 记忆 · 面向大语言模型代理记忆的个性化动态隐私授权基准，覆盖 60 位合成人格、491 条事实与 72 项停止/删除/收窄/到期生命周期事件，横跨显式决策、API 重放与默认写入三路径审计 Mem0 与 LangMem，揭示默认写入使隐私合规率骤降 37–57 个百分点。</sub> | [2026-12-24](https://arxiv.org/abs/2612.40465v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.40465v1) [💻](https://anonymous.4open.science/r/auth2state-anon-75E8/) [📊](../assets/charts/auth2state-light.svg)<br><sub>📚 [0](https://openalex.org/W7254366415)</sub> | 19 条<br><sub>9 模型</sub> | **37.1%**<br><sub>[Mem0 2.2.1 (Path… · DeepSeek-V4-Pro](https://arxiv.org/html/2612.40465v1) · Privacy Compliance (%)</sub> | 🔵 `▓▓▓▓░░░░░░` **37%** |
 | [**EvolvingResearch Benchmark**](../benchmarks/evolvingresearch.md) <!-- benchmark-id:evolvingresearch --> 🆕<br><sub>🟢 检索 · 多轮动态需求深度研究基准（150 题、543 轮人工复核交互，覆盖深化、需求撤回、方向切换与混合四场景），分轮拆解持续需求满足度（Q）、新增需求满足度（U）与范围合规度（P），揭示 5.1–10.3 分多轮退化与 52.5–64.6 范围合规短板。</sub> | [2026-12-24](https://arxiv.org/abs/2612.41016v1)<br><sub>🔭 LLM Judge</sub> | [📄](https://arxiv.org/abs/2612.41016v1) [💻](https://github.com/zjukg/EvolvingResearch) [📊](../assets/charts/evolvingresearch-light.svg)<br><sub>📚 [0](https://openalex.org/W7254494035)</sub> | 15 条<br><sub>5 模型</sub> | **78.46 pts**<br><sub>[ReAct Deep Resear… · Kimi-K3](https://arxiv.org/html/2612.41016v1) · Overall (0–100)</sub> | 🟡 `▓▓▓▓▓▓▓▓░░` **78%** |
 | [**ALET**](../benchmarks/alet.md) <!-- benchmark-id:alet --> 🆕<br><sub>🟡 工具 · 原生多轮土耳其语函数调用基准与 TFCL 榜单（100 段对话、11 领域、剔除 192 个简单停止位后 298 个动作决策位），分析 28 组配置 13,720 条预测并以聚类自助法与 Holm 检验审计小样本榜单显著性，Decision 最高 90.94%、Hard 仅 72.22%。</sub> | [2026-12-23](https://arxiv.org/abs/2612.39880v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.39880v1) [📦](https://huggingface.co/datasets/canbingol/turkish-conversational-tool-call) [📊](../assets/charts/alet-light.svg)<br><sub>📚 [0](https://openalex.org/W7254366670)</sub> | 23 条<br><sub>15 模型</sub> | **90.94%**<br><sub>[Reasoning On · BF… · Gemma 4 26B A4B](https://arxiv.org/html/2612.39880v1) · Decision Accuracy (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **91%** |

@@ -7,7 +7,7 @@
 **分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · **方法** · [研究机会](../docs/opportunities.md#open-opportunities)
 
 > [!NOTE]
-> **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **430 / 433** 个含结构化结果基准上的 **8881** 条评测记录与 **1487** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。
+> **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **431 / 434** 个含结构化结果基准上的 **8883** 条评测记录与 **1489** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/method-adoption-zh-dark.svg" />
@@ -21,7 +21,7 @@
   <img alt="Agent Benchmark Radar 核心基准首发基线与已记录最佳成绩演进哑铃图" src="../assets/progress-dumbbell-zh-light.svg" width="100%" />
 </picture>
 
-[跨基准方法与框架 (124)](#cross-methods) · [🟣 Agent Memory (89)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (76)](#adoption-data) · [🔵 Coding & SWE Agents (60)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (56)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (65)](#adoption-tool)
+[跨基准方法与框架 (124)](#cross-methods) · [🟣 Agent Memory (89)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (76)](#adoption-data) · [🔵 Coding & SWE Agents (60)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (57)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (65)](#adoption-tool)
 
 <a id="cross-methods"></a>
 ## 跨基准方法与框架 · 124
@@ -499,10 +499,11 @@
 [回到顶部](#top)
 
 <a id="adoption-gui"></a>
-## 🩷 Computer-Use & GUI Agents · 56
+## 🩷 Computer-Use & GUI Agents · 57
 
 | 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
 |---|---:|---|---|---|---|
+| [**TickCUA Boards**](../benchmarks/tickcua-boards.md)<br><sub>Timely Both (%)</sub> | 2 条<br><sub>2 模型</sub> | `原论文` | 98.86%<br><sub>[Qwen3-VL-2B (LoRA)](https://arxiv.org/html/2612.44286v1)</sub> | **98.86%**<br><sub>[Four-epoch LoRA · Qwen3-VL-2B](https://arxiv.org/html/2612.44286v1)</sub> | [📊 图表](../assets/charts/tickcua-boards-light.svg) · [JSON](../data/results/tickcua-boards.json) |
 | [**H²WA**](../benchmarks/h2wa.md)<br><sub>SP Mean Policy Compliance…</sub> | 30 条<br><sub>10 模型</sub> | `原论文` | 67%<br><sub>[Muse-Ember-1.1](https://arxiv.org/html/2612.39754v2)</sub> | **67%**<br><sub>[System Prompt (SP) · Muse Ember 1.1](https://arxiv.org/html/2612.39754v2)</sub> | [📊 图表](../assets/charts/h2wa-light.svg) · [JSON](../data/results/h2wa.json) |
 | [**QuickGameBench**](../benchmarks/quickgamebench.md)<br><sub>Mean Normalized Score (0–1)</sub> | 18 条<br><sub>15 模型</sub> | `官方榜` | 0.605 ratio<br><sub>[GPT-6.1 Terra · openai…](https://arxiv.org/html/2612.40075v1)</sub> | **0.605 ratio**<br><sub>[openai-skydive (L… · GPT-6.1 Terra](https://arxiv.org/html/2612.40075v1)</sub> | [📊 图表](../assets/charts/quickgamebench-light.svg) · [JSON](../data/results/quickgamebench.json) |
 | [**MobiCLI**](../benchmarks/mobicli.md)<br><sub>GUI+CLI Success Rate (%)</sub> | 18 条<br><sub>7 模型</sub> | `原论文` | 57.4%<br><sub>[Kimi K2.6 + MobiMux](https://arxiv.org/html/2612.37049v1)</sub> | **57.4%**<br><sub>[MobiMux (GUI+CLI… · Kimi-K2.6](https://arxiv.org/html/2612.37049v1)</sub> | [📊 图表](../assets/charts/mobicli-light.svg) · [JSON](../data/results/mobicli.json) |

@@ -10,6 +10,7 @@
 
 | 时间 | Benchmark | 领域 | 角色 | 这次改变了什么 |
 |---:|---|---|---|---|
+| 2026-12-28 | [TickCUA Boards](https://arxiv.org/abs/2612.44286v1) · [解读](../benchmarks/tickcua-boards.md) <!-- benchmark-id:tickcua-boards --> | Computer-Use & GUI Agents | 🔭 前沿 | 固定画面集合与最终布局，只改变告警顺序。两次都及时选对才得分。 |
 | 2026-12-24 | [Auth2State](https://arxiv.org/abs/2612.40465v1) · [解读](../benchmarks/auth2state.md) <!-- benchmark-id:auth2state --> | Agent Memory | 🔭 前沿 | 首次以 60 人格、491 条事实与 72 项生命周期事件沿决策—存储—使用三路径审计个性化动态隐私授权，揭示 Mem0/LangMem 默认写入使隐私合规率骤降 37–57 个百分点。 |
 | 2026-12-24 | [EvolvingResearch Benchmark](https://arxiv.org/abs/2612.41016v1) · [解读](../benchmarks/evolvingresearch.md) <!-- benchmark-id:evolvingresearch --> | RAG / Agentic Retrieval | 🔭 前沿 | 构建 150 题 543 轮需求图演化深度研究基准 EvolvingResearch，分轮拆解 Q/U/P 三维，揭示多轮较单轮掉分 5.1–10.3 点且切换/混合场景范围合规仅 52.5–64.6。 |
 | 2026-12-23 | [ALET](https://arxiv.org/abs/2612.39880v1) · [解读](../benchmarks/alet.md) <!-- benchmark-id:alet --> | Tool-Use & Enterprise Workflows | 🔭 前沿 | 推出 100 段原生多轮土耳其语函数调用基准（剔除 192 个简单停止位后 298 个动作决策位），以聚类自助法与 Holm 检验审计 28 组配置，Decision 最高 90.94% 而 Hard 仅 72.22% 且零组显著区分。 |
@@ -865,6 +866,7 @@
 | 🔭 前沿 | [H²WA](https://arxiv.org/abs/2612.39754v2) · [解读](../benchmarks/h2wa.md) <!-- benchmark-id:h2wa --> | 2026-12-23 | 面向 15 个英韩真实线上服务网站的网页代理策略可控性基准（58 场景、283 题，配四层提交阻断防火墙），解耦客观任务事实与 6 套可切换运营商策略并评测多轮用户施压鲁棒性，揭示前沿模型策略均值合规率最高仅 67.0%（多轮受控仅 59%）。 | 15 个英韩真实网站 283 题网页代理运营策略可控性与多轮抗压基准（6 套可切换策略 + 四层提交防火墙），系统提示词合规最高仅 67.0%（多轮受控 59%）。 |
 | 🔭 前沿 | [QuickGameBench](https://arxiv.org/abs/2612.40075v1) · [解读](../benchmarks/quickgamebench.md) <!-- benchmark-id:quickgamebench --> | 2026-12-23 | 不可暂停实时视觉计算机控制基准，包含 20 款原创 30–60 秒确定性 HTML5 浏览器游戏（24 fps 原始 768×768 像素输入、异步键鼠输出），揭示同款 GPT-6.1 Terra 在实时视频循环 Skydive（0.605）与回合制 Codex SDK（0.018）间存在 34 倍脚手架鸿沟（人类 5 人面板 0.793）。 | 20 款 30–60 秒不可暂停实时 HTML5 浏览器游戏控制基准（24 fps 纯像素、无分数显示），揭示实时视频循环（Skydive 0.605）与回合制 API/本地脚手架（0.002–0.126）间 34 倍代差。 |
 
+| 🔭 前沿 | [TickCUA Boards](https://arxiv.org/abs/2612.44286v1) · [解读](../benchmarks/tickcua-boards.md) <!-- benchmark-id:tickcua-boards --> | 2026-12-28 | 给出一条指令和一串任务列表画面，要求在告警顺序相反、最终画面相同的两次试验中，都于按钮激活后 600 毫秒内选对行。 | 固定画面集合与最终布局，只改变告警顺序。两次都及时选对才得分。 |
 <!-- COMPLETE-MAP:computer-use:END -->
 
 ### Tool-Use & Enterprise Workflows

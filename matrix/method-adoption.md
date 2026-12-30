@@ -7,7 +7,7 @@
 **Analyze** · [Models](../matrix/model-x-benchmark.md) · **Methods** · [Research gaps](../docs/opportunities.en.md#open-opportunities)
 
 > [!NOTE]
-> **Scope & evidence boundaries:** Aggregated from `data/eval-summary.json` across **430 / 433** benchmarks with structured results, **8881** recorded entries, and **1487** distinct methods/frameworks. Every score retains its native primary-track metric (`↓` = lower is better) and links directly to its original paper, leaderboard, or audit source; adoption count reflects coverage breadth, not quality rank.
+> **Scope & evidence boundaries:** Aggregated from `data/eval-summary.json` across **431 / 434** benchmarks with structured results, **8883** recorded entries, and **1489** distinct methods/frameworks. Every score retains its native primary-track metric (`↓` = lower is better) and links directly to its original paper, leaderboard, or audit source; adoption count reflects coverage breadth, not quality rank.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/method-adoption-en-dark.svg" />
@@ -21,7 +21,7 @@
   <img alt="Agent Benchmark Radar flagship benchmark launch baseline to recorded best progress dumbbell chart" src="../assets/progress-dumbbell-en-light.svg" width="100%" />
 </picture>
 
-[Cross-Benchmark Methods (124)](#cross-methods) · [🟣 Agent Memory (89)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (76)](#adoption-data) · [🔵 Coding & SWE Agents (60)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (56)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (65)](#adoption-tool)
+[Cross-Benchmark Methods (124)](#cross-methods) · [🟣 Agent Memory (89)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (76)](#adoption-data) · [🔵 Coding & SWE Agents (60)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (57)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (65)](#adoption-tool)
 
 <a id="cross-methods"></a>
 ## Cross-Benchmark Methods & Frameworks · 124
@@ -499,10 +499,11 @@ Methods, systems, and baselines evaluated across 2 or more benchmarks (click any
 [Back to top](#top)
 
 <a id="adoption-gui"></a>
-## 🩷 Computer-Use & GUI Agents · 56
+## 🩷 Computer-Use & GUI Agents · 57
 
 | Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
 |---|---:|---|---|---|---|
+| [**TickCUA Boards**](../benchmarks/tickcua-boards.en.md)<br><sub>Timely Both (%)</sub> | 2 entries<br><sub>2 models</sub> | `Paper` | 98.86%<br><sub>[Qwen3-VL-2B (LoRA)](https://arxiv.org/html/2612.44286v1)</sub> | **98.86%**<br><sub>[Four-epoch LoRA · Qwen3-VL-2B](https://arxiv.org/html/2612.44286v1)</sub> | [📊 Chart](../assets/charts/tickcua-boards-light.svg) · [JSON](../data/results/tickcua-boards.json) |
 | [**H²WA**](../benchmarks/h2wa.en.md)<br><sub>SP Mean Policy Compliance…</sub> | 30 entries<br><sub>10 models</sub> | `Paper` | 67%<br><sub>[Muse-Ember-1.1](https://arxiv.org/html/2612.39754v2)</sub> | **67%**<br><sub>[System Prompt (SP) · Muse Ember 1.1](https://arxiv.org/html/2612.39754v2)</sub> | [📊 Chart](../assets/charts/h2wa-light.svg) · [JSON](../data/results/h2wa.json) |
 | [**QuickGameBench**](../benchmarks/quickgamebench.en.md)<br><sub>Mean Normalized Score (0–1)</sub> | 18 entries<br><sub>15 models</sub> | `Board` | 0.605 ratio<br><sub>[GPT-6.1 Terra · openai…](https://arxiv.org/html/2612.40075v1)</sub> | **0.605 ratio**<br><sub>[openai-skydive (L… · GPT-6.1 Terra](https://arxiv.org/html/2612.40075v1)</sub> | [📊 Chart](../assets/charts/quickgamebench-light.svg) · [JSON](../data/results/quickgamebench.json) |
 | [**MobiCLI**](../benchmarks/mobicli.en.md)<br><sub>GUI+CLI Success Rate (%)</sub> | 18 entries<br><sub>7 models</sub> | `Paper` | 57.4%<br><sub>[Kimi K2.6 + MobiMux](https://arxiv.org/html/2612.37049v1)</sub> | **57.4%**<br><sub>[MobiMux (GUI+CLI… · Kimi-K2.6](https://arxiv.org/html/2612.37049v1)</sub> | [📊 Chart](../assets/charts/mobicli-light.svg) · [JSON](../data/results/mobicli.json) |

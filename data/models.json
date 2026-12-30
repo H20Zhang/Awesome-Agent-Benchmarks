@@ -5323,6 +5323,16 @@
         "MAGIBU Melez",
         "magibu-melez"
       ]
+    },
+    "tickcua": {
+      "display": "TickCUA",
+      "family": "TickCUA",
+      "matrix_group": "other",
+      "open_weights": false,
+      "aliases": [
+        "TickCUA",
+        "TickCUA-0.2M"
+      ]
     }
   }
 }

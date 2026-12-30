@@ -9,7 +9,7 @@
 > [!NOTE]
 > **可比性说明：** 每个单元格展示该基准主可比轨道原生指标下、**对应底座模型家族的已记录最高成绩**（`↓` 表示越低越好）。`—` 表示暂未录入可比记录（绝不代表零分）。点击任意方法或模型标签即可核验原始论文或官方榜单；不同协议与指标不做跨行平均。
 
-**382** 个含模型族成绩基准 × **8** 个模型族 · **455** 个独立底座模型 · 发现扫描 **2026-12-28**
+**383** 个含模型族成绩基准 × **8** 个模型族 · **456** 个独立底座模型 · 发现扫描 **2026-12-28**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/model-matrix-zh-dark.svg" />
@@ -17,7 +17,7 @@
   <img alt="Agent Benchmark Radar 模型家族 × 旗舰基准 SOTA 热力矩阵" src="../assets/model-matrix-zh-light.svg" width="100%" />
 </picture>
 
-[🟣 Agent Memory (75)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (59)](#matrix-rag) · [🟠 Data Agents (71)](#matrix-data) · [🔵 Coding & SWE Agents (60)](#matrix-coding) · [🩷 Computer-Use & GUI Agents (55)](#matrix-gui) · [🟡 Tool-Use & Enterprise Workflows (62)](#matrix-tool) · [单模型评测覆盖排行 (Top 35)](#model-leaderboard)
+[🟣 Agent Memory (75)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (59)](#matrix-rag) · [🟠 Data Agents (71)](#matrix-data) · [🔵 Coding & SWE Agents (60)](#matrix-coding) · [🩷 Computer-Use & GUI Agents (56)](#matrix-gui) · [🟡 Tool-Use & Enterprise Workflows (62)](#matrix-tool) · [单模型评测覆盖排行 (Top 35)](#model-leaderboard)
 
 <a id="matrix-memory"></a>
 ## 🟣 Agent Memory · 75
@@ -317,7 +317,7 @@
 [回到顶部](#top)
 
 <a id="matrix-gui"></a>
-## 🩷 Computer-Use & GUI Agents · 55
+## 🩷 Computer-Use & GUI Agents · 56
 
 | 基准（指标） | GPT-5/5.5 | Claude 4/5 | Gemini 3 | o3/o4-mini | DeepSeek | Qwen | GPT-4o/4.1 | Gemini 2.5 | 已记录最佳 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -365,6 +365,7 @@
 | [**ScreenSpot-Pro**](../benchmarks/screenspot-pro.md)<br><sub>Overall Grounding Accuracy…</sub> | — | — | — | — | — | **71.73%**<br><sub>[GAMA-27B-LoRA (lu…](https://gui-agent.github.io/grounding-leaderboard/)</sub> | **0.8%**<br><sub>[Direct (Single-pa…](https://arxiv.org/html/2504.07981)</sub> | — | **78.81%**<br><sub>[Direct (Singl…](https://gui-agent.github.io/grounding-leaderboard/)</sub> |
 | [**AndroidControl**](../benchmarks/androidcontrol.md)<br><sub>High-Level Step Accuracy (%)</sub> | — | — | — | — | — | — | **42.1%**<br><sub>[M3A (Zero-shot)](https://arxiv.org/html/2406.03679)</sub> | **41.8%**<br><sub>[Few-shot FS-5](https://arxiv.org/html/2406.03679)</sub> | **71.5%**<br><sub>[LoRA LT-all-r…](https://arxiv.org/html/2406.03679)</sub> |
 | [**ScreenSpot**](../benchmarks/screenspot.md)<br><sub>Average Grounding Accuracy…</sub> | — | — | — | — | — | **5.2%**<br><sub>[Direct](https://arxiv.org/html/2401.10935)</sub> | **18.3%**<br><sub>[Direct](https://arxiv.org/html/2410.05243)</sub> | — | **89.4%**<br><sub>[UGround-V1 (7…](https://arxiv.org/html/2410.05243)</sub> |
+| [**TickCUA Boards**](../benchmarks/tickcua-boards.md)<br><sub>Timely Both (%)</sub> | — | — | — | — | — | **98.86%**<br><sub>[Four-epoch LoRA](https://arxiv.org/html/2612.44286v1)</sub> | — | — | **98.86%**<br><sub>[Four-epoch Lo…](https://arxiv.org/html/2612.44286v1)</sub> |
 | [**Atypical-GUI-Bench**](../benchmarks/atypical-gui-bench.md)<br><sub>Overall Grounding Accuracy…</sub> | — | — | — | — | — | **55.8%**<br><sub>[Coordinate SFT (G…](https://arxiv.org/html/2612.32063v1)</sub> | — | — | **69.3%**<br><sub>[Crosshair Att…](https://arxiv.org/html/2612.32063v1)</sub> |
 | [**DuplexGUI**](../benchmarks/duplexgui.md)<br><sub>Update Joint Execution Succ…</sub> | — | — | — | — | — | **51.11%**<br><sub>[Framework-based d…](https://arxiv.org/html/2612.26760v1)</sub> | — | — | **54.27%**<br><sub>[Framework-bas…](https://arxiv.org/html/2612.26760v1)</sub> |
 | [**ScreenSpot-Efficiency**](../benchmarks/screenspot-efficiency.md)<br><sub>H-GATE (0-100)</sub> | — | — | — | — | — | **43**<br><sub>[Qwen3.5-397B-A17B](https://arxiv.org/html/2611.41659v1)</sub> | — | — | **43**<br><sub>[Qwen3.5-397B-A17B](https://arxiv.org/html/2611.41659v1)</sub> |
@@ -452,7 +453,7 @@
 <a id="model-leaderboard"></a>
 ## 单底座模型评测覆盖排行（Top 35）
 
-按在结构化结果中被评测过的基准数量降序排列（展示全部 455 个独立模型中的前 35 项）：
+按在结构化结果中被评测过的基准数量降序排列（展示全部 456 个独立模型中的前 35 项）：
 
 | 模型 | 家族 | 权重 | 基准数 | 已评测基准 |
 |---|---|---|---:|---|

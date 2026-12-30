@@ -15,13 +15,13 @@ Give your agent a benchmark paper or repo link and ask it to open a PR using [ag
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
 
-## Benchmarks (433)
+## Benchmarks (434)
 
 - [Agent Memory](#registry-memory) (89) — Recall past chats.
 - [Retrieval & RAG](#registry-rag) (84) — Find evidence.
 - [Data Analysis](#registry-data) (79) — Query databases.
 - [Coding](#registry-coding) (60) — Write code and fix bugs.
-- [Computer Use](#registry-gui) (56) — Navigate apps.
+- [Computer Use](#registry-gui) (57) — Navigate apps.
 - [Tool Use](#registry-tool) (65) — Chain API calls.
 - [Resources](#reading-paths) · [Contributing](#contribute)
 
@@ -393,12 +393,13 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-gui"></a><a id="registry-gui"></a>
 
-## Computer Use (56)
+## Computer Use (57)
 
 <!-- DIRECTORY:computer-use:START -->
 
 | Benchmark | Date | Best score |
 |:---|:---|---:|
+| [TickCUA Boards](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=tickcua-boards) | 2026-12-28 | 98.9% |
 | [H²WA](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=h2wa) | 2026-12-23 | 67% |
 | [QuickGameBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=quickgamebench) | 2026-12-23 | 60.5% |
 | [MobiCLI](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=mobicli) | 2026-12-22 | 57.4% |
