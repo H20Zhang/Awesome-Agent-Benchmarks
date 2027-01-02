@@ -16232,8 +16232,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "6823c0cf8a600670baecb355ffad7cc06a47794a803173a3cf929f50c05d261e",
-        "en": "b4e7c8d212d5ffe48a6cf64d463499f04e128e8169295b62616a31c4ab8e5412"
+        "zh": "38b26d551f5cce877ed46c7c514880717ac113ae4e3137943bf4bd9974d5ad68",
+        "en": "d1dedfb704e684ad70b3e6fac1c41ed9eba8eee6aaf9cccd05475015077cd48e"
       }
     },
     "lifebench": {

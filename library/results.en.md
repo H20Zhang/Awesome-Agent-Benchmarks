@@ -371,7 +371,7 @@
 | [τ²-Bench](../benchmarks/tau2-bench.en.md) <!-- benchmark-id:tau2-bench --> | Leaderboard snapshot | 4 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/tau2-bench.json) |
 | [KramaBench](../benchmarks/kramabench.en.md) <!-- benchmark-id:kramabench --> | Leaderboard snapshot | 3 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/kramabench.json) |
 | [DeepResearch Bench](../benchmarks/deepresearch-bench.en.md) <!-- benchmark-id:deepresearch-bench --> | Leaderboard snapshot | 4 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/deepresearch-bench.json) |
-| [MemBench](../benchmarks/membench.en.md) <!-- benchmark-id:membench --> | Paper snapshot | 5 | 2026-12-03 | Paused (sat.) | — | [JSON](../data/results/membench.json) |
+| [MemBench](../benchmarks/membench.en.md) <!-- benchmark-id:membench --> | Paper snapshot | 6 | 2026-12-03 | Paused (sat.) | — | [JSON](../data/results/membench.json) |
 | [SWE-bench-Live](../benchmarks/swe-bench-live.en.md) <!-- benchmark-id:swe-bench-live --> | Leaderboard snapshot | 3 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-live.json) |
 | [LiveSQLBench](../benchmarks/livesqlbench.en.md) <!-- benchmark-id:livesqlbench --> | Leaderboard snapshot | 2 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/livesqlbench.json) |
 | [CRMArena-Pro](../benchmarks/crmarena-pro.en.md) <!-- benchmark-id:crmarena-pro --> | Paper snapshot | 4 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/crmarena-pro.json) |

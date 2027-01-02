@@ -371,7 +371,7 @@
 | [τ²-Bench](../benchmarks/tau2-bench.md) <!-- benchmark-id:tau2-bench --> | 榜单快照 | 4 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/tau2-bench.json) |
 | [KramaBench](../benchmarks/kramabench.md) <!-- benchmark-id:kramabench --> | 榜单快照 | 3 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/kramabench.json) |
 | [DeepResearch Bench](../benchmarks/deepresearch-bench.md) <!-- benchmark-id:deepresearch-bench --> | 榜单快照 | 4 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/deepresearch-bench.json) |
-| [MemBench](../benchmarks/membench.md) <!-- benchmark-id:membench --> | 论文快照 | 5 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/membench.json) |
+| [MemBench](../benchmarks/membench.md) <!-- benchmark-id:membench --> | 论文快照 | 6 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/membench.json) |
 | [SWE-bench-Live](../benchmarks/swe-bench-live.md) <!-- benchmark-id:swe-bench-live --> | 榜单快照 | 3 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-live.json) |
 | [LiveSQLBench](../benchmarks/livesqlbench.md) <!-- benchmark-id:livesqlbench --> | 榜单快照 | 2 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/livesqlbench.json) |
 | [CRMArena-Pro](../benchmarks/crmarena-pro.md) <!-- benchmark-id:crmarena-pro --> | 论文快照 | 4 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/crmarena-pro.json) |
