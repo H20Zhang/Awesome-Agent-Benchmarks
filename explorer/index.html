@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=links-1" />
+  <link rel="stylesheet" href="./style.css?v=domains-2" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -91,6 +91,7 @@
     <div class="container panels-wrap">
       <!-- PANEL 1: Benchmarks -->
       <section class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div id="filter-domain" role="group"></div>
         <div class="control-surface">
           <div class="search-row">
             <div class="search-field">
@@ -137,8 +138,6 @@
         </div>
 
         <div class="results-line">
-          <div id="filter-domain" class="pill-row"></div>
-          <select id="domain-select" class="sort-select"></select>
           <div class="result-tools">
 
             <span class="result-counter" id="overview-count" role="status">…</span>
@@ -343,6 +342,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=links-1"></script>
+  <script type="module" src="./app.js?v=domains-2"></script>
 </body>
 </html>

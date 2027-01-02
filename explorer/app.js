@@ -1437,7 +1437,7 @@ function bindPicker() {
 function bindTouchControls() {
   bindPicker();
   new ResizeObserver(() => {
-    const details=document.querySelectorAll('#overview-tbody .task-detail td');
+    const details=document.querySelectorAll('#overview-tbody :is(.task-detail,.domain-heading) td');
     if(!details.length) return;
     const count=visibleColumnCount();
     if(count) details.forEach(td=>{if(td.colSpan!==count) td.colSpan=count});
@@ -1475,14 +1475,6 @@ function bindTouchControls() {
   });
 }
 
-
-function filterSelect(id, key, options) {
-  const el = document.getElementById(id);
-  el.setAttribute('aria-label', t('filters.' + key));
-  el.innerHTML = Object.entries(options).map(([value, label]) =>
-    `<option value="${value}">${escHtml(label)}</option>`).join('');
-  el.value = state.overview[key];
-}
 
 function availableFacets() {
   const get = id => state.taxonomy.facets.find(f => f.id===id);
@@ -1523,7 +1515,6 @@ function renderAdvanced() {
       `<option value="${escHtml(value)}"${f[key]===value?' selected':''}>${escHtml(name)}</option>`).join('')}</select></label>`;
   }).join('');
   if(compactView.matches) {
-    if(f.domain!=='all') active.unshift(['domain',domainLabel(f.domain,true)]);
     if(state.latest.window!=='all') active.push(['window',document.querySelector('#window-select option:checked').textContent]);
   }
   const chips = document.getElementById('active-facets');
@@ -1545,10 +1536,7 @@ function renderOverviewFilters() {
       all: domainPool.length,
       ...Object.fromEntries(AREAS.map((a) => [a, domainPool.filter((b) => b.area === a).length])),
     };
-    filterSelect('domain-select', 'domain', {
-      all: state.lang === 'zh' ? '全部领域' : 'All domains',
-      ...Object.fromEntries(AREAS.map(a => [a, domainLabel(a, true)])),
-    });
+    domainEl.setAttribute('aria-label', t('filters.domain'));
     domainEl.innerHTML = ['all', ...AREAS]
       .map((d) => {
         const isActive = state.overview.domain === d;
@@ -1691,7 +1679,21 @@ function renderOverviewTable() {
   }
 
   emptyEl.hidden = true;
-  tbody.innerHTML = benchmarkRows(rows);
+  if (f.domain !== 'all') {
+    tbody.innerHTML = benchmarkRows(rows);
+    return;
+  }
+
+  // Keep the user's sort order within each domain.
+  const columns = visibleColumnCount();
+  tbody.innerHTML = AREAS.map(area => {
+    const group = rows.filter(bm => bm.area === area);
+    if (!group.length) return '';
+    return `<tr class="domain-heading"><td colspan="${columns}">
+      <span class="domain-dot ${area}" aria-hidden="true"></span>
+      ${escHtml(domainLabel(area))} <span>${group.length}</span>
+    </td></tr>` + benchmarkRows(group);
+  }).join('');
 }
 
 function taskText(bm) {
@@ -3184,10 +3186,6 @@ function bindEvents() {
   document.getElementById('expand-filters').addEventListener('click', () => {
     showFilters(document.getElementById('overview-filters').hidden);
   });
-  document.getElementById('domain-select').addEventListener('change', e=>{
-    state.overview.domain=e.target.value;
-    renderOverviewTable();
-  });
   document.getElementById('facet-selects').addEventListener('change',e=>{
     const key=e.target.dataset.facet;
     if (!facetKeys.includes(key)) return;
@@ -3201,6 +3199,7 @@ function bindEvents() {
     if (btn.dataset.filterDomain) {
       state.overview.domain = btn.dataset.filterDomain;
       renderOverviewTable();
+      document.querySelector('#filter-domain [aria-pressed="true"]')?.focus({preventScroll:true});
     } else if (btn.dataset.unset) {
       if(btn.dataset.unset==='window') {
         state.latest.window='all';
