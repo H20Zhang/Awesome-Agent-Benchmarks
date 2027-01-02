@@ -3780,3 +3780,23 @@ html:has(dialog[open]) { overflow:hidden; }
 @media (max-width:440px) {
   #filter-domain .pill-btn { flex-direction:column; gap:0; }
 }
+
+.project-switch { display:flex; gap:16px; margin:10px 0; }
+.project-switch button,.project-name { background:none; border:none; padding:6px 0; color:var(--text-muted); font:500 14px var(--font-sans); }
+.project-switch [aria-pressed=true] { color:var(--accent-text); box-shadow:inset 0 -2px currentColor; }
+.project-name { font-weight:600; color:var(--text); text-align:left; }
+.project-name::before { content:'▸'; color:var(--accent-text); margin-right:8px; }
+.project-name[aria-expanded=true]::before { content:'▾'; }
+.projects small a,.model-date a { color:var(--text-secondary); font-weight:400; }
+.projects small a:hover,.model-date a:hover { text-decoration:underline; }
+.projects .variant td { background:var(--surface-subtle); }
+.projects .variant[hidden] { display:none; }
+.model-list th:nth-child(2) { width:135px; }
+.model-date { white-space:nowrap; }
+@media(max-width:740px) {
+  .model-list th:nth-child(2) { width:90px; }
+  #directory .model-list th:last-child { width:97px; }
+  #directory .model-list :is(td,th) { font-size:12px; padding-inline:3px; }
+  #directory .model-list .item-head { gap:3px; }
+  .project-switch button { font-size:13px; }
+}

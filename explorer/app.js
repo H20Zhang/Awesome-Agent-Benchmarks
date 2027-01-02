@@ -950,12 +950,13 @@ async function loadAllData() {
     return false;
   }
 
-  const [evalRes, bmRes, zhRes, taxRes, taskRes] = await Promise.allSettled([
+  const [evalRes, bmRes, zhRes, taxRes, taskRes, directoryRes] = await Promise.allSettled([
     fetchJson(DATA_PATHS.evalSummary),
     fetchJson(DATA_PATHS.benchmarks),
     fetchJson(DATA_PATHS.zhLocales),
     fetchJson(DATA_PATHS.taxonomy),
     fetchJson('./tasks.json'),
+    fetchJson('./directory.json'),
   ]);
 
   if (bmRes.status !== 'fulfilled' || !Array.isArray(bmRes.value)) {
@@ -965,6 +966,7 @@ async function loadAllData() {
     return false;
   }
 
+  state.directoryData = directoryRes.value || {};
   const rawBenchmarks = bmRes.value;
   const zhLocales = zhRes.status === 'fulfilled' && zhRes.value ? zhRes.value : {};
   const taxonomy = taxRes.status === 'fulfilled' && taxRes.value ? taxRes.value : { facets: [] };
@@ -1211,6 +1213,7 @@ function syncUrlParams() {
     const dir=currentDirectory();
     if(dir) {
       if (['list','choose','matrix'].includes(dir.view)) {
+        if(state.activeTab==='methods' && dir.view==='list' && dir.allMethods) params.set('show','all');
         if(dir.search) params.set('q',dir.search);
         if(dir.view!=='matrix' && dir.order) params.set('sort',dir.order);
         if(dir.open) params.set('weights','open');
@@ -1258,7 +1261,9 @@ function restoreView() {
     const ids=[...new Set(p.getAll('item'))].filter(id=>dir.records.has(id));
     const scores=p.get('scores')==='1' && (ids.length || !p.has('item'));
     dir.search=p.get('q') || '';
-    dir.order=DIRECTORY_SORTS.includes(p.get('sort')) ? p.get('sort') : '';
+    dir.allMethods=tab==='methods' && p.get('show')==='all';
+    const sort=p.get('sort');
+    dir.order=(DIRECTORY_SORTS.includes(sort) || (tab==='models' && ['date-desc','date-asc'].includes(sort))) ? sort : '';
     dir.open=tab==='models' && p.get('weights')==='open';
     dir.view=scores ? (ids.length>1?'compare':ids.length?'detail':'matrix')
       : (p.get('choose')==='1'||ids.length?'choose':'list');
@@ -2022,6 +2027,10 @@ function renderMatrixView() {
 const directories = {};
 const cn = (zh, en) => state.lang === 'zh' ? zh : en;
 function buildDirectories() {
+  const projects = new Map();
+  for (const [repo,{name,ids}] of Object.entries(state.directoryData.systems || {})) {
+    for (const id of ids) projects.set(id,{repo,name});
+  }
   for (const tab of ['models','methods']) {
     const models = tab === 'models';
     const records = new Map();
@@ -2034,8 +2043,10 @@ function buildDirectories() {
         results.set(id, models ? bm.eval?.sota_by_model?.[item.id] ?? null : entry);
       }
       const name = item.display || item.name || item.id;
-      records.set(item.id, {id:item.id, name, family:item.family, open:item.open_weights, results,
-        search:[name,item.id,item.family].join(' ').toLowerCase()});
+      const project = models ? null : projects.get(item.id);
+      const [released,source] = models ? state.directoryData.releases?.[item.id] || [] : [];
+      records.set(item.id, {id:item.id, name, project, released, source, family:item.family, open:item.open_weights, results,
+        search:[name,item.id,item.family,project?.name,project?.repo].join(' ').toLowerCase()});
     }
     directories[tab] = { records, search:'', order:'', ids:[], view:'list', shared:false, open:false, control:'same', filtersOpen:false };
   }
@@ -2328,18 +2339,23 @@ function renderDirectory() {
     if (ids.length) rows.push({m,ids,matches,value});
   }
   // The numeric header sorts the displayed value, not the total across other filters.
-  const order=dir.order || (scoped && lower ? 'value-asc' : 'value-desc');
+  const order=dir.order || (models && !choosing && !scoped ? 'date-desc' : scoped && lower ? 'value-asc' : 'value-desc');
   const [field,direction]=order.split('-');
   const sign=direction==='asc'?1:-1;
   rows.sort((a,b)=>{
     const names=a.m.name.localeCompare(b.m.name);
     if(field==='name') return sign*names;
+    if(field==='date') {
+      const aDate=a.m.released, bDate=b.m.released;
+      if (!aDate || !bDate) return Number(!aDate)-Number(!bDate) || b.value-a.value || names;
+      return sign*aDate.localeCompare(bDate) || names;
+    }
     const missing=Number(!Number.isFinite(a.value))-Number(!Number.isFinite(b.value));
     return missing || sign*(a.value-b.value) || names;
   });
   function header(key,label) {
     const active=key===field;
-    const first=key==='name' || (scoped && lower) ? 'asc' : 'desc';
+    const first=key==='name' || (key==='value' && scoped && lower) ? 'asc' : 'desc';
     const next=active ? (direction==='asc'?'desc':'asc') : first;
     const aria=active?` aria-sort="${direction==='asc'?'ascending':'descending'}"`:'';
     const arrow=active?(direction==='asc'?'↑':'↓'):'↕';
@@ -2348,18 +2364,54 @@ function renderDirectory() {
   const head=models?cn('模型','Model'):cn('方法','Method');
   const description=scoped?`<div class="index-meta"><span>${escHtml(metric?.metric_label || t('filters.saturation'))} ${lower?'↓':'↑'}</span>
     ${rows.some(r=>!Number.isFinite(r.value))?`<span>${cn('— 未收录主指标成绩','— No primary score recorded')}</span>`:''}</div>`:'';
-  results.innerHTML = description + (rows.length ? `<div class="index-scroll"><table class="index-table${scoped?' scoped':''}"><thead><tr>
-      ${header('name',head+' ('+formatNum(rows.length)+')')}
-      <th class="examples">${scoped?(models?cn('方法','Method'):cn('底座模型','Base model')):overlap?cn('共同基准示例','Shared benchmarks'):cn('评测基准示例','Example benchmarks')}</th>
-      ${header('value',scoped?cn('原始成绩','Score'):overlap?cn('共同基准','Shared'):cn('基准数','Benchmarks'))}</tr></thead>
-      <tbody>${rows.map(({m,ids,matches})=>{
+  const canGroup=!models && !choosing && !!state.directoryData.systems;
+  const grouped=canGroup && !dir.allMethods;
+  const groups=new Map();
+  if (canGroup) for (const row of rows) {
+    const project=row.m.project;
+    if (!project) continue;
+    if (!groups.has(project.repo)) groups.set(project.repo,{...project,variants:[],coverage:new Set()});
+    const group=groups.get(project.repo);
+    group.variants.push(row);
+    row.ids.forEach(id=>group.coverage.add(id));
+  }
+  const switcher=canGroup ? `<div class="project-switch">
+    <button data-catalog="github" aria-pressed="${grouped}">${cn('GitHub 系统','GitHub systems')} · ${groups.size}</button>
+    <button data-catalog="all" aria-pressed="${!grouped}">${cn('全部方法','All methods')} · ${rows.length}</button>
+  </div>` : '';
+  const renderRow=({m,ids,matches})=>{
         const on=dir.ids.includes(m.id);
         const label=escHtml((on?cn('移出对比','Remove from comparison'):cn('加入对比','Compare'))+' · '+m.name);
         return `<tr><td><div class="item-head"><button class="pick" type="button" data-select-item="${escHtml(m.id)}" aria-label="${label}" title="${label}" aria-pressed="${on}"></button>
           <div>${directoryLink(m)}${models?`<small>${escHtml(m.family || '')}${m.open?' · '+cn('开放权重','Open weights'):''}</small>`:''}</div></div></td>
+          ${models?`<td class="model-date">${m.released?`<a href="${escHtml(m.source)}" target="_blank" rel="noopener noreferrer"><time datetime="${m.released}">${m.released}</time></a>`:'—'}</td>`:''}
           <td class="examples">${scoped?escHtml(scoreContext(m.results.get(scopeId)) || '—'):(overlap?matches:ids).slice(0,3).map(id=>benchmarkLink(id)).join(' · ') || '—'}</td>
           <td>${scoped?resultCell(m,scopeId):`<button data-results="${escHtml(m.id)}">${overlap?matches.length:ids.length} ${choosing?"":"›"}</button>`}</td></tr>`;
-      }).join('')}</tbody></table></div>` : `<div class="empty-state">${empty}</div>`);
+      };
+  if (grouped) {
+    const projects=[...groups.values()].sort((a,b)=>field==='name' ? sign*a.name.localeCompare(b.name)
+      : scoped ? b.variants.length-a.variants.length || a.name.localeCompare(b.name)
+      : sign*(a.coverage.size-b.coverage.size) || a.name.localeCompare(b.name));
+    results.innerHTML=switcher+(projects.length ? `<div class="index-scroll"><table class="index-table projects">
+      <thead><tr>${header('name',cn('系统','System'))}<th class="examples">${scoped?cn('基准 / 底座模型','Benchmark / Base model'):cn('评测基准示例','Example benchmarks')}</th>
+      ${scoped?'<th>'+cn('成绩','Score')+'</th>':header('value',cn('基准数','Benchmarks'))}</tr></thead>
+      ${projects.map(({repo,name,variants,coverage})=>`<tbody>
+        <tr><td><button class="project-name" data-project aria-expanded="false">${escHtml(name)}</button>
+          <small><a href="https://github.com/${escHtml(repo)}" target="_blank" rel="noopener noreferrer">${escHtml(repo)} ↗</a></small></td>
+          <td class="examples">${[...coverage].slice(0,3).map(id=>benchmarkLink(id)).join(' · ')}</td>
+          <td>${scoped?cn(variants.length+' 个配置',variants.length+' '+(variants.length===1?'variant':'variants')):coverage.size}</td></tr>
+        ${variants.map(row=>renderRow(row).replace('<tr>','<tr hidden class="variant">')).join('')}
+      </tbody>`).join('')}</table></div>` :
+      `<div class="empty-state">${cn('没有匹配的 GitHub 系统，试试全部方法。','No matching GitHub systems. Try All methods.')}</div>`);
+    syncUrlParams();
+    return;
+  }
+  results.innerHTML = switcher + description + (rows.length ? `<div class="index-scroll"><table class="index-table${models?' model-list':''}${scoped?' scoped':''}"><thead><tr>
+      ${header('name',head+' ('+formatNum(rows.length)+')')}
+      ${models?header('date',cn('发布日期','Released')):''}
+      <th class="examples">${scoped?(models?cn('方法','Method'):cn('底座模型','Base model')):overlap?cn('共同基准示例','Shared benchmarks'):cn('评测基准示例','Example benchmarks')}</th>
+      ${header('value',scoped?cn('原始成绩','Score'):overlap?cn('共同基准','Shared'):cn('基准数','Benchmarks'))}</tr></thead>
+      <tbody>${rows.map(renderRow).join('')}</tbody></table></div>` : `<div class="empty-state">${empty}</div>`);
   syncUrlParams();
 }
 
@@ -2958,6 +3010,17 @@ function bindDirectory() {
     const dir=currentDirectory();
     const {area,selectItem,results,indexAction}=button.dataset;
     let scrollTop=false;
+    if(button.hasAttribute('data-project')) {
+      const open=button.getAttribute('aria-expanded')!=='true';
+      button.setAttribute('aria-expanded',String(open));
+      button.closest('tbody').querySelectorAll('.variant').forEach(row=>row.hidden=!open);
+      return;
+    }
+    if(button.dataset.catalog) {
+      dir.allMethods=button.dataset.catalog==='all';
+      renderDirectory();
+      return;
+    }
     if(button.dataset.order) {
       dir.order=button.dataset.order;
       renderDirectory();
