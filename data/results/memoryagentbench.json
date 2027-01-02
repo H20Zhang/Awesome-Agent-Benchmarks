@@ -647,6 +647,174 @@
           "source_kind": "method-paper"
         }
       ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-eventqa-65536",
+      "primary": false,
+      "label": {
+        "zh": "准确检索 · eventqa_65536（5 个上下文，500 题）· ClickHouse Loom 端到端 memory.ask",
+        "en": "Accurate Retrieval · eventqa_65536 (5 contexts, 500 Qs) · ClickHouse Loom end-to-end memory.ask"
+      },
+      "task": "Answer questions over long event-narrative contexts memorized chunk by chunk",
+      "split": "Accurate_Retrieval eventqa_65536; first 5 contexts, 100 questions each (500)",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · SubEM on answers with inline citation markers removed",
+      "metric": {
+        "id": "substring-exact-match",
+        "family": "accuracy",
+        "label": "Substring Exact Match",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask-eventqa-65536",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 0.99,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#memoryagentbench",
+          "source_locator": "docs/benchmarks/results.md § MemoryAgentBench, row “Accurate retrieval (eventqa_65536)”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/memoryagentbench_ar.json",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "Contexts memorized through memory.set_from_messages and answered by memory.ask (generated answers, not raw memory.search recall); Loom server models from bench/results/models.json: extraction gpt-6-luna; memory.ask answer models claude-opus-5-5 (strong tier) and gpt-6-luna (cheap tier); embeddings text-embedding-3-large; no bench reader or judge. Token F1 0.957. Loom's inline [memory_key] citation markers are removed before scoring",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-factconsolidation-all",
+      "primary": false,
+      "label": {
+        "zh": "FactConsolidation · 全部 8 个上下文（单跳 + 多跳，6K–262K）· ClickHouse Loom 端到端 memory.ask",
+        "en": "FactConsolidation · all 8 contexts (SH + MH, 6K–262K) · ClickHouse Loom end-to-end memory.ask"
+      },
+      "task": "Memory consolidation and outdated-fact handling (Conflict Resolution / Selective Forgetting)",
+      "split": "Conflict_Resolution factconsolidation_; all 8 contexts (single-hop and multi-hop at 6K, 32K, 64K, 262K), 800 questions",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · SubEM on answers with inline citation markers removed",
+      "metric": {
+        "id": "substring-exact-match",
+        "family": "accuracy",
+        "label": "Substring Exact Match",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask-factconsolidation-all",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 0.7725,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#memoryagentbench",
+          "source_locator": "docs/benchmarks/results.md § MemoryAgentBench, row “Conflict resolution (factconsolidation_)”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/memoryagentbench_cr.jsonl",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "618/800 (shown as 0.772 in the results table). Pooled over single-hop and multi-hop, unlike the per-hop tracks above. Loom server models from bench/results/models.json: extraction gpt-6-luna; memory.ask answer models claude-opus-5-5 (strong tier) and gpt-6-luna (cheap tier); embeddings text-embedding-3-large; no bench reader or judge. Token F1 0.227. By context: single-hop 6k 0.93, 32k 0.94, 64k 0.92, 262k 0.89; multi-hop 6k 0.77, 32k 0.71, 64k 0.56, 262k 0.46. Loom's inline [memory_key] citation markers are removed before scoring",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-ruler-qa1-197k",
+      "primary": false,
+      "label": {
+        "zh": "准确检索 · ruler_qa1_197K（1 个上下文，100 题）· ClickHouse Loom 端到端 memory.ask",
+        "en": "Accurate Retrieval · ruler_qa1_197K (1 context, 100 Qs) · ClickHouse Loom end-to-end memory.ask"
+      },
+      "task": "Answer questions over one 197K-token document memorized chunk by chunk",
+      "split": "Accurate_Retrieval ruler_qa1_197K; 1 context, 100 questions",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · SubEM on answers with inline citation markers removed",
+      "metric": {
+        "id": "substring-exact-match",
+        "family": "accuracy",
+        "label": "Substring Exact Match",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask-ruler-qa1-197k",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 0.96,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#memoryagentbench",
+          "source_locator": "docs/benchmarks/results.md § MemoryAgentBench, row “Accurate retrieval (ruler_qa1_197K)”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/memoryagentbench_ruler197k.jsonl",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "One 197K-token document (497 chunks); Loom server models from bench/results/models.json: extraction gpt-6-luna; memory.ask answer models claude-opus-5-5 (strong tier) and gpt-6-luna (cheap tier); embeddings text-embedding-3-large; no bench reader or judge. Token F1 0.097 (answers state the answer and then the supporting memories, so F1 against a short gold is low)",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-icl-banking77",
+      "primary": false,
+      "label": {
+        "zh": "测试时学习 · icl_banking77（1 个上下文，100 题）· ClickHouse Loom 端到端 memory.ask",
+        "en": "Test-Time Learning · icl_banking77 (1 context, 100 Qs) · ClickHouse Loom end-to-end memory.ask"
+      },
+      "task": "Classify customer queries into 77 intent labels using labelled examples memorized earlier",
+      "split": "Test_Time_Learning icl_banking77; 1 context, 100 questions",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · upstream exact_match (post_process, sub_dataset=icl_banking77_5900shot_balance)",
+      "metric": {
+        "id": "exact-match",
+        "family": "accuracy",
+        "label": "Exact Match",
+        "unit": "",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask-icl-banking77",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 0.74,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#memoryagentbench",
+          "source_locator": "docs/benchmarks/results.md § MemoryAgentBench, icl_banking77 exact-match run",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/memoryagentbench_ttl_banking77_exact_match.jsonl",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "74/100; each question asks for exactly one numeric label (0–76); scored with upstream post_process and exact_match from MemoryAgentBench utils/eval_other_utils.py; gpt-6-luna for extraction and answering, text-embedding-3-large embeddings, memory.ask top 10. In a separate run without the one-label instruction, the Loom harness's label-presence rule (gold label appears anywhere in the answer) scored 0.950 (memoryagentbench_ttl_banking77.jsonl); that rule is not the upstream metric",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
     }
   ]
 }

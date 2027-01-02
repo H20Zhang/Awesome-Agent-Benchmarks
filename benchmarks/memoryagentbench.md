@@ -28,7 +28,7 @@
   <img alt="MemoryAgentBench 主轨道成绩对比图（Overall Score）" src="../assets/charts/memoryagentbench-light.svg" width="100%" />
 </picture>
 
-<sub>Overall Score (%) · 44 条已记录结果 · 9 个骨干模型 · 已记录最佳：63.64%（LongMemOS / DeepSeek-V4.1-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memoryagentbench.json)</sub>
+<sub>Overall Score (%) · 48 条已记录结果 · 9 个骨干模型 · 已记录最佳：63.64%（LongMemOS / DeepSeek-V4.1-Flash） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/memoryagentbench.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

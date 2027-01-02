@@ -697,6 +697,91 @@
           "source_kind": "method-paper"
         }
       ]
+    },
+    {
+      "track_id": "clickhouse-loom-fixed-reader-gpt41mini-gpt41-judge",
+      "primary": false,
+      "label": {
+        "zh": "LoCoMo Cat 1–4 · ClickHouse Loom 固定阅读器（GPT-4.1-mini，GPT-4.1 裁判）",
+        "en": "LoCoMo Cat 1–4 · ClickHouse Loom fixed reader (GPT-4.1-mini, GPT-4.1 judge)"
+      },
+      "task": "Long-conversation memory QA across single-hop, multi-hop, temporal, and open-domain categories",
+      "split": "10 conversations, 1,540 non-adversarial QA pairs (Cat 1–4)",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · fixed reader gpt-4.1-mini over memory.search top 10 · judge gpt-4.1",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定阅读器口径：Loom 只负责检索（memory.search），答案由固定的外部阅读器模型生成；与端到端 memory.ask 口径分开记录。",
+        "en": "Fixed-reader arm: Loom only retrieves (memory.search); a pinned external reader writes the answer. Kept apart from the end-to-end memory.ask arm."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-search-gpt41mini-reader",
+          "method": "ClickHouse Loom (memory.search + fixed reader)",
+          "model": "GPT-4.1-mini",
+          "score": 79.7,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#locomo-conversational-qa",
+          "source_locator": "docs/benchmarks/results.md § LoCoMo conversational QA, column “External reader”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/locomo_qa.summary.json",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "All 10 conversations ingested with memory.set_from_messages; reader gpt-4.1-mini over memory.search top 10; binary CORRECT/WRONG judge gpt-4.1. Single-hop 88.8% (n=841), multi-hop 66.0% (n=282), temporal 78.8% (n=321), open-domain 43.8% (n=96); adversarial Cat 5 scored separately as correct abstention: 78.9% (n=446)",
+          "model_id": "gpt-4-1-mini",
+          "method_name": "ClickHouse Loom (memory.search + fixed reader)",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-gpt41-judge",
+      "primary": false,
+      "label": {
+        "zh": "LoCoMo Cat 1–4 · ClickHouse Loom 端到端 memory.ask（GPT-4.1 裁判）",
+        "en": "LoCoMo Cat 1–4 · ClickHouse Loom end-to-end memory.ask (GPT-4.1 judge)"
+      },
+      "task": "Long-conversation memory QA across single-hop, multi-hop, temporal, and open-domain categories",
+      "split": "10 conversations, 1,540 non-adversarial QA pairs (Cat 1–4)",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · judge gpt-4.1",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 89.6,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#locomo-conversational-qa",
+          "source_locator": "docs/benchmarks/results.md § LoCoMo conversational QA, column “memory.ask”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/locomo_qa_ask.summary.json",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "Same ingested memory as the fixed-reader arm; Loom server models from bench/results/models.json: extraction gpt-6-luna; memory.ask answer models claude-opus-5-5 (strong tier) and gpt-6-luna (cheap tier); embeddings text-embedding-3-large; binary CORRECT/WRONG judge gpt-4.1. Single-hop 93.0% (n=841), multi-hop 87.9% (n=282), temporal 87.5% (n=321), open-domain 71.9% (n=96); adversarial Cat 5 scored separately as correct abstention: 90.8% (n=446)",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
     }
   ]
 }

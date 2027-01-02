@@ -515,6 +515,91 @@
           "source_kind": "method-paper"
         }
       ]
+    },
+    {
+      "track_id": "clickhouse-loom-fixed-reader-gpt5-gpt4o-judge",
+      "primary": false,
+      "label": {
+        "zh": "LongMemEval-S · ClickHouse Loom 固定阅读器（GPT-5，官方 GPT-4o 裁判）",
+        "en": "LongMemEval-S · ClickHouse Loom fixed reader (GPT-5, official GPT-4o judge)"
+      },
+      "task": "Long-term conversational memory QA across 500 LongMemEval-S questions",
+      "split": "LongMemEval-S · 500 questions",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · fixed reader gpt-5 (reasoning effort medium), memory.search top 200 · judge gpt-4o-2024-08-06 official prompt",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "固定阅读器口径：Loom 只负责检索（memory.search），答案由固定的外部阅读器模型生成；与端到端 memory.ask 口径分开记录。",
+        "en": "Fixed-reader arm: Loom only retrieves (memory.search); a pinned external reader writes the answer. Kept apart from the end-to-end memory.ask arm."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-search-gpt5-reader",
+          "method": "ClickHouse Loom (memory.search + fixed reader)",
+          "model": "GPT-5",
+          "score": 92.0,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#longmemeval-s",
+          "source_locator": "docs/benchmarks/results.md § LongMemEval-S, column “Reader gpt-5, top 200”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/longmemeval_s.csv",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "460/500 (arm reader_gpt5_k200); all 500 questions, each haystack ingested with memory.set_from_messages; reader gpt-5 at reasoning effort medium over memory.search top 200 hits (rerank builtin:openai, include_top_n_unmatched 120); judge gpt-4o-2024-08-06 with the official LongMemEval prompt. By type: single-session user 98.6%, single-session assistant 91.1%, single-session preference 100.0%, knowledge update 92.3%, temporal reasoning 94.0%, multi-session 85.0%",
+          "model_id": "gpt-5",
+          "method_name": "ClickHouse Loom (memory.search + fixed reader)",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-gpt4o-judge",
+      "primary": false,
+      "label": {
+        "zh": "LongMemEval-S · ClickHouse Loom 端到端 memory.ask（官方 GPT-4o 裁判）",
+        "en": "LongMemEval-S · ClickHouse Loom end-to-end memory.ask (official GPT-4o judge)"
+      },
+      "task": "Long-term conversational memory QA across 500 LongMemEval-S questions",
+      "split": "LongMemEval-S · 500 questions",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · judge gpt-4o-2024-08-06 official prompt",
+      "metric": {
+        "id": "overall-accuracy",
+        "family": "task-success",
+        "label": "Overall accuracy",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 96.6,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#longmemeval-s",
+          "source_locator": "docs/benchmarks/results.md § LongMemEval-S, column “memory.ask”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/longmemeval_s.csv",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "483/500 (arm ask); same ingested memory as the fixed-reader arm; Loom server models from bench/results/models.json: extraction gpt-6-luna; memory.ask answer models claude-opus-5-5 (strong tier) and gpt-6-luna (cheap tier); embeddings text-embedding-3-large; memory.ask ran with no reranker; judge gpt-4o-2024-08-06 with the official LongMemEval prompt. By type: single-session user 97.1%, single-session assistant 100.0%, single-session preference 100.0%, knowledge update 100.0%, temporal reasoning 97.0%, multi-session 91.7%. The source states this is not the fixed-reader configuration normally submitted to the LongMemEval leaderboard",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
     }
   ]
 }

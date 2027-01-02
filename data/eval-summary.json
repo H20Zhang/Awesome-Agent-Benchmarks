@@ -5,8 +5,8 @@
     "benchmarks": 433,
     "benchmarks_with_results": 430,
     "benchmarks_with_charts": 426,
-    "total_tracks": 1189,
-    "total_entries": 8881,
+    "total_tracks": 1199,
+    "total_entries": 8891,
     "unique_models": 455,
     "unique_methods": 1487,
     "saturation_tiers": {
@@ -381,8 +381,8 @@
           }
         ]
       },
-      "entry_count": 45,
-      "unique_methods": 33,
+      "entry_count": 47,
+      "unique_methods": 35,
       "unique_models": 11,
       "source_kinds": [
         "benchmark-paper",
@@ -650,8 +650,8 @@
           }
         ]
       },
-      "entry_count": 34,
-      "unique_methods": 21,
+      "entry_count": 36,
+      "unique_methods": 23,
       "unique_models": 11,
       "source_kinds": [
         "benchmark-paper",
@@ -889,11 +889,12 @@
           }
         ]
       },
-      "entry_count": 21,
-      "unique_methods": 9,
+      "entry_count": 23,
+      "unique_methods": 10,
       "unique_models": 1,
       "source_kinds": [
-        "benchmark-paper"
+        "benchmark-paper",
+        "method-paper"
       ],
       "launch_baseline": {
         "score": 0.833,
@@ -1389,8 +1390,8 @@
           }
         ]
       },
-      "entry_count": 44,
-      "unique_methods": 27,
+      "entry_count": 48,
+      "unique_methods": 28,
       "unique_models": 9,
       "source_kinds": [
         "benchmark-paper",

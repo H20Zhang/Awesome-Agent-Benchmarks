@@ -407,6 +407,90 @@
           "source_kind": "benchmark-paper"
         }
       ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-observation",
+      "primary": false,
+      "label": {
+        "zh": "MemBench 观察式 · 140 题抽样 · ClickHouse Loom 端到端 memory.ask",
+        "en": "MemBench observation · 140-question sample · ClickHouse Loom end-to-end memory.ask"
+      },
+      "task": "Multiple-choice memory QA in the observation scenario",
+      "split": "Observation scenario; 20 questions per type × 7 types (seed 13) = 140 questions",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · multiple-choice accuracy, no judge",
+      "metric": {
+        "id": "choice-accuracy-01",
+        "family": "accuracy",
+        "label": "Choice accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask-observation",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 0.879,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/docs/benchmarks/results.md#membench",
+          "source_locator": "docs/benchmarks/results.md § MemBench, row “Observation”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3567191183b86b76fd9460a3b82c39d648fe1b6b/bench/results/membench_observation.json",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "123/140 correct; Loom server models from bench/results/models.json: extraction gpt-6-luna; memory.ask answer models claude-opus-5-5 (strong tier) and gpt-6-luna (cheap tier); embeddings text-embedding-3-large; multiple-choice letter scored against ground truth, no reader or judge model. Per type: single-hop 0.95, multi-hop 1.00, comparative 0.80, aggregative 0.70, knowledge update 0.85, post-processing 0.95, preference 0.90. Evidence recall at ingest 1.000. A sample, not the full MemBench split or the paper's Table 3 settings",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
+    },
+    {
+      "track_id": "clickhouse-loom-end-to-end-memory-ask-participation",
+      "primary": false,
+      "label": {
+        "zh": "MemBench 参与式 · 140 题抽样 · ClickHouse Loom 端到端 memory.ask",
+        "en": "MemBench participation · 140-question sample · ClickHouse Loom end-to-end memory.ask"
+      },
+      "task": "Multiple-choice memory QA in the participation scenario",
+      "split": "Participation scenario; 20 questions per type × 7 types (seed 13) = 140 questions",
+      "protocol_version": "clickhouse-loom-docs-benchmarks-results · end-to-end memory.ask · multiple-choice accuracy, no judge",
+      "metric": {
+        "id": "choice-accuracy-01",
+        "family": "accuracy",
+        "label": "Choice accuracy (0–1)",
+        "unit": "score",
+        "direction": "higher",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "conditions": {
+        "zh": "端到端产品口径：答案由 Loom 自身的 memory.ask 使用服务端配置的回答模型生成，阅读器未固定；不可与固定阅读器结果直接比较。",
+        "en": "End-to-end product arm: Loom's own memory.ask writes the answer with the server's configured answer models, so the reader is not held fixed. Not comparable with fixed-reader results."
+      },
+      "entries": [
+        {
+          "id": "clickhouse-loom-memory-ask-participation",
+          "method": "ClickHouse Loom (memory.ask, end-to-end)",
+          "score": 0.871,
+          "date": "2026-10-08",
+          "source": "https://github.com/ClickHouse/loom/blob/3d85ac8f99badbf08d7030b4060e9eacd8fc1485/docs/benchmarks/results.md#membench",
+          "source_locator": "docs/benchmarks/results.md § MemBench, row “Participation”",
+          "artifact_source": "https://github.com/ClickHouse/loom/blob/3d85ac8f99badbf08d7030b4060e9eacd8fc1485/bench/results/membench_participation.json",
+          "date_basis": "Date the result artifacts were committed to ClickHouse/loom (bench/results/, commit 5740970)",
+          "conditions": "122/140 correct; Loom server models from bench/results/models.json: extraction gpt-6-luna; memory.ask answer models claude-opus-5-5 (strong tier) and gpt-6-luna (cheap tier); embeddings text-embedding-3-large; multiple-choice letter scored against ground truth, no reader or judge model. Per type: single-hop 0.95, multi-hop 0.90, comparative 0.80, aggregative 0.60, knowledge update 1.00, post-processing 0.95, preference 0.90. Evidence recall at ingest 0.986. A sample, not the full MemBench split or the paper's Table 3 settings",
+          "model_id": null,
+          "method_name": "ClickHouse Loom (memory.ask, end-to-end)",
+          "source_kind": "method-paper"
+        }
+      ]
     }
   ]
 }
