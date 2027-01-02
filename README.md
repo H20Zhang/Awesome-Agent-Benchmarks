@@ -15,21 +15,21 @@ Give your agent a benchmark paper or repo link and ask it to open a PR using [ag
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
 
-## Benchmarks (433)
+## Benchmarks (437)
 
-- [Agent Memory](#registry-memory) (89) — Recall past chats.
+- [Agent Memory](#registry-memory) (90) — Recall past chats.
 - [Retrieval & RAG](#registry-rag) (84) — Find evidence.
-- [Data Analysis](#registry-data) (79) — Query databases.
-- [Coding](#registry-coding) (60) — Write code and fix bugs.
+- [Data Analysis](#registry-data) (80) — Query databases.
+- [Coding](#registry-coding) (61) — Write code and fix bugs.
 - [Computer Use](#registry-gui) (56) — Navigate apps.
-- [Tool Use](#registry-tool) (65) — Chain API calls.
+- [Tool Use](#registry-tool) (66) — Chain API calls.
 - [Resources](#reading-paths) · [Contributing](#contribute)
 
 Newest releases first. Select a benchmark for tasks, results and sources. [How to read scores](#score-guide)
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
 
-## Agent Memory (89)
+## Agent Memory (90)
 
 <!-- DIRECTORY:agent-memory:START -->
 
@@ -66,6 +66,7 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 | [CompAct-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=compact-bench) | 2026-11-19 | 68.5% |
 | [HEAMS](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=heams) | 2026-11-15 | 46% |
 | [AstroMemBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=astromembench) | 2026-11-12 | 65.3% |
+| [CrossLearnBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=crosslearnbench) | 2026-11-07 | 58.1% |
 | [MemoryDojo](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=memorydojo) | 2026-11-06 | 99.7% |
 | [SciValidityBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=scivaliditybench) | 2026-10-26 | 79.8% |
 | [CUE-Mem](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=cue-mem) | 2026-09-26 | 41.9% |
@@ -228,12 +229,13 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-data"></a><a id="registry-data"></a>
 
-## Data Analysis (79)
+## Data Analysis (80)
 
 <!-- DIRECTORY:data-agent:START -->
 
 | Benchmark | Date | Best score |
 |:---|:---|---:|
+| [FinAudit-Benchmark](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=finaudit-benchmark) | 2026-12-23 | 100% |
 | [CloudDBOpsBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=clouddbopsbench) | 2026-12-22 | 42.1% |
 | [LiveGeneBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=livegenebench) | 2026-12-21 | 51.1% |
 | [PostTrainBench-Pro](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=posttrainbench-pro) | 2026-12-20 | 54.6% |
@@ -320,12 +322,13 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
 
-## Coding (60)
+## Coding (61)
 
 <!-- DIRECTORY:coding-swe:START -->
 
 | Benchmark | Date | Best score |
 |:---|:---|---:|
+| [SafeSight Fresh Bug-Fix](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=safesight-fresh-bug-fix) | 2026-12-28 | 50% |
 | [RepoDiet](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=repodiet) | 2026-12-23 | 49.4% |
 | [WebsiteBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=websitebench) | 2026-12-23 | 26.1% |
 | [Production Engineering Benchmark (PEB)](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=peb) | 2026-12-22 | 71% |
@@ -462,12 +465,13 @@ Newest releases first. Select a benchmark for tasks, results and sources. [How t
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
 
-## Tool Use (65)
+## Tool Use (66)
 
 <!-- DIRECTORY:tool-workflow:START -->
 
 | Benchmark | Date | Best score |
 |:---|:---|---:|
+| [SafeSight Agent Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=safesight-agent-bench) | 2026-12-27 | 96.3% |
 | [ALET](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=alet) | 2026-12-23 | 90.9% |
 | [BabelTox](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=babeltox) | 2026-12-23 | 86% |
 | [NextDuplex](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=en&benchmark=nextduplex) | 2026-12-23 | 60.8% |

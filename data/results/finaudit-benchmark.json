@@ -1,0 +1,69 @@
+{
+  "benchmark_id": "finaudit-benchmark",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2027-01-02",
+  "sota_checked_at": "2027-01-02",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "en": "The difference is one verdict. Both systems solve all 24 complete pairs. Selecting only complete pairs changes the denominator and hides that miss. The audit targeted suspect labels and did not independently certify all remaining twins. Keep these results separate from single-turn Track A and the original labels.",
+    "zh": "表中只差一道题。两者在保留完整的 24 对上都全部答对。只看完整配对会改变分母，也会漏掉这次错误。标签复核聚焦可疑题目，剩余孪生题并未全部经过独立审核。解读时应把这批重评分与单轮 Track A 及旧标签成绩分开。"
+  },
+  "tracks": [
+    {
+      "track_id": "twin-both-v094",
+      "primary": true,
+      "label": {
+        "en": "Verdict accuracy (%)",
+        "zh": "判定准确率（%）"
+      },
+      "task": "Read two questions about the same SEC filing. Find and cite a footnote for the supported figure, and abstain when the filing gives only a related measure.",
+      "split": "Both condition, 54 scored items per model after exclusions, low effort for the two configurations shown.",
+      "protocol_version": "FinAudit v0.9.4 · Eight-model leaderboard",
+      "metric": {
+        "id": "verdict-accuracy",
+        "family": "accuracy",
+        "label": "Verdict accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "en": "Both condition, 54 scored items per model after exclusions, low effort for the two configurations shown.",
+        "zh": "采用 both 条件，排除问题标签后每个模型计 54 题，所列两种配置均使用低推理强度。"
+      },
+      "entries": [
+        {
+          "id": "grok-4-7-low",
+          "method": "FinAudit CLI",
+          "model": "grok-4.7-low",
+          "score": 100.0,
+          "date": "2026-12-30",
+          "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+          "source_locator": "Eight-model leaderboard",
+          "conditions": "Both condition, 54 scored items per model after exclusions, low effort for the two configurations shown.",
+          "source_kind": "official-leaderboard",
+          "model_id": "grok-4-7",
+          "method_name": "FinAudit CLI"
+        },
+        {
+          "id": "kimi-k3-low",
+          "method": "FinAudit CLI",
+          "model": "kimi-k3-low",
+          "score": 98.1,
+          "date": "2026-12-30",
+          "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+          "source_locator": "Eight-model leaderboard",
+          "conditions": "Both condition, 54 scored items per model after exclusions, low effort for the two configurations shown.",
+          "source_kind": "official-leaderboard",
+          "model_id": "kimi-k3",
+          "method_name": "FinAudit CLI"
+        }
+      ]
+    }
+  ]
+}

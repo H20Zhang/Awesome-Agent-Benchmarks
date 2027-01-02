@@ -1,5 +1,5 @@
 <a id="top"></a>
-# 🟡 Tool-Use & Enterprise Workflows · 完整饱和度榜单（65 项）
+# 🟡 Tool-Use & Enterprise Workflows · 完整饱和度榜单（66 项）
 
 [首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](tool.md)
 
@@ -8,7 +8,7 @@
 
 **领域** · [记忆](memory.zh-CN.md) · [检索](rag.zh-CN.md) · [数据](data.zh-CN.md) · [编程](coding.zh-CN.md) · [界面](gui.zh-CN.md) · **工具**
 
-**65 个基准** · 🔵 16 前沿（<50%） · 🟡 35 攻坚（50–80%） · 🔴 14 近饱和（≥80%） · ⚪ 0 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-tool) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-tool) · [🏠 返回精简主页](../README.zh-CN.md#registry-tool)
+**66 个基准** · 🔵 16 前沿（<50%） · 🟡 35 攻坚（50–80%） · 🔴 15 近饱和（≥80%） · ⚪ 0 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-tool) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-tool) · [🏠 返回精简主页](../README.zh-CN.md#registry-tool)
 
 <!-- DOMAIN-FULL:AREA:tool-workflow:START -->
 
@@ -73,10 +73,11 @@
 | [**BFCL (Berkeley Function Calling Leaderboard)**](../benchmarks/bfcl.md) <!-- benchmark-id:bfcl --><br><sub>覆盖 V1 单轮多语言 AST、V2 真实众包多语种查询、V3 有状态多轮执行与 V4 联网搜索/记忆/格式敏感度的行业标准函数调用榜单。</sub> | [2024-02-26](https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html)<br><sub>🏛️ 确定性指标</sub> | [📄](https://proceedings.mlr.press/v267/patil25a.html) [💻](https://github.com/ShishirPatil/gorilla) [📦](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard) [🌐](https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html) [🏆](https://gorilla.cs.berkeley.edu/leaderboard.html) [📊](../assets/charts/bfcl-light.svg)<br><sub>📚 [935](https://openalex.org/W7238670041)</sub> | 30 条<br><sub>20 模型</sub> | 66.4% → **77.47%**<br><sub>[FC · Claude Opus 4.5](https://gorilla.cs.berkeley.edu/leaderboard.html) · BFCL V4 Overall Acc…</sub> | 🟡 `▓▓▓▓▓▓▓▓░░` **77%** |
 | [**ToolBench (ToolLLM)**](../benchmarks/toolbench.md) <!-- benchmark-id:toolbench --><br><sub>在 49 个类别的 16,464 个真实 RapidAPI 接口上评测大模型多工具检索、多步调用与决策树规划能力，采用 ToolEval 通过率与胜率打分。</sub> | [2023-07-31](https://arxiv.org/abs/2307.16789)<br><sub>📜 可执行验证</sub> | [📄](https://arxiv.org/abs/2307.16789) [💻](https://github.com/OpenBMB/ToolBench) [📊](../assets/charts/toolbench-light.svg)<br><sub>📚 [3,163](https://openalex.org/W4385474529)</sub> | 19 条<br><sub>5 模型</sub> | **71.1%**<br><sub>[DFSDT · GPT-4](https://arxiv.org/html/2307.16789) · Average Pass Rate (%)</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **71%** |
 
-### 🔴 近饱和（≥80%） · 14
+### 🔴 近饱和（≥80%） · 15
 
 | Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |
 |---|---|---|---|---|---|
+| [**SafeSight Agent Bench**](../benchmarks/safesight-agent-bench.md) <!-- benchmark-id:safesight-agent-bench --> 🆕<br><sub>能否把分散的公开记录整理成准确的结构化答案？</sub> | [2026-12-27](https://github.com/safesightanalytics/safesight-agent/commit/0ad2bc0c1676f9f3e94d3a3d72924fc1bdc729c5)<br><sub>🔭 确定性指标</sub> | [💻](https://github.com/safesightanalytics/safesight-agent) [📦](https://huggingface.co/datasets/safesightanalytics/safesight-agent-bench) [🏆](https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard) [📊](../assets/charts/safesight-agent-bench-light.svg)<br><sub>📚 —</sub> | 2 条<br><sub>2 模型</sub> | **96.25%**<br><sub>[safesight-agent 0… · Gemini 3.8 Flash](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md) · Accuracy (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓▓` **96%** |
 | [**ALET**](../benchmarks/alet.md) <!-- benchmark-id:alet --> 🆕<br><sub>原生多轮土耳其语函数调用基准与 TFCL 榜单（100 段对话、11 领域、剔除 192 个简单停止位后 298 个动作决策位），分析 28 组配置 13,720 条预测并以聚类自助法与 Holm 检验审计小样本榜单显著性，Decision 最高 90.94%、Hard 仅 72.22%。</sub> | [2026-12-23](https://arxiv.org/abs/2612.39880v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.39880v1) [📦](https://huggingface.co/datasets/canbingol/turkish-conversational-tool-call) [📊](../assets/charts/alet-light.svg)<br><sub>📚 [0](https://openalex.org/W7254366670)</sub> | 23 条<br><sub>15 模型</sub> | **90.94%**<br><sub>[Reasoning On · BF… · Gemma 4 26B A4B](https://arxiv.org/html/2612.39880v1) · Decision Accuracy (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **91%** |
 | [**BabelTox**](../benchmarks/babeltox.md) <!-- benchmark-id:babeltox --> 🆕<br><sub>面向多语种与码混合 MCP 工具投毒防御管线的安全基准，覆盖 5 类攻击意图、58 种语言条件、287 条投毒描述与 324 条良性对照（含 108 条困难负样本），在 26 款受害模型扫频上评测 7 条防御管线及翻译/审校层绕过攻击。</sub> | [2026-12-23](https://arxiv.org/abs/2612.39352v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.39352v1) [💻](https://github.com/ARAVIND281/babeltox) [📊](../assets/charts/babeltox-light.svg)<br><sub>📚 [0](https://openalex.org/W7254257963)</sub> | 7 条<br><sub>1 模型</sub> | **0.86**<br><sub>[D3b vet, LLM (tra… · Gemini 2.5 Flash](https://arxiv.org/html/2612.39352v1) · Session-Weighted Catc…</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **86%** |
 | [**TwIntent-Bench**](../benchmarks/twintent-bench.md) <!-- benchmark-id:twintent-bench --> 🆕<br><sub>结合 262 个开源 MCP 服务器（2,644 工具）与 225 对单属性孪生干扰工具的多模态意图路由基准，覆盖 742 条意图 × 3 种日常措辞（2,226 题）与四类决策；17 款模型间接措辞全员掉分 2.8–14.3 点，三措辞全对率均低于 80%。</sub> | [2026-12-23](https://arxiv.org/abs/2612.39366v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.39366v1) [📊](../assets/charts/twintent-bench-light.svg)<br><sub>📚 [0](https://openalex.org/W7254267266)</sub> | 24 条<br><sub>17 模型</sub> | **89%**<br><sub>[Claude Code MCP · Claude Haiku 5.5](https://arxiv.org/html/2612.39366v1) · Intent Accuracy Macro…</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **89%** |

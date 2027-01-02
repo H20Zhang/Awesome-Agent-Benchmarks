@@ -1,5 +1,5 @@
 <a id="top"></a>
-# 🟠 Data Agents · 完整饱和度榜单（79 项）
+# 🟠 Data Agents · 完整饱和度榜单（80 项）
 
 [首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](data.md)
 
@@ -8,7 +8,7 @@
 
 **领域** · [记忆](memory.zh-CN.md) · [检索](rag.zh-CN.md) · **数据** · [编程](coding.zh-CN.md) · [界面](gui.zh-CN.md) · [工具](tool.zh-CN.md)
 
-**79 个基准** · 🔵 18 前沿（<50%） · 🟡 39 攻坚（50–80%） · 🔴 17 近饱和（≥80%） · ⚪ 5 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-data) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-data) · [🏠 返回精简主页](../README.zh-CN.md#registry-data)
+**80 个基准** · 🔵 18 前沿（<50%） · 🟡 39 攻坚（50–80%） · 🔴 18 近饱和（≥80%） · ⚪ 5 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-data) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-data) · [🏠 返回精简主页](../README.zh-CN.md#registry-data)
 
 <!-- DOMAIN-FULL:AREA:data-agent:START -->
 
@@ -79,10 +79,11 @@
 | [**InsightBench**](../benchmarks/insightbench.md) <!-- benchmark-id:insightbench --><br><sub>从提出问题、探索性分析到形成洞见和行动建议的业务分析。</sub> | [2024-07†](https://arxiv.org/abs/2407.06423)<br><sub>↗ 过渡</sub> | [📄](https://arxiv.org/abs/2407.06423) [💻](https://github.com/ServiceNow/insight-bench) [📊](../assets/charts/insightbench-light.svg)<br><sub>📚 [63](https://openalex.org/W4400518691)</sub> | 8 条<br><sub>4 模型</sub> | **0.6**<br><sub>[AgentPoirot · GPT-4o](https://arxiv.org/pdf/2407.06423v4) · insight LLaMA-3-Eval</sub> | 🟡 `▓▓▓▓▓▓░░░░` **60%** |
 | [**DS-1000**](../benchmarks/ds-1000.md) <!-- benchmark-id:ds-1000 --><br><sub>使用七类 Python 数据科学库生成代码，并通过执行检查正确性。</sub> | [2022-11†](https://arxiv.org/abs/2211.11501)<br><sub>🏛️ 可执行验证</sub> | [📄](https://arxiv.org/abs/2211.11501) [📊](../assets/charts/ds-1000-light.svg)<br><sub>📚 [672](https://openalex.org/W4309804142)</sub> | 12 条<br><sub>10 模型</sub> | 43.3% → **59.9%**<br><sub>[GPT-4o](https://ds1000-code-gen.github.io/model_DS1000.html) · Pass@1</sub> | 🟡 `▓▓▓▓▓▓░░░░` **60%** |
 
-### 🔴 近饱和（≥80%） · 17
+### 🔴 近饱和（≥80%） · 18
 
 | Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |
 |---|---|---|---|---|---|
+| [**FinAudit-Benchmark**](../benchmarks/finaudit-benchmark.md) <!-- benchmark-id:finaudit-benchmark --> 🆕<br><sub>年报真的披露了所问的数字吗？</sub> | [2026-12-23](https://github.com/robertmtolan/FinAudit-Benchmark/commit/22e8cad5ae87a952e82ebc66b6784483ce553da1)<br><sub>🔭 确定性指标</sub> | [💻](https://github.com/robertmtolan/FinAudit-Benchmark) [📦](https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark) [🏆](https://finaudit.roberttolan.com) [📊](../assets/charts/finaudit-benchmark-light.svg)<br><sub>📚 —</sub> | 2 条<br><sub>2 模型</sub> | **100%**<br><sub>[FinAudit CLI · Grok 4.7](https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md) · Verdict accuracy (%)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓▓` **100%** |
 | [**Codar-Bio-Bench**](../benchmarks/codar-bio-bench.md) <!-- benchmark-id:codar-bio-bench --> 🆕<br><sub>开放式生物信息学研究基准，涵盖 6 大组学领域的 20 项真实公开数据研究（0.39 MB–16.4 GB，11 中 / 9 英），采用四信号多模态证据评分（347 项研究准则 + 62 个图表源表核验单元 + 误差封顶 + L0–L3 证据分级 + 日志原句轨迹审计）。</sub> | [2026-12-16](https://arxiv.org/abs/2612.25928v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2612.25928v1) [🌐](https://speedai.com/research/codar-bio-bench) [📊](../assets/charts/codar-bio-bench-light.svg)<br><sub>📚 [1](https://openalex.org/W7252632291)</sub> | 15 条<br><sub>7 模型</sub> | **91.76 pts**<br><sub>[Codar · (Medium) · GPT-6.3 Astra](https://arxiv.org/html/2612.25928v1) · Score_20 (0–100)</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **92%** |
 | [**StatValidBench**](../benchmarks/statvalidbench.md) <!-- benchmark-id:statvalidbench --> 🆕<br><sub>评测数据分析代理在 72 道六类统计陷阱模拟题（可执行参考答案）与 20 道统计专家复核公开数据题上的统计结论支撑度，区分代码跑通与统计推断有效。</sub> | [2026-12-16](https://arxiv.org/abs/2612.26972v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2612.26972v1) [💻](https://github.com/liangyou03/StatValidBench) [📊](../assets/charts/statvalidbench-light.svg)<br><sub>📚 [0](https://openalex.org/W7252746434)</sub> | 36 条<br><sub>5 模型</sub> | **97.2%**<br><sub>[StatValidAgent · GPT-5-mini](https://arxiv.org/html/2612.26972v1) · Supported-Answer Rate…</sub> | 🔴 `▓▓▓▓▓▓▓▓▓▓` **97%** |
 | [**FDABench2**](../benchmarks/fdabench2.md) <!-- benchmark-id:fdabench2 --> 🆕<br><sub>跨 15 个企业级数据空间（450 张表、13.6k 文档、68 GB）与 742 条持续工作负载查询的数据智能体空间学习基准，覆盖过程复用、领域知识积累与规则变更前后双边校验。</sub> | [2026-12-10](https://arxiv.org/abs/2612.16865v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2612.16865v1) [💻](https://github.com/fdabench/FDABench2) [📊](../assets/charts/fdabench2-light.svg)<br><sub>📚 [1](https://openalex.org/W7250380876)</sub> | 26 条<br><sub>12 模型</sub> | **0.89 0-1**<br><sub>[Codex + Structure… · Grok 4.6](https://arxiv.org/html/2612.16865v1) · Acc. w/ exp.</sub> | 🔴 `▓▓▓▓▓▓▓▓▓░` **89%** |

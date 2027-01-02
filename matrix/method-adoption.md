@@ -7,7 +7,7 @@
 **Analyze** · [Models](../matrix/model-x-benchmark.md) · **Methods** · [Research gaps](../docs/opportunities.en.md#open-opportunities)
 
 > [!NOTE]
-> **Scope & evidence boundaries:** Aggregated from `data/eval-summary.json` across **430 / 433** benchmarks with structured results, **8891** recorded entries, and **1487** distinct methods/frameworks. Every score retains its native primary-track metric (`↓` = lower is better) and links directly to its original paper, leaderboard, or audit source; adoption count reflects coverage breadth, not quality rank.
+> **Scope & evidence boundaries:** Aggregated from `data/eval-summary.json` across **434 / 437** benchmarks with structured results, **8899** recorded entries, and **1493** distinct methods/frameworks. Every score retains its native primary-track metric (`↓` = lower is better) and links directly to its original paper, leaderboard, or audit source; adoption count reflects coverage breadth, not quality rank.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/method-adoption-en-dark.svg" />
@@ -21,7 +21,7 @@
   <img alt="Agent Benchmark Radar flagship benchmark launch baseline to recorded best progress dumbbell chart" src="../assets/progress-dumbbell-en-light.svg" width="100%" />
 </picture>
 
-[Cross-Benchmark Methods (124)](#cross-methods) · [🟣 Agent Memory (89)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (76)](#adoption-data) · [🔵 Coding & SWE Agents (60)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (56)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (65)](#adoption-tool)
+[Cross-Benchmark Methods (124)](#cross-methods) · [🟣 Agent Memory (90)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (77)](#adoption-data) · [🔵 Coding & SWE Agents (61)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (56)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (66)](#adoption-tool)
 
 <a id="cross-methods"></a>
 ## Cross-Benchmark Methods & Frameworks · 124
@@ -158,7 +158,7 @@ Methods, systems, and baselines evaluated across 2 or more benchmarks (click any
 [Back to top](#top)
 
 <a id="adoption-memory"></a>
-## 🟣 Agent Memory · 89
+## 🟣 Agent Memory · 90
 
 | Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
 |---|---:|---|---|---|---|
@@ -193,6 +193,7 @@ Methods, systems, and baselines evaluated across 2 or more benchmarks (click any
 | [**CompAct-Bench**](../benchmarks/compact-bench.en.md)<br><sub>Post-compaction Avg@3 (%)</sub> | 48 entries<br><sub>12 models</sub> | `Paper` | 68.5%<br><sub>[Claude Opus 5 (Max)](https://arxiv.org/html/2611.25673v1)</sub> | **68.5%**<br><sub>[IRC Compactor (Ma… · Claude Opus 5](https://arxiv.org/html/2611.25673v1)</sub> | [📊 Chart](../assets/charts/compact-bench-light.svg) · [JSON](../data/results/compact-bench.json) |
 | [**HEAMS**](../benchmarks/heams.en.md)<br><sub>Helpful, no leak (%)</sub> | 33 entries<br><sub>1 model</sub> | `Paper` | 45.95%<br><sub>[MilaMem + governance (r…](https://arxiv.org/html/2611.20144v1)</sub> | **45.95%**<br><sub>[MilaMem + governa… · GPT-5.6 Luna](https://arxiv.org/html/2611.20144v1)</sub> | [📊 Chart](../assets/charts/heams-light.svg) · [JSON](../data/results/heams.json) |
 | [**AstroMemBench**](../benchmarks/astromembench.en.md)<br><sub>New-session Mean score (0–1…</sub> | 12 entries<br><sub>1 model</sub> | `Paper` | 65.28<br><sub>[Pi+Mem0 / GLM-5.3-Flash](https://arxiv.org/html/2611.16590v1)</sub> | **65.28**<br><sub>[Pi+Mem0 · GLM-5.3-Flash](https://arxiv.org/html/2611.16590v1)</sub> | [📊 Chart](../assets/charts/astromembench-light.svg) · [JSON](../data/results/astromembench.json) |
+| [**CrossLearnBench**](../benchmarks/crosslearnbench.en.md)<br><sub>Gain (pp)</sub> | 3 entries | `Paper` | — | **16.3 pp**<br><sub>[MIXUA (LLM) + rev… · Mixed (7 config…](https://arxiv.org/pdf/2611.10439v1)</sub> | [📊 Chart](../assets/charts/crosslearnbench-light.svg) · [JSON](../data/results/crosslearnbench.json) |
 | [**MemoryDojo**](../benchmarks/memorydojo.en.md)<br><sub>Optimized Same-Domain BRT… ↓</sub> | 25 entries<br><sub>4 models</sub> | `Paper` | 9.31%<br><sub>[Graphiti / GPT-5.6-Luna](https://arxiv.org/html/2611.09721v1)</sub> | **0.28%**<br><sub>[Graphiti · GPT-5.4-mini](https://arxiv.org/html/2611.09721v1)</sub> | [📊 Chart](../assets/charts/memorydojo-light.svg) · [JSON](../data/results/memorydojo.json) |
 | [**SciValidityBench**](../benchmarks/scivaliditybench.en.md)<br><sub>Raw scientific-use-valid de…</sub> | 4 entries<br><sub>4 models</sub> | `Paper` | — | **0.798**<br><sub>[Qwen3-14B](https://arxiv.org/html/2610.34767v1)</sub> | [📊 Chart](../assets/charts/scivaliditybench-light.svg) · [JSON](../data/results/scivaliditybench.json) |
 | [**CUE-Mem**](../benchmarks/cue-mem.en.md)<br><sub>Implicit Memory Avg. (%)</sub> | 4 entries<br><sub>2 models</sub> | `Paper` | — | **41.9%**<br><sub>[Reflexion · GPT-5.4-mini](https://arxiv.org/html/2609.32574v1)</sub> | [📊 Chart](../assets/charts/cue-mem-light.svg) · [JSON](../data/results/cue-mem.json) |
@@ -347,10 +348,11 @@ Methods, systems, and baselines evaluated across 2 or more benchmarks (click any
 [Back to top](#top)
 
 <a id="adoption-data"></a>
-## 🟠 Data Agents · 76
+## 🟠 Data Agents · 77
 
 | Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
 |---|---:|---|---|---|---|
+| [**FinAudit-Benchmark**](../benchmarks/finaudit-benchmark.en.md)<br><sub>Verdict accuracy (%)</sub> | 2 entries<br><sub>2 models</sub> | `Board` | — | **100%**<br><sub>[FinAudit CLI · Grok 4.7](https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md)</sub> | [📊 Chart](../assets/charts/finaudit-benchmark-light.svg) · [JSON](../data/results/finaudit-benchmark.json) |
 | [**CloudDBOpsBench**](../benchmarks/clouddbopsbench.en.md)<br><sub>Full-task Completion Rate…</sub> | 10 entries<br><sub>3 models</sub> | `Paper` | 42.15%<br><sub>[ReAct · GPT-6.1-sol](https://arxiv.org/html/2612.36383v1)</sub> | **42.15%**<br><sub>[ReAct · GPT-6.1 Sol](https://arxiv.org/html/2612.36383v1)</sub> | [📊 Chart](../assets/charts/clouddbopsbench-light.svg) · [JSON](../data/results/clouddbopsbench.json) |
 | [**LiveGeneBench**](../benchmarks/livegenebench.en.md)<br><sub>Joint Score sqrt(S x M) (0–…</sub> | 24 entries<br><sub>16 models</sub> | `Board` | 0.511<br><sub>[GPT-6.3-Astra (high)…](https://arxiv.org/html/2612.34691v1)</sub> | **0.511**<br><sub>[(high) + Codex · GPT-6.3 Astra](https://arxiv.org/html/2612.34691v1)</sub> | [📊 Chart](../assets/charts/livegenebench-light.svg) · [JSON](../data/results/livegenebench.json) |
 | [**PostTrainBench-Pro**](../benchmarks/posttrainbench-pro.en.md)<br><sub>3-Domain Mean Score (%)</sub> | 18 entries<br><sub>7 models</sub> | `Board` | 54.6%<br><sub>[Claude Opus-5 · Claude…](https://arxiv.org/html/2612.33171v1)</sub> | **54.6%**<br><sub>[Claude Opus-5 (Cl… · Claude Opus 5](https://arxiv.org/html/2612.33171v1)</sub> | [📊 Chart](../assets/charts/posttrainbench-pro-light.svg) · [JSON](../data/results/posttrainbench-pro.json) |
@@ -431,10 +433,11 @@ Methods, systems, and baselines evaluated across 2 or more benchmarks (click any
 [Back to top](#top)
 
 <a id="adoption-coding"></a>
-## 🔵 Coding & SWE Agents · 60
+## 🔵 Coding & SWE Agents · 61
 
 | Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
 |---|---:|---|---|---|---|
+| [**SafeSight Fresh Bug-Fix**](../benchmarks/safesight-fresh-bug-fix.en.md)<br><sub>Resolved (%)</sub> | 1 entry<br><sub>1 model</sub> | `Board` | — | **50%**<br><sub>[safesight-agent 0… · Gemini 3.8 Flash](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> | [JSON](../data/results/safesight-fresh-bug-fix.json) |
 | [**RepoDiet**](../benchmarks/repodiet.en.md)<br><sub>Mean Gated F1 (0–1)</sub> | 5 entries<br><sub>5 models</sub> | `Paper` | 0.494 F1<br><sub>[Claude Code · Claude Op…](https://arxiv.org/html/2612.39207v1)</sub> | **0.494 F1**<br><sub>[Claude Code · Claude Opus 5.5](https://arxiv.org/html/2612.39207v1)</sub> | [📊 Chart](../assets/charts/repodiet-light.svg) · [JSON](../data/results/repodiet.json) |
 | [**WebsiteBench**](../benchmarks/websitebench.en.md)<br><sub>Overall Mc (%)</sub> | 16 entries<br><sub>8 models</sub> | `Board` | 26.1%<br><sub>[Claude Code · Claude Op…](https://arxiv.org/html/2612.39766v1)</sub> | **26.1%**<br><sub>[Claude Code (max) · Claude Opus 5.5](https://arxiv.org/html/2612.39766v1)</sub> | [📊 Chart](../assets/charts/websitebench-light.svg) · [JSON](../data/results/websitebench.json) |
 | [**Production Engineering Benchmark (PEB)**](../benchmarks/peb.en.md)<br><sub>Mean Score (0–1)</sub> | 32 entries<br><sub>22 models</sub> | `Paper` | 0.71<br><sub>[Antigravity CLI · Gemin…](https://arxiv.org/html/2612.37838v1)</sub> | **0.71**<br><sub>[Antigravity CLI… · Gemini 4 Neon](https://arxiv.org/html/2612.37838v1)</sub> | [📊 Chart](../assets/charts/peb-light.svg) · [JSON](../data/results/peb.json) |
@@ -563,10 +566,11 @@ Methods, systems, and baselines evaluated across 2 or more benchmarks (click any
 [Back to top](#top)
 
 <a id="adoption-tool"></a>
-## 🟡 Tool-Use & Enterprise Workflows · 65
+## 🟡 Tool-Use & Enterprise Workflows · 66
 
 | Benchmark | Tested | Sources | Launch Baseline | Best Recorded (Method · Model) | Chart & JSON |
 |---|---:|---|---|---|---|
+| [**SafeSight Agent Bench**](../benchmarks/safesight-agent-bench.en.md)<br><sub>Accuracy (%)</sub> | 2 entries<br><sub>2 models</sub> | `Board` | — | **96.25%**<br><sub>[safesight-agent 0… · Gemini 3.8 Flash](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> | [📊 Chart](../assets/charts/safesight-agent-bench-light.svg) · [JSON](../data/results/safesight-agent-bench.json) |
 | [**ALET**](../benchmarks/alet.en.md)<br><sub>Decision Accuracy (%)</sub> | 23 entries<br><sub>15 models</sub> | `Paper` | 90.94%<br><sub>[Gemma-4-26B-A4B-it (On…](https://arxiv.org/html/2612.39880v1)</sub> | **90.94%**<br><sub>[Reasoning On · BF… · Gemma 4 26B A4B](https://arxiv.org/html/2612.39880v1)</sub> | [📊 Chart](../assets/charts/alet-light.svg) · [JSON](../data/results/alet.json) |
 | [**BabelTox**](../benchmarks/babeltox.en.md)<br><sub>Session-Weighted Catch Rate…</sub> | 7 entries<br><sub>1 model</sub> | `Paper` | 0.86<br><sub>[D3b vet, LLM · Gemini 2…](https://arxiv.org/html/2612.39352v1)</sub> | **0.86**<br><sub>[D3b vet, LLM (tra… · Gemini 2.5 Flash](https://arxiv.org/html/2612.39352v1)</sub> | [📊 Chart](../assets/charts/babeltox-light.svg) · [JSON](../data/results/babeltox.json) |
 | [**NextDuplex**](../benchmarks/nextduplex.en.md)<br><sub>4-Gate Pass Rate (%)</sub> | 14 entries<br><sub>7 models</sub> | `Paper` | 60.8%<br><sub>[ZhiVita-Pro](https://arxiv.org/html/2612.39541v1)</sub> | **60.8%**<br><sub>[Full-Duplex · ZhiVita-Pro](https://arxiv.org/html/2612.39541v1)</sub> | [📊 Chart](../assets/charts/nextduplex-light.svg) · [JSON](../data/results/nextduplex.json) |

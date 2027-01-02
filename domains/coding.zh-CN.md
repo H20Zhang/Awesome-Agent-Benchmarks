@@ -1,5 +1,5 @@
 <a id="top"></a>
-# 🔵 Coding & SWE Agents · 完整饱和度榜单（60 项）
+# 🔵 Coding & SWE Agents · 完整饱和度榜单（61 项）
 
 [首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](coding.md)
 
@@ -8,7 +8,7 @@
 
 **领域** · [记忆](memory.zh-CN.md) · [检索](rag.zh-CN.md) · [数据](data.zh-CN.md) · **编程** · [界面](gui.zh-CN.md) · [工具](tool.zh-CN.md)
 
-**60 个基准** · 🔵 25 前沿（<50%） · 🟡 28 攻坚（50–80%） · 🔴 6 近饱和（≥80%） · ⚪ 1 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-coding) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-coding) · [🏠 返回精简主页](../README.zh-CN.md#registry-coding)
+**61 个基准** · 🔵 25 前沿（<50%） · 🟡 29 攻坚（50–80%） · 🔴 6 近饱和（≥80%） · ⚪ 1 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-coding) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-coding) · [🏠 返回精简主页](../README.zh-CN.md#registry-coding)
 
 <!-- DOMAIN-FULL:AREA:coding-swe:START -->
 
@@ -42,10 +42,11 @@
 | [**Commit0**](../benchmarks/commit0.md) <!-- benchmark-id:commit0 --><br><sub>移除 54 个 Python 开源库的全部核心实现，仅保留公共 API 骨架、PDF 规格文档与完整测试套件，检验智能体从 commit 0 构建整库并借助测试/静态分析迭代修复的能力。</sub> | [2024-12-02](https://arxiv.org/abs/2412.01769)<br><sub>↗ 可执行验证</sub> | [📄](https://arxiv.org/abs/2412.01769) [💻](https://github.com/commit-0/commit0) [🌐](https://commit-0.github.io/) [📊](../assets/charts/commit0-light.svg)<br><sub>📚 [124](https://openalex.org/W4405035083)</sub> | 11 条<br><sub>8 模型</sub> | **29.3%**<br><sub>[SDE-I (Stage 3) · Claude 3.5 Sonn…](https://arxiv.org/html/2412.01769v1) · Unit Test Pass Rate…</sub> | 🔵 `▓▓▓░░░░░░░` **29%** |
 | [**SWE-bench Multimodal**](../benchmarks/swe-bench-multimodal.md) <!-- benchmark-id:swe-bench-multimodal --><br><sub>面向 17 个前端 JavaScript/TypeScript 视觉软件仓库的 619 个含图 GitHub Issue（测试集 517 题），检验多模态代码智能体跨语言与视觉缺陷定位修复能力。</sub> | [2024-10-04](https://arxiv.org/abs/2410.03859)<br><sub>↗ 可执行验证</sub> | [📄](https://arxiv.org/abs/2410.03859) [💻](https://github.com/SWE-bench/SWE-bench) [📦](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multimodal) [🏆](https://www.swebench.com/) [📊](../assets/charts/swe-bench-multimodal-light.svg)<br><sub>📚 [345](https://openalex.org/W4403322180)</sub> | 15 条<br><sub>7 模型</sub> | 12.2% → **35.98%**<br><sub>[Codefuse_Pycfuse_… · o3](https://www.swebench.com/) · % Resolved</sub> | 🔵 `▓▓▓▓░░░░░░` **36%** |
 
-### 🟡 活跃攻坚（50–80%） · 28
+### 🟡 活跃攻坚（50–80%） · 29
 
 | Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |
 |---|---|---|---|---|---|
+| [**SafeSight Fresh Bug-Fix**](../benchmarks/safesight-fresh-bug-fix.md) <!-- benchmark-id:safesight-fresh-bug-fix --> 🆕<br><sub>能否修好近期出现的缺陷，同时保留原有功能？</sub> | [2026-12-28](https://github.com/safesightanalytics/safesight-agent/commit/f8b4a20f7994e3420cabd64d1d76b95a9c761c56)<br><sub>🔭 可执行验证</sub> | [💻](https://github.com/safesightanalytics/safesight-agent) [📦](https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-leaderboard) [🏆](https://huggingface.co/spaces/safesightanalytics/safesight-fresh-bugfix-leaderboard)<br><sub>📚 —</sub> | 1 条<br><sub>1 模型</sub> | **50%**<br><sub>[safesight-agent 0… · Gemini 3.8 Flash](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md) · Resolved (%)</sub> | 🟡 `▓▓▓▓▓░░░░░` **50%** |
 | [**Production Engineering Benchmark (PEB)**](../benchmarks/peb.md) <!-- benchmark-id:peb --> 🆕<br><sub>Arcfront 发布的运行态生产工程基准：41 项覆盖数据、基础设施、ML、SRE 与产品的真实服务与 Git/CI/Deploy 发布任务（10 题公开+31 题私有），结合上线后重放、9 类伤害扣分与暂缓上线计分；40 款模型 12,999 轮评测中 Gemini 4 Neon 以 0.71 均分（严格满分 31%）居首。</sub> | [2026-12-22](https://arxiv.org/abs/2612.37838v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2612.37838v1) [📊](../assets/charts/peb-light.svg)<br><sub>📚 [0](https://openalex.org/W7254219217)</sub> | 32 条<br><sub>22 模型</sub> | **0.71**<br><sub>[Antigravity CLI… · Gemini 4 Neon](https://arxiv.org/html/2612.37838v1) · Mean Score (0–1)</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **71%** |
 | [**ProgramBench Pro**](../benchmarks/programbench-pro.md) <!-- benchmark-id:programbench-pro --> 🆕<br><sub>清华、北大与 Einsia.AI 提出的真实 GUI 应用黑盒重建基准：覆盖 5 类共 37 款成熟开源软件（413 万行源码、3,756 个使用回合与 5.8 万个前后端检查点），8 小时离线重建中最高分仅 69.1%（Claude Sonnet 5.5 max），桌面多媒体类最高仅 52.6%。</sub> | [2026-12-21](https://arxiv.org/abs/2612.33947v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2612.33947v1) [🌐](https://lab.einsia.ai/programbench-pro) [📊](../assets/charts/programbench-pro-light.svg)<br><sub>📚 [0](https://openalex.org/W7254001213)</sub> | 21 条<br><sub>10 模型</sub> | **69.1%**<br><sub>[Claude Code (max) · Claude Sonnet 5…](https://lab.einsia.ai/programbench-pro) · Episode Pass Rate (%)</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **69%** |
 | [**TwinEnv-Bench**](../benchmarks/twinenv-bench.md) <!-- benchmark-id:twinenv-bench --> 🆕<br><sub>覆盖 5 层操作系统环境（E1–E5、31 种机制）共 93 项 Balanced-3 脚本/系统/数据工程任务的反事实孪生容器基准，区分交互暴露型与部署潜伏型偏移；9 款前沿模型（5,022 轨迹）在默认无提示 P0 下由 99.0% 基线通过率崩塌至 48.3% 目标通过率与 33.6% 严格三轮全过。</sub> | [2026-12-17](https://arxiv.org/abs/2612.28863v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2612.28863v1) [💻](https://github.com/TraceLite-AI/TwinEnv-Bench) [📦](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) [🏆](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) [📊](../assets/charts/twinenv-bench-light.svg)<br><sub>📚 [1](https://openalex.org/W7252847781)</sub> | 18 条<br><sub>9 模型</sub> | **67.4%**<br><sub>[Native Tool Agent… · Claude Opus 5.5](https://arxiv.org/html/2612.28863v1) · Target Pass@1 (%)</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **67%** |

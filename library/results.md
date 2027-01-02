@@ -4,17 +4,20 @@
 [返回主入口](../README.zh-CN.md#result-snapshots) · [English](results.en.md) · [近 6 月时间轴](timeline.md) · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [论文方法图谱](../matrix/method-adoption.zh-CN.md) · [评测组合](evaluation-recipes.md) · [多维标签索引](by-facet.md) · [研究空缺与谱系](../docs/opportunities.md)
 
 > [!NOTE]
-> 430 个基准已有结构化结果。SOTA 巡检按饱和度自动排期：已饱和（≥80%）基准默认暂停例行巡检（少数标志性活榜保持 90 天低频复查），前沿/攻坚基准按 14–30 天错峰核验。
+> 434 个基准已有结构化结果。SOTA 巡检按饱和度自动排期：已饱和（≥80%）基准默认暂停例行巡检（少数标志性活榜保持 90 天低频复查），前沿/攻坚基准按 14–30 天错峰核验。
 
-**论文快照**: 323 · **来源快照**: 31 · **榜单快照**: 76 &nbsp;|&nbsp; **SOTA 巡检：** 双周 (14d) `87` · 月度 (30d) `252` · 低频季检 (90d) `24` · 已饱和暂停 `67`
+**论文快照**: 327 · **来源快照**: 31 · **榜单快照**: 76 &nbsp;|&nbsp; **SOTA 巡检：** 双周 (14d) `87` · 月度 (30d) `254` · 低频季检 (90d) `24` · 已饱和暂停 `69`
 
 | Benchmark | 来源类型 | 轨道数 | 上次检查 | 巡检周期 | 下次检查 | 原始记录 |
 |---|---|---:|---|---|---|---|
+| [SafeSight Fresh Bug-Fix](../benchmarks/safesight-fresh-bug-fix.md) <!-- benchmark-id:safesight-fresh-bug-fix --> | 论文快照 | 1 | 2027-01-02 | 月度 (30d) | 2027-02-01 | [JSON](../data/results/safesight-fresh-bug-fix.json) |
+| [SafeSight Agent Bench](../benchmarks/safesight-agent-bench.md) <!-- benchmark-id:safesight-agent-bench --> | 论文快照 | 1 | 2027-01-02 | 已饱和暂停 | — | [JSON](../data/results/safesight-agent-bench.json) |
 | [Auth2State](../benchmarks/auth2state.md) <!-- benchmark-id:auth2state --> | 论文快照 | 4 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/auth2state.json) |
 | [EvolvingResearch Benchmark](../benchmarks/evolvingresearch.md) <!-- benchmark-id:evolvingresearch --> | 论文快照 | 3 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/evolvingresearch.json) |
 | [ALET](../benchmarks/alet.md) <!-- benchmark-id:alet --> | 论文快照 | 2 | 2026-12-28 | 已饱和暂停 | — | [JSON](../data/results/alet.json) |
 | [BabelTox](../benchmarks/babeltox.md) <!-- benchmark-id:babeltox --> | 论文快照 | 1 | 2026-12-28 | 已饱和暂停 | — | [JSON](../data/results/babeltox.json) |
 | [DocLayout-MM-RAG Bench](../benchmarks/doclayout-mm-rag-bench.md) <!-- benchmark-id:doclayout-mm-rag-bench --> | 论文快照 | 3 | 2026-12-28 | 已饱和暂停 | — | [JSON](../data/results/doclayout-mm-rag-bench.json) |
+| [FinAudit-Benchmark](../benchmarks/finaudit-benchmark.md) <!-- benchmark-id:finaudit-benchmark --> | 论文快照 | 1 | 2027-01-02 | 已饱和暂停 | — | [JSON](../data/results/finaudit-benchmark.json) |
 | [H²WA](../benchmarks/h2wa.md) <!-- benchmark-id:h2wa --> | 论文快照 | 3 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/h2wa.json) |
 | [NextDuplex](../benchmarks/nextduplex.md) <!-- benchmark-id:nextduplex --> | 论文快照 | 2 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/nextduplex.json) |
 | [NTCIR-19 R2C2](../benchmarks/ntcir19-r2c2.md) <!-- benchmark-id:ntcir19-r2c2 --> | 论文快照 | 3 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/ntcir19-r2c2.json) |
@@ -198,6 +201,7 @@
 | [DataTrace](../benchmarks/datatrace.md) <!-- benchmark-id:datatrace --> | 论文快照 | 2 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/datatrace.json) |
 | [AstroMemBench](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> | 论文快照 | 2 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/astromembench.json) |
 | [SynthCorp](../benchmarks/synthcorp.md) <!-- benchmark-id:synthcorp --> | 论文快照 | 1 | 2026-12-14 | 已饱和暂停 | — | [JSON](../data/results/synthcorp.json) |
+| [CrossLearnBench](../benchmarks/crosslearnbench.md) <!-- benchmark-id:crosslearnbench --> | 论文快照 | 1 | 2027-01-02 | 月度 (30d) | 2027-02-01 | [JSON](../data/results/crosslearnbench.json) |
 | [MemoryDojo](../benchmarks/memorydojo.md) <!-- benchmark-id:memorydojo --> | 论文快照 | 2 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/memorydojo.json) |
 | [NL2FullStack](../benchmarks/nl2fullstack.md) <!-- benchmark-id:nl2fullstack --> | 论文快照 | 2 | 2026-12-14 | 月度 (30d) | 2027-01-13 | [JSON](../data/results/nl2fullstack.json) |
 | [ARCBench](../benchmarks/arcbench.md) <!-- benchmark-id:arcbench --> | 论文快照 | 2 | 2026-12-05 | 月度 (30d) | 2026-12-29 | [JSON](../data/results/arcbench.json) |

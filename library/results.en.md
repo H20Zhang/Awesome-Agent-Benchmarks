@@ -4,17 +4,20 @@
 [Back to main README](../README.md#result-snapshots) · [中文](results.md) · [Last 6m Timeline](timeline.en.md) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Evaluation recipes](evaluation-recipes.en.md) · [Facet index](by-facet.en.md) · [Opportunities & genealogy](../docs/opportunities.en.md)
 
 > [!NOTE]
-> 430 benchmarks carry structured results. SOTA inspection is saturation-aware: saturated (≥80%) benchmarks default to paused (with iconic live boards on a 90-day quarterly override), while frontier and climbing benchmarks refresh on staggered 14–30 day schedules.
+> 434 benchmarks carry structured results. SOTA inspection is saturation-aware: saturated (≥80%) benchmarks default to paused (with iconic live boards on a 90-day quarterly override), while frontier and climbing benchmarks refresh on staggered 14–30 day schedules.
 
-**Paper snapshot**: 323 · **Source snapshot**: 31 · **Leaderboard snapshot**: 76 &nbsp;|&nbsp; **SOTA Schedule:** Biweekly (14d) `87` · Monthly (30d) `252` · Quarterly (90d) `24` · Paused (sat.) `67`
+**Paper snapshot**: 327 · **Source snapshot**: 31 · **Leaderboard snapshot**: 76 &nbsp;|&nbsp; **SOTA Schedule:** Biweekly (14d) `87` · Monthly (30d) `254` · Quarterly (90d) `24` · Paused (sat.) `69`
 
 | Benchmark | Source type | Tracks | Last Checked | Cadence | Next Check | Raw record |
 |---|---|---:|---|---|---|---|
+| [SafeSight Fresh Bug-Fix](../benchmarks/safesight-fresh-bug-fix.en.md) <!-- benchmark-id:safesight-fresh-bug-fix --> | Paper snapshot | 1 | 2027-01-02 | Monthly (30d) | 2027-02-01 | [JSON](../data/results/safesight-fresh-bug-fix.json) |
+| [SafeSight Agent Bench](../benchmarks/safesight-agent-bench.en.md) <!-- benchmark-id:safesight-agent-bench --> | Paper snapshot | 1 | 2027-01-02 | Paused (sat.) | — | [JSON](../data/results/safesight-agent-bench.json) |
 | [Auth2State](../benchmarks/auth2state.en.md) <!-- benchmark-id:auth2state --> | Paper snapshot | 4 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/auth2state.json) |
 | [EvolvingResearch Benchmark](../benchmarks/evolvingresearch.en.md) <!-- benchmark-id:evolvingresearch --> | Paper snapshot | 3 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/evolvingresearch.json) |
 | [ALET](../benchmarks/alet.en.md) <!-- benchmark-id:alet --> | Paper snapshot | 2 | 2026-12-28 | Paused (sat.) | — | [JSON](../data/results/alet.json) |
 | [BabelTox](../benchmarks/babeltox.en.md) <!-- benchmark-id:babeltox --> | Paper snapshot | 1 | 2026-12-28 | Paused (sat.) | — | [JSON](../data/results/babeltox.json) |
 | [DocLayout-MM-RAG Bench](../benchmarks/doclayout-mm-rag-bench.en.md) <!-- benchmark-id:doclayout-mm-rag-bench --> | Paper snapshot | 3 | 2026-12-28 | Paused (sat.) | — | [JSON](../data/results/doclayout-mm-rag-bench.json) |
+| [FinAudit-Benchmark](../benchmarks/finaudit-benchmark.en.md) <!-- benchmark-id:finaudit-benchmark --> | Paper snapshot | 1 | 2027-01-02 | Paused (sat.) | — | [JSON](../data/results/finaudit-benchmark.json) |
 | [H²WA](../benchmarks/h2wa.en.md) <!-- benchmark-id:h2wa --> | Paper snapshot | 3 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/h2wa.json) |
 | [NextDuplex](../benchmarks/nextduplex.en.md) <!-- benchmark-id:nextduplex --> | Paper snapshot | 2 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/nextduplex.json) |
 | [NTCIR-19 R2C2](../benchmarks/ntcir19-r2c2.en.md) <!-- benchmark-id:ntcir19-r2c2 --> | Paper snapshot | 3 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/ntcir19-r2c2.json) |
@@ -198,6 +201,7 @@
 | [DataTrace](../benchmarks/datatrace.en.md) <!-- benchmark-id:datatrace --> | Paper snapshot | 2 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/datatrace.json) |
 | [AstroMemBench](../benchmarks/astromembench.en.md) <!-- benchmark-id:astromembench --> | Paper snapshot | 2 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/astromembench.json) |
 | [SynthCorp](../benchmarks/synthcorp.en.md) <!-- benchmark-id:synthcorp --> | Paper snapshot | 1 | 2026-12-14 | Paused (sat.) | — | [JSON](../data/results/synthcorp.json) |
+| [CrossLearnBench](../benchmarks/crosslearnbench.en.md) <!-- benchmark-id:crosslearnbench --> | Paper snapshot | 1 | 2027-01-02 | Monthly (30d) | 2027-02-01 | [JSON](../data/results/crosslearnbench.json) |
 | [MemoryDojo](../benchmarks/memorydojo.en.md) <!-- benchmark-id:memorydojo --> | Paper snapshot | 2 | 2026-12-03 | Paused (sat.) | — | [JSON](../data/results/memorydojo.json) |
 | [NL2FullStack](../benchmarks/nl2fullstack.en.md) <!-- benchmark-id:nl2fullstack --> | Paper snapshot | 2 | 2026-12-14 | Monthly (30d) | 2027-01-13 | [JSON](../data/results/nl2fullstack.json) |
 | [ARCBench](../benchmarks/arcbench.en.md) <!-- benchmark-id:arcbench --> | Paper snapshot | 2 | 2026-12-05 | Monthly (30d) | 2026-12-29 | [JSON](../data/results/arcbench.json) |

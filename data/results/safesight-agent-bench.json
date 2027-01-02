@@ -1,0 +1,69 @@
+{
+  "benchmark_id": "safesight-agent-bench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2027-01-02",
+  "sota_checked_at": "2027-01-02",
+  "sota_check_cadence": "paused",
+  "next_sota_check_at": null,
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "en": "Flash passed 385 tasks against 370 for Flash-Lite but averaged 4.29 steps against 3.01. The common cap permits different costs. Both struggle with filing dates, so inspecting family errors is useful near the ceiling. These two sources cover a small fraction of the API variety in ToolBench.",
+    "zh": "Flash 通过 385 题，Flash-Lite 通过 370 题，平均步数分别为 4.29 和 3.01。相同步数上限下实际成本仍有差别。两者都容易在申报日期比较上出错，总分接近满分时更值得查看分项错误。数据来源集中，工具多样性低于 ToolBench。"
+  },
+  "tracks": [
+    {
+      "track_id": "test-400",
+      "primary": true,
+      "label": {
+        "en": "Accuracy (%)",
+        "zh": "准确率（%）"
+      },
+      "task": "Use tools to look up public filings or catalog entries, match records and compute a requested count, ratio or date difference. Return each field in the specified format.",
+      "split": "Held-out test, 400 tasks, 12 steps with harness 0.1.0.",
+      "protocol_version": "safesight-agent 0.1.0 · SafeSight Agent Bench (SEC/CVE tool use)",
+      "metric": {
+        "id": "accuracy",
+        "family": "accuracy",
+        "label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "en": "Held-out test, 400 tasks, 12 steps with harness 0.1.0.",
+        "zh": "保留测试集共 400 题，每题最多 12 步，使用 0.1.0 版框架。"
+      },
+      "entries": [
+        {
+          "id": "gemini-3-8-flash",
+          "method": "safesight-agent 0.1.0",
+          "model": "gemini-3.8-flash",
+          "score": 96.25,
+          "date": "2026-12-28",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "source_locator": "SafeSight Agent Bench (SEC/CVE tool use)",
+          "conditions": "Held-out test, 400 tasks, 12 steps with harness 0.1.0.",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "safesight-agent 0.1.0"
+        },
+        {
+          "id": "gemini-3-5-flash-lite",
+          "method": "safesight-agent 0.1.0",
+          "model": "gemini-3.5-flash-lite",
+          "score": 92.5,
+          "date": "2026-12-28",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "source_locator": "SafeSight Agent Bench (SEC/CVE tool use)",
+          "conditions": "Held-out test, 400 tasks, 12 steps with harness 0.1.0.",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-5-flash-lite",
+          "method_name": "safesight-agent 0.1.0"
+        }
+      ]
+    }
+  ]
+}
