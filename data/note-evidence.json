@@ -43302,13 +43302,13 @@
       "status": "full-text-reviewed",
       "reviewed_at": "2026-12-28",
       "status_text": {
-        "zh": "已阅读原文全部 7 节正文（含通话语料统计表 1、保留集 Fixed 调度 BM25 主结果表 3、行为诊断表 4、检索后信息流失分析第 6.1 节、时间截止曲线图 1、Fixed vs Wait 配对调度表 11 及第 7 节结论与 AI 披露声明），并核验官方项目页与 HuggingFace Synthetic-Stereo-Calls 数据集在线可访问；未独立复现实验。",
-        "en": "Read all 7 main sections of the primary paper (covering call collection Table 1, held-out Fixed-schedule BM25 main Table 3, behavioral diagnostics Table 4, post-search information-loss analysis Section 6.1, deadline curve Figure 1, Fixed vs. Wait paired schedules Table 11, and Section 7 conclusions/AI disclosure), and verified the official project page and HuggingFace Synthetic-Stereo-Calls dataset are accessible online. No independent experiment reproduction."
+        "zh": "已阅读原文全部 7 节正文（含通话语料统计表 1、保留集 Fixed 调度 BM25 主结果表 3、行为诊断表 4、检索后信息流失分析第 6.1 节、时间截止曲线图 1、Fixed vs Wait 配对调度表 11 及第 7 节结论与 AI 披露声明），并核验官方项目页与 Hugging Face 上的 AICC Bench 数据集在线可访问；未独立复现实验。",
+        "en": "Read all 7 main sections of the primary paper (covering call collection Table 1, held-out Fixed-schedule BM25 main Table 3, behavioral diagnostics Table 4, post-search information-loss analysis Section 6.1, deadline curve Figure 1, Fixed vs. Wait paired schedules Table 11, and Section 7 conclusions/AI disclosure), and verified the official project page and the AICC Bench dataset on Hugging Face are accessible online. No independent experiment reproduction."
       },
       "evidence_mode": "quantitative",
       "note_sha256": {
-        "zh": "7ba65f7080534cc199a00261c114d29f9747a6075152c3e0eb0427f98e667a96",
-        "en": "3f1a5b7bb8b568011b742dd99de50638278b458277f065443891de7540ebccdf"
+        "zh": "f6e8fbcd54ccff56ca38cfe4723e22a4c9405b86c848a8f986415d58dcbe99bc",
+        "en": "83daa529d05816ee06dd88d4970c43b3600e34eb1bfd29ee1f4213252ca47063"
       },
       "sources": [
         {
@@ -43331,7 +43331,7 @@
           ]
         },
         {
-          "url": "https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls",
+          "url": "https://huggingface.co/datasets/sungguk/aicc-bench",
           "version": "HuggingFace Dataset",
           "kind": "official-protocol",
           "coverage": [

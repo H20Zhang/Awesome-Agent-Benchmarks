@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-18` |
 | **Core Focus** | Full-duplex streaming voice RAG benchmark (1,092 stereo English calls, 4.81 caller hours, 1,910 questions over Web 979K and Docs 25K BM25 indices) jointly scoring history-conditioned search triggering, evidence delivery, and time-bounded spoken accuracy (5s, 10s, Cut, Full). |
 | **Evaluation Facets** | `Iterative agentic search` · `Live and evolving corpora` · `Multimodal retrieval` · `Reliability and robustness` · `Conversation and long histories` · `Documents and corpora` · `Web and live search` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.30293v1) · [📦 Data](https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls) · [🌐 Project](https://sunggukcha.github.io/aicc-bench/) · [📊 Results JSON](../data/results/aicc-bench.json) · [📚 Citations: 0](https://openalex.org/W7253787053) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.30293v1) · [📦 Data](https://huggingface.co/datasets/sungguk/aicc-bench) · [🌐 Project](https://sunggukcha.github.io/aicc-bench/) · [📊 Results JSON](../data/results/aicc-bench.json) · [📚 Citations: 0](https://openalex.org/W7253787053) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [EvidenceAgentBench](evidenceagentbench.en.md) · [StreamDR](streamdr.en.md) · [InSite-Bench](insite-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
@@ -34,9 +34,9 @@
 <!-- EVIDENCE:reading:START -->
 ## Reading scope
 
-Read all 7 main sections of the primary paper (covering call collection Table 1, held-out Fixed-schedule BM25 main Table 3, behavioral diagnostics Table 4, post-search information-loss analysis Section 6.1, deadline curve Figure 1, Fixed vs. Wait paired schedules Table 11, and Section 7 conclusions/AI disclosure), and verified the official project page and HuggingFace Synthetic-Stereo-Calls dataset are accessible online. No independent experiment reproduction.
+Read all 7 main sections of the primary paper (covering call collection Table 1, held-out Fixed-schedule BM25 main Table 3, behavioral diagnostics Table 4, post-search information-loss analysis Section 6.1, deadline curve Figure 1, Fixed vs. Wait paired schedules Table 11, and Section 7 conclusions/AI disclosure), and verified the official project page and the AICC Bench dataset on Hugging Face are accessible online. No independent experiment reproduction.
 
-[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls)
+[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/sungguk/aicc-bench)
 <!-- EVIDENCE:reading:END -->
 
 <!-- EVIDENCE:method:START -->
@@ -85,4 +85,4 @@ AICC Bench brings 20 ms frame-level full-duplex voice interaction and deadline c
 - **Remaining gap & next control:** Primary held-out evaluations test five local open-weight systems over BM25 (dense retrieval is tested only for cascades in Table 11), omitting proprietary realtime voice APIs, adaptive user simulators/humans, telephony noise, and prosody/barge-in naturalness audits. Next controls should add adaptive callers, noisy 8 kHz telephony tracks, dense/hybrid retrievers for full-duplex models, and matched latency-accuracy sweeps against commercial realtime voice agents.
 <!-- EVIDENCE:limitations:END -->
 
-[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/Scicom-intl/Synthetic-Stereo-Calls)
+[arXiv:2612.30293v1](https://arxiv.org/html/2612.30293v1) · [Project page](https://sunggukcha.github.io/aicc-bench/) · [HuggingFace Dataset](https://huggingface.co/datasets/sungguk/aicc-bench)
