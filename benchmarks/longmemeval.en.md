@@ -28,7 +28,7 @@
   <img alt="LongMemEval primary-track score comparison chart (Overall accuracy)" src="../assets/charts/longmemeval-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 34 recorded entries · 11 backbone models · Best recorded: 91.4% (Hindsight / Gemini 3 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval.json)</sub>
+<sub>Overall accuracy (%) · 36 recorded entries · 11 backbone models · Best recorded: 91.4% (Hindsight / Gemini 3 Pro) · [Model × Benchmark](../matrix/model-x-benchmark.md) · [Method Adoption](../matrix/method-adoption.md) · [Raw JSON](../data/results/longmemeval.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

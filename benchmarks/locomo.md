@@ -28,7 +28,7 @@
   <img alt="LoCoMo 主轨道成绩对比图（Overall accuracy）" src="../assets/charts/locomo-light.svg" width="100%" />
 </picture>
 
-<sub>Overall accuracy (%) · 45 条已记录结果 · 11 个骨干模型 · 已记录最佳：90%（Backboard / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/locomo.json)</sub>
+<sub>Overall accuracy (%) · 47 条已记录结果 · 11 个骨干模型 · 已记录最佳：90%（Backboard / Gemini 2.5 Pro） · [模型 × 基准矩阵](../matrix/model-x-benchmark.zh-CN.md) · [方法覆盖度](../matrix/method-adoption.zh-CN.md) · [原始 JSON](../data/results/locomo.json)</sub>
 <!-- BENCHMARK-SCORES:END -->
 
 <!-- EVIDENCE:reading:START -->

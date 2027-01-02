@@ -366,12 +366,12 @@
 | [LiveDRBench](../benchmarks/livedrbench.en.md) <!-- benchmark-id:livedrbench --> | Paper snapshot | 2 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/livedrbench.json) |
 | [BrowseComp-Plus](../benchmarks/browsecomp-plus.en.md) <!-- benchmark-id:browsecomp-plus --> | Source snapshot | 1 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/browsecomp-plus.json) |
 | [OSWorld-Verified](../benchmarks/osworld-verified.en.md) <!-- benchmark-id:osworld-verified --> | Leaderboard snapshot | 2 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/osworld-verified.json) |
-| [MemoryAgentBench](../benchmarks/memoryagentbench.en.md) <!-- benchmark-id:memoryagentbench --> | Source snapshot | 5 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/memoryagentbench.json) |
+| [MemoryAgentBench](../benchmarks/memoryagentbench.en.md) <!-- benchmark-id:memoryagentbench --> | Source snapshot | 9 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/memoryagentbench.json) |
 | [DABstep](../benchmarks/dabstep.en.md) <!-- benchmark-id:dabstep --> | Leaderboard snapshot | 9 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/dabstep.json) |
 | [τ²-Bench](../benchmarks/tau2-bench.en.md) <!-- benchmark-id:tau2-bench --> | Leaderboard snapshot | 4 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/tau2-bench.json) |
 | [KramaBench](../benchmarks/kramabench.en.md) <!-- benchmark-id:kramabench --> | Leaderboard snapshot | 3 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/kramabench.json) |
 | [DeepResearch Bench](../benchmarks/deepresearch-bench.en.md) <!-- benchmark-id:deepresearch-bench --> | Leaderboard snapshot | 4 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/deepresearch-bench.json) |
-| [MemBench](../benchmarks/membench.en.md) <!-- benchmark-id:membench --> | Paper snapshot | 4 | 2026-12-03 | Paused (sat.) | — | [JSON](../data/results/membench.json) |
+| [MemBench](../benchmarks/membench.en.md) <!-- benchmark-id:membench --> | Paper snapshot | 5 | 2026-12-03 | Paused (sat.) | — | [JSON](../data/results/membench.json) |
 | [SWE-bench-Live](../benchmarks/swe-bench-live.en.md) <!-- benchmark-id:swe-bench-live --> | Leaderboard snapshot | 3 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-live.json) |
 | [LiveSQLBench](../benchmarks/livesqlbench.en.md) <!-- benchmark-id:livesqlbench --> | Leaderboard snapshot | 2 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/livesqlbench.json) |
 | [CRMArena-Pro](../benchmarks/crmarena-pro.en.md) <!-- benchmark-id:crmarena-pro --> | Paper snapshot | 4 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/crmarena-pro.json) |
@@ -394,7 +394,7 @@
 | [MLE-bench](../benchmarks/mle-bench.en.md) <!-- benchmark-id:mle-bench --> | Source snapshot | 1 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/mle-bench.json) |
 | [SWE-bench Multimodal](../benchmarks/swe-bench-multimodal.en.md) <!-- benchmark-id:swe-bench-multimodal --> | Leaderboard snapshot | 2 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-multimodal.json) |
 | [DA-Code](../benchmarks/da-code.en.md) <!-- benchmark-id:da-code --> | Source snapshot | 2 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/da-code.json) |
-| [LongMemEval](../benchmarks/longmemeval.en.md) <!-- benchmark-id:longmemeval --> | Source snapshot | 4 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/longmemeval.json) |
+| [LongMemEval](../benchmarks/longmemeval.en.md) <!-- benchmark-id:longmemeval --> | Source snapshot | 6 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/longmemeval.json) |
 | [WindowsAgentArena](../benchmarks/windowsagentarena.en.md) <!-- benchmark-id:windowsagentarena --> | Paper snapshot | 2 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/windowsagentarena.json) |
 | [SWE-bench Verified](../benchmarks/swe-bench-verified.en.md) <!-- benchmark-id:swe-bench-verified --> | Leaderboard snapshot | 3 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-verified.json) |
 | [ToolSandbox](../benchmarks/toolsandbox.en.md) <!-- benchmark-id:toolsandbox --> | Paper snapshot | 2 | 2026-12-28 | Paused (sat.) | — | [JSON](../data/results/toolsandbox.json) |
@@ -415,7 +415,7 @@
 | [OSWorld](../benchmarks/osworld.en.md) <!-- benchmark-id:osworld --> | Source snapshot | 3 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/osworld.json) |
 | [LiveCodeBench](../benchmarks/livecodebench.en.md) <!-- benchmark-id:livecodebench --> | Leaderboard snapshot | 3 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/livecodebench.json) |
 | [WorkArena](../benchmarks/workarena.en.md) <!-- benchmark-id:workarena --> | Leaderboard snapshot | 2 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/workarena.json) |
-| [LoCoMo](../benchmarks/locomo.en.md) <!-- benchmark-id:locomo --> | Source snapshot | 6 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/locomo.json) |
+| [LoCoMo](../benchmarks/locomo.en.md) <!-- benchmark-id:locomo --> | Source snapshot | 8 | 2026-12-28 | Quarterly (90d) | 2027-03-28 | [JSON](../data/results/locomo.json) |
 | [BFCL (Berkeley Function Calling Leaderboard)](../benchmarks/bfcl.en.md) <!-- benchmark-id:bfcl --> | Leaderboard snapshot | 3 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/bfcl.json) |
 | [WebVoyager](../benchmarks/webvoyager.en.md) <!-- benchmark-id:webvoyager --> | Paper snapshot | 2 | 2026-12-28 | Monthly (30d) | 2027-01-27 | [JSON](../data/results/webvoyager.json) |
 | [VisualWebArena](../benchmarks/visualwebarena.en.md) <!-- benchmark-id:visualwebarena --> | Leaderboard snapshot | 1 | 2026-12-28 | Biweekly (14d) | 2027-01-11 | [JSON](../data/results/visualwebarena.json) |

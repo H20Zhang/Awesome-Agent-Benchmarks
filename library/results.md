@@ -366,12 +366,12 @@
 | [LiveDRBench](../benchmarks/livedrbench.md) <!-- benchmark-id:livedrbench --> | 论文快照 | 2 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/livedrbench.json) |
 | [BrowseComp-Plus](../benchmarks/browsecomp-plus.md) <!-- benchmark-id:browsecomp-plus --> | 来源快照 | 1 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/browsecomp-plus.json) |
 | [OSWorld-Verified](../benchmarks/osworld-verified.md) <!-- benchmark-id:osworld-verified --> | 榜单快照 | 2 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/osworld-verified.json) |
-| [MemoryAgentBench](../benchmarks/memoryagentbench.md) <!-- benchmark-id:memoryagentbench --> | 来源快照 | 5 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/memoryagentbench.json) |
+| [MemoryAgentBench](../benchmarks/memoryagentbench.md) <!-- benchmark-id:memoryagentbench --> | 来源快照 | 9 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/memoryagentbench.json) |
 | [DABstep](../benchmarks/dabstep.md) <!-- benchmark-id:dabstep --> | 榜单快照 | 9 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/dabstep.json) |
 | [τ²-Bench](../benchmarks/tau2-bench.md) <!-- benchmark-id:tau2-bench --> | 榜单快照 | 4 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/tau2-bench.json) |
 | [KramaBench](../benchmarks/kramabench.md) <!-- benchmark-id:kramabench --> | 榜单快照 | 3 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/kramabench.json) |
 | [DeepResearch Bench](../benchmarks/deepresearch-bench.md) <!-- benchmark-id:deepresearch-bench --> | 榜单快照 | 4 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/deepresearch-bench.json) |
-| [MemBench](../benchmarks/membench.md) <!-- benchmark-id:membench --> | 论文快照 | 4 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/membench.json) |
+| [MemBench](../benchmarks/membench.md) <!-- benchmark-id:membench --> | 论文快照 | 5 | 2026-12-03 | 已饱和暂停 | — | [JSON](../data/results/membench.json) |
 | [SWE-bench-Live](../benchmarks/swe-bench-live.md) <!-- benchmark-id:swe-bench-live --> | 榜单快照 | 3 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-live.json) |
 | [LiveSQLBench](../benchmarks/livesqlbench.md) <!-- benchmark-id:livesqlbench --> | 榜单快照 | 2 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/livesqlbench.json) |
 | [CRMArena-Pro](../benchmarks/crmarena-pro.md) <!-- benchmark-id:crmarena-pro --> | 论文快照 | 4 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/crmarena-pro.json) |
@@ -394,7 +394,7 @@
 | [MLE-bench](../benchmarks/mle-bench.md) <!-- benchmark-id:mle-bench --> | 来源快照 | 1 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/mle-bench.json) |
 | [SWE-bench Multimodal](../benchmarks/swe-bench-multimodal.md) <!-- benchmark-id:swe-bench-multimodal --> | 榜单快照 | 2 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-multimodal.json) |
 | [DA-Code](../benchmarks/da-code.md) <!-- benchmark-id:da-code --> | 来源快照 | 2 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/da-code.json) |
-| [LongMemEval](../benchmarks/longmemeval.md) <!-- benchmark-id:longmemeval --> | 来源快照 | 4 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/longmemeval.json) |
+| [LongMemEval](../benchmarks/longmemeval.md) <!-- benchmark-id:longmemeval --> | 来源快照 | 6 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/longmemeval.json) |
 | [WindowsAgentArena](../benchmarks/windowsagentarena.md) <!-- benchmark-id:windowsagentarena --> | 论文快照 | 2 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/windowsagentarena.json) |
 | [SWE-bench Verified](../benchmarks/swe-bench-verified.md) <!-- benchmark-id:swe-bench-verified --> | 榜单快照 | 3 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/swe-bench-verified.json) |
 | [ToolSandbox](../benchmarks/toolsandbox.md) <!-- benchmark-id:toolsandbox --> | 论文快照 | 2 | 2026-12-28 | 已饱和暂停 | — | [JSON](../data/results/toolsandbox.json) |
@@ -415,7 +415,7 @@
 | [OSWorld](../benchmarks/osworld.md) <!-- benchmark-id:osworld --> | 来源快照 | 3 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/osworld.json) |
 | [LiveCodeBench](../benchmarks/livecodebench.md) <!-- benchmark-id:livecodebench --> | 榜单快照 | 3 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/livecodebench.json) |
 | [WorkArena](../benchmarks/workarena.md) <!-- benchmark-id:workarena --> | 榜单快照 | 2 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/workarena.json) |
-| [LoCoMo](../benchmarks/locomo.md) <!-- benchmark-id:locomo --> | 来源快照 | 6 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/locomo.json) |
+| [LoCoMo](../benchmarks/locomo.md) <!-- benchmark-id:locomo --> | 来源快照 | 8 | 2026-12-28 | 低频季检 (90d) | 2027-03-28 | [JSON](../data/results/locomo.json) |
 | [BFCL (Berkeley Function Calling Leaderboard)](../benchmarks/bfcl.md) <!-- benchmark-id:bfcl --> | 榜单快照 | 3 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/bfcl.json) |
 | [WebVoyager](../benchmarks/webvoyager.md) <!-- benchmark-id:webvoyager --> | 论文快照 | 2 | 2026-12-28 | 月度 (30d) | 2027-01-27 | [JSON](../data/results/webvoyager.json) |
 | [VisualWebArena](../benchmarks/visualwebarena.md) <!-- benchmark-id:visualwebarena --> | 榜单快照 | 1 | 2026-12-28 | 双周 (14d) | 2027-01-11 | [JSON](../data/results/visualwebarena.json) |

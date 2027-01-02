@@ -4563,8 +4563,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "7c3d1ef9bbb926b15ece8e1a8b3ae0517e231b303c0f1efd0ed0200f102ed2c9",
-        "en": "90e6d865ccc9eb9bc95654566f0e2f71c6d2c77a1e20bef48f45da88af684821"
+        "zh": "7c83b43df46e19ea945946132a51717da55fbfac23dfd14235ee5fd3681cf362",
+        "en": "2ea372d92d272494db64159efff3af971d2bb7f2f1880c86bd919f55bd757c74"
       }
     },
     "longmemeval": {
@@ -4726,8 +4726,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "36694b9be5c52dd742f901aeb782d213d491877a5d58e626661a9daa8e84fe94",
-        "en": "257341f38d4e225ce31fad119dad57c211791ac41513e5ecb1b265a823bfcd63"
+        "zh": "ab5898a2d4fe42d884cca0787d1292d7a19a1cc070767c3b07c9fa2072cc895e",
+        "en": "fe8e2c161a027a57c2f21bd9e9fed8790dd62d1041d6698a03786a757461236c"
       }
     },
     "memoryagentbench": {
@@ -4893,8 +4893,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "5e223ec4ff2c9e7d1ded77bf1b60b37861e1e7306ce2a0adfeab37aea2b17700",
-        "en": "5fde021aa662bca8492304429f486c56284fb0e93c167aacc7797d00ff7b8891"
+        "zh": "cba3483170f29b42ad89ee573fb01421b3343467207f09f3f9f3065d4f755f9d",
+        "en": "acbba710c15539fad714635782af0410084bc08b06f3dfc3bbd5a4c06c8df046"
       }
     },
     "ama-bench": {
@@ -16232,8 +16232,8 @@
         }
       ],
       "note_sha256": {
-        "zh": "c837d78d06decab2cdf96bb882b6876c23f98feb37b1fe66ee7c929d65416b4c",
-        "en": "c10c6d0dfb0c8bf7d610dcd7bb01b112e43aa7d75a5752445a1d071d70866bc2"
+        "zh": "6823c0cf8a600670baecb355ffad7cc06a47794a803173a3cf929f50c05d261e",
+        "en": "b4e7c8d212d5ffe48a6cf64d463499f04e128e8169295b62616a31c4ab8e5412"
       }
     },
     "lifebench": {
