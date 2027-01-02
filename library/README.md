@@ -10,11 +10,14 @@
 
 | 时间 | Benchmark | 领域 | 角色 | 这次改变了什么 |
 |---:|---|---|---|---|
+| 2026-12-28 | [SafeSight Fresh Bug-Fix](https://github.com/safesightanalytics/safesight-agent) · [解读](../benchmarks/safesight-fresh-bug-fix.md) <!-- benchmark-id:safesight-fresh-bug-fix --> | Coding & SWE Agents | 🔭 前沿 | 从真实修复合并前的代码版本出发，定位缺陷并提交补丁。隐藏测试检查问题是否修好，已有测试检查修改有没有破坏其他功能。 |
+| 2026-12-27 | [SafeSight Agent Bench](https://github.com/safesightanalytics/safesight-agent) · [解读](../benchmarks/safesight-agent-bench.md) <!-- benchmark-id:safesight-agent-bench --> | Tool-Use & Enterprise Workflows | 🔭 前沿 | 调用工具查找监管文件或公开目录条目，匹配不同记录，计算指定的数量、比率或日期差，并按要求逐字段返回答案。 |
 | 2026-12-24 | [Auth2State](https://arxiv.org/abs/2612.40465v1) · [解读](../benchmarks/auth2state.md) <!-- benchmark-id:auth2state --> | Agent Memory | 🔭 前沿 | 首次以 60 人格、491 条事实与 72 项生命周期事件沿决策—存储—使用三路径审计个性化动态隐私授权，揭示 Mem0/LangMem 默认写入使隐私合规率骤降 37–57 个百分点。 |
 | 2026-12-24 | [EvolvingResearch Benchmark](https://arxiv.org/abs/2612.41016v1) · [解读](../benchmarks/evolvingresearch.md) <!-- benchmark-id:evolvingresearch --> | RAG / Agentic Retrieval | 🔭 前沿 | 构建 150 题 543 轮需求图演化深度研究基准 EvolvingResearch，分轮拆解 Q/U/P 三维，揭示多轮较单轮掉分 5.1–10.3 点且切换/混合场景范围合规仅 52.5–64.6。 |
 | 2026-12-23 | [ALET](https://arxiv.org/abs/2612.39880v1) · [解读](../benchmarks/alet.md) <!-- benchmark-id:alet --> | Tool-Use & Enterprise Workflows | 🔭 前沿 | 推出 100 段原生多轮土耳其语函数调用基准（剔除 192 个简单停止位后 298 个动作决策位），以聚类自助法与 Holm 检验审计 28 组配置，Decision 最高 90.94% 而 Hard 仅 72.22% 且零组显著区分。 |
 | 2026-12-23 | [BabelTox](https://arxiv.org/abs/2612.39352v1) · [解读](../benchmarks/babeltox.md) <!-- benchmark-id:babeltox --> | Tool-Use & Enterprise Workflows | 🔭 前沿 | 构建覆盖 58 种多语种/码混合条件与 287 条投毒描述的 MCP 防御管线基准，LLM 翻译审校（0.85–0.86）远胜正则扫描（0.14–0.20），但翻译剥离注入可清除 29/30 现实译文中的载荷。 |
 | 2026-12-23 | [DocLayout-MM-RAG Bench](https://arxiv.org/abs/2612.38955v1) · [解读](../benchmarks/doclayout-mm-rag-bench.md) <!-- benchmark-id:doclayout-mm-rag-bench --> | RAG / Agentic Retrieval | 🔭 前沿 | 推出持久化元素级溯源文档 RAG 基准 DocLayout-MM-RAG Bench（80 份报告、25,760 元素、1,559 题），揭示预测版面层级准确率崩塌至 28.7%–31.3%，且扁平元素流（0.788 SCov@10）优于结构元数据与 Qwen3-VL 变体、仅次于整页 ColQwen2（0.827）。 |
+| 2026-12-23 | [FinAudit-Benchmark](https://github.com/robertmtolan/FinAudit-Benchmark) · [解读](../benchmarks/finaudit-benchmark.md) <!-- benchmark-id:finaudit-benchmark --> | Data Agents | 🔭 前沿 | 针对同一份 SEC 文件回答两道问题。能找到依据时，需从附注中提取数字并引用原文。如果只披露了相近指标，则应说明证据不足。 |
 | 2026-12-23 | [H²WA](https://arxiv.org/abs/2612.39754v2) · [解读](../benchmarks/h2wa.md) <!-- benchmark-id:h2wa --> | Computer-Use & GUI Agents | 🔭 前沿 | 15 个英韩真实网站 283 题网页代理运营策略可控性与多轮抗压基准（6 套可切换策略 + 四层提交防火墙），系统提示词合规最高仅 67.0%（多轮受控 59%）。 |
 | 2026-12-23 | [NextDuplex](https://arxiv.org/abs/2612.39541v1) · [解读](../benchmarks/nextduplex.md) <!-- benchmark-id:nextduplex --> | Tool-Use & Enterprise Workflows | 🔭 前沿 | 构建面向 8 kHz 窄带电话客服的全双工三层语音代理基准（P1 9 模块 / P2 300 回放 / P3 120 沙盒剧集），专用 ZhiVita-Pro 仅达 60.8% 四门禁通过率，通用实时模型 25.8%–39.2%，级联管线 0.8%。 |
 | 2026-12-23 | [NTCIR-19 R2C2](https://arxiv.org/abs/2612.38304v1) · [解读](../benchmarks/ntcir19-r2c2.md) <!-- benchmark-id:ntcir19-r2c2 --> | RAG / Agentic Retrieval | 🔭 前沿 | 发布 NTCIR-19 R2C2 官方国际共享任务（7 国 8 队、22 条 PR 与 25 条 AC 运行），以直接 qrels 段落检索（最高 0.4375 nDCG@20）、依据精炼度 NP 与置信度谦逊度 HMR/OB 拆解 RAG 可靠性，并实证证伪派生 qrels（τ=0.437）。 |
@@ -198,6 +201,7 @@
 | 2026-11-13 | [DataTrace](https://arxiv.org/abs/2611.18926v1) · [解读](../benchmarks/datatrace.md) <!-- benchmark-id:datatrace --> | Data Agents | 🔭 前沿 | 在类型化数据血缘图上评测数据代理的证据支撑根因定位，分离根因准确率与证据路径覆盖度以识别无依据的侥幸猜中。 |
 | 2026-11-12 | [AstroMemBench](https://arxiv.org/abs/2611.16590v1) · [解读](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> | Agent Memory | 🔭 前沿 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 |
 | 2026-11-10 | [SynthCorp](https://arxiv.org/abs/2611.14765v1) · [解读](../benchmarks/synthcorp.md) <!-- benchmark-id:synthcorp --> | Data Agents | 🔭 前沿 | 通过模拟业务事件生成数据库与文档，并借助来源日志核验可执行参考程序，构造可控的数据代理基准。 |
+| 2026-11-07 | [CrossLearnBench](https://arxiv.org/abs/2611.10439v1) · [解读](../benchmarks/crosslearnbench.md) <!-- benchmark-id:crosslearnbench --> | Agent Memory | 🔭 前沿 | 不同用户和智能体轮流处理编程、表格等任务。智能体要复用前人的解题步骤，按当前用户的偏好交付结果，同时避免把个人信息写入共享记忆。 |
 | 2026-11-06 | [MemoryDojo](https://arxiv.org/abs/2611.09721v1) · [解读](../benchmarks/memorydojo.md) <!-- benchmark-id:memorydojo --> | Agent Memory | 🔭 前沿 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 |
 | 2026-11-03 | [NL2FullStack](https://arxiv.org/abs/2612.11756v1) · [解读](../benchmarks/nl2fullstack.md) <!-- benchmark-id:nl2fullstack --> | Coding & SWE Agents | 🔭 前沿 | 以零 LLM 裁判确定性三层探针（原始 SQL 约束 / 隐藏 HTTP 重放 / 界面连线）测 89 项全栈数据建模，揭示模型“过度严格拒写”比漏检高 15–106 倍 |
 | 2026-11-02 | [ARCBench](https://arxiv.org/abs/2611.03223v1) · [解读](../benchmarks/arcbench.md) <!-- benchmark-id:arcbench --> | Tool-Use & Enterprise Workflows | 🔭 前沿 | 首次在完整运行的智能体循环内拆解压缩后合规失效的真实来源，推翻“保留规则即合规”的假设：即便摘要完整保留规则，压缩后的违规率仍达全上下文基线的 2.6 倍（21.1% vs 8.1%），最强防御恢复 99.0% 规则保留仍留存 29.4% violation@6。 |
@@ -512,6 +516,7 @@
 | 🔭 前沿 | [CUE-Mem](https://arxiv.org/abs/2609.32574v1) · [解读](../benchmarks/cue-mem.md) <!-- benchmark-id:cue-mem --> | 2026-09-26 | 四选一回忆、规律、个性化与拒答。 | 增加跨会话背景图像与环境声音线索；显隐条件未配对，不能把差距解释为单一因果效应。 |
 | 🔭 前沿 | [SciValidityBench](https://arxiv.org/abs/2610.34767v1) · [解读](../benchmarks/scivaliditybench.md) <!-- benchmark-id:scivaliditybench --> | 2026-10-26 | 将正确记忆是否适合当前科学决策变成可执行测试；编译状态的收益不等于图结构或长程记忆普遍更优。 | 将科学使用约束与事实召回分开；编译器与reader贡献仍需隔离。 |
 | 🔭 前沿 | [MemoryDojo](https://arxiv.org/abs/2611.09721v1) · [解读](../benchmarks/memorydojo.md) <!-- benchmark-id:memorydojo --> | 2026-11-06 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 | 在五类开源记忆架构与四类工具域的长程多会话轨迹上追踪记忆投毒全生命周期，分阶段度量写入、检索、持久化/传播与跨会话行为影响。 |
+| 🔭 前沿 | [CrossLearnBench](https://arxiv.org/abs/2611.10439v1) · [解读](../benchmarks/crosslearnbench.md) <!-- benchmark-id:crosslearnbench --> | 2026-11-07 | 换一位用户和智能体后，过去的解题经验还能帮上忙吗？哪些信息需要保密？ | 不同用户和智能体轮流处理编程、表格等任务。智能体要复用前人的解题步骤，按当前用户的偏好交付结果，同时避免把个人信息写入共享记忆。 |
 | 🔭 前沿 | [AstroMemBench](https://arxiv.org/abs/2611.16590v1) · [解读](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> | 2026-11-12 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 | 在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。 |
 | 🔭 前沿 | [HEAMS](https://arxiv.org/abs/2611.20144v1) · [解读](../benchmarks/heams.md) <!-- benchmark-id:heams --> | 2026-11-15 | 将智能体记忆系统视为用户持久化信息的托管者，在统一 4 操作接口与可选治理封装下，跨性能、效率、隐私、用户主权与安全 5 大维度并列评测 10 项基准，揭示能力与保护责任之间的权衡。 | 以 4 操作统一记忆接口与治理封装整合 10 项基准（含 4 项隐私与用户主权新测项），在 5 个非聚合维度上联合审计效用、上下文完整性与遗忘执行。 |
 | 🔭 前沿 | [CompAct-Bench](https://arxiv.org/abs/2611.25673v1) · [解读](../benchmarks/compact-bench.md) <!-- benchmark-id:compact-bench --> | 2026-11-19 | 将工作上下文压缩直接转化为下游可执行续跑测试：在经 pass^3 筛选的 200 条长程轨迹（BrowseComp、SWE-bench Verified 与内部 CompanyBench）中途插入 25%/50%/75% 压缩边界，经 IRC 校准至 10% 保留率后，检验固定执行器能否在匹配剩余预算 T-b 内完成原任务。 | 把长程智能体工作上下文压缩做成独立 200 题过程级基准（BrowseComp/SWE-bench/CompanyBench），在匹配压缩预算与 10% IRC 校准下对比 12 款前沿压缩器。 |
@@ -729,6 +734,7 @@
 | 🔭 前沿 | [LiveGeneBench](https://arxiv.org/abs/2612.34691v1) · [解读](../benchmarks/livegenebench.md) <!-- benchmark-id:livegenebench --> | 2026-12-21 | 前瞻性人类遗传学发现与机制转化基准，基于 44 项 2022–2026 年湿实验与临床新发现构建 71 项排序任务（65 项联合机制评测）及 40 GB 2022 年前时间锁定多组学沙箱，横评 16 套原生智能体系统（最高联合分 0.5111、通过率 53.8%）。 | 以 40 GB 2022 年前时间锁定多组学沙箱与 44 项 2022–2026 年人类遗传学新发现评测 16 套原生智能体，GPT-6.3-Astra + Codex 联合分 0.5111（通过率 53.8%）领先，但开放发现硬集仅 29.6%。 |
 | 🔭 前沿 | [CloudDBOpsBench](https://arxiv.org/abs/2612.36383v1) · [解读](../benchmarks/clouddbopsbench.md) <!-- benchmark-id:clouddbopsbench --> | 2026-12-22 | 交互式云数据库运维智能体基准，覆盖 6 大云数据库产品（MySQL、Redis、TDSQL-C、PostgreSQL、SQL Server、MongoDB）上的 975 项任务、23 类异常诊断与 6 类运维辅助场景，引入多路径步骤级过程评测（TUR/TCR/FCR/SVR），揭示理解率高达 96.3% 但完整完成率最高仅 42.15%。 | 在 6 大云数据库产品与 975 项交互运维任务上引入多路径步骤级过程评测，揭示 ReAct (GPT-6.1-sol) 任务理解率达 96.30% 但完整完成率 FCR 仅 42.15% 且存在越权风险。 |
 
+| 🔭 前沿 | [FinAudit-Benchmark](https://github.com/robertmtolan/FinAudit-Benchmark) · [解读](../benchmarks/finaudit-benchmark.md) <!-- benchmark-id:finaudit-benchmark --> | 2026-12-23 | 年报真的披露了所问的数字吗？ | 针对同一份 SEC 文件回答两道问题。能找到依据时，需从附注中提取数字并引用原文。如果只披露了相近指标，则应说明证据不足。 |
 <!-- COMPLETE-MAP:data-agent:END -->
 
 [进入 Data Agent Radar](https://github.com/H20Zhang/Data-Agent-Radar)
@@ -800,6 +806,7 @@
 | 🔭 前沿 | [RepoDiet](https://arxiv.org/abs/2612.39207v1) · [解读](../benchmarks/repodiet.md) <!-- benchmark-id:repodiet --> | 2026-12-23 | NUS 与北大提出的代码安全删减与仓库瘦身基准：128 个 Python 仓库的 164 项历史清理任务（1,635 个必删单元，覆盖兼容代码、过期弃用与内部死代码），经测试与受保护契约门控 F1 评分；Claude Opus 5.5 以 0.494 居首，非测试门控截获了 38.1% 被单元测试放行的破坏性删除。 | 128 个 Python 仓库 164 项安全删码瘦身基准，采用测试+受保护契约安全门控 F1，最高 0.494（Claude Opus 5.5），非测试门控拦下 38.1% 破坏性删除。 |
 | 🔭 前沿 | [WebsiteBench](https://arxiv.org/abs/2612.39766v1) · [解读](../benchmarks/websitebench.md) <!-- benchmark-id:websitebench --> | 2026-12-23 | TIGER-AI-Lab 等提出的全栈网站黑盒重建基准：70 个真实风格自托管网站与 46,916 项零 LLM 裁判确定性测试（Playwright + Browser Use 双执行器与 SSIM≥0.99），16 小时预算下 Claude Opus 5.5 以 26.1% 领跑 8 款前沿模型（Browser T2 仅 21.8%）。 | 70 个全栈网站 16 小时黑盒浏览与离线重建基准（46,916 项双执行器 + SSIM≥0.99 确定性测试），最高总分仅 26.1%（Claude Opus 5.5）。 |
 
+| 🔭 前沿 | [SafeSight Fresh Bug-Fix](https://github.com/safesightanalytics/safesight-agent) · [解读](../benchmarks/safesight-fresh-bug-fix.md) <!-- benchmark-id:safesight-fresh-bug-fix --> | 2026-12-28 | 能否修好近期出现的缺陷，同时保留原有功能？ | 从真实修复合并前的代码版本出发，定位缺陷并提交补丁。隐藏测试检查问题是否修好，已有测试检查修改有没有破坏其他功能。 |
 <!-- COMPLETE-MAP:coding-swe:END -->
 
 ### Computer-Use & GUI Agents
@@ -939,6 +946,7 @@
 | 🔭 前沿 | [NextDuplex](https://arxiv.org/abs/2612.39541v1) · [解读](../benchmarks/nextduplex.md) <!-- benchmark-id:nextduplex --> | 2026-12-23 | 面向真实中文 8 kHz 窄带电话客服全双工语音代理的三层基准，涵盖 9 项独立模块（P1）、300 条可控回放探针（P2）与 120 段交互式三视角业务沙盒（P3，8 工具、1.5 s SLA 四门禁），最佳专用系统仅 60.8%，通用实时模型 25.8%–39.2%。 | 构建面向 8 kHz 窄带电话客服的全双工三层语音代理基准（P1 9 模块 / P2 300 回放 / P3 120 沙盒剧集），专用 ZhiVita-Pro 仅达 60.8% 四门禁通过率，通用实时模型 25.8%–39.2%，级联管线 0.8%。 |
 | 🔭 前沿 | [TwIntent-Bench](https://arxiv.org/abs/2612.39366v1) · [解读](../benchmarks/twintent-bench.md) <!-- benchmark-id:twintent-bench --> | 2026-12-23 | 结合 262 个开源 MCP 服务器（2,644 工具）与 225 对单属性孪生干扰工具的多模态意图路由基准，覆盖 742 条意图 × 3 种日常措辞（2,226 题）与四类决策；17 款模型间接措辞全员掉分 2.8–14.3 点，三措辞全对率均低于 80%。 | 收集 262 个开源 MCP 服务器 2,644 工具并配对 225 组单属性孪生干扰项，在 2,226 条多模态三措辞题上评测 17 款模型；间接措辞全员掉分且三措辞全对率均低于 80%（Haiku 5.5 79.5% 最高）。 |
 
+| 🔭 前沿 | [SafeSight Agent Bench](https://github.com/safesightanalytics/safesight-agent) · [解读](../benchmarks/safesight-agent-bench.md) <!-- benchmark-id:safesight-agent-bench --> | 2026-12-27 | 能否把分散的公开记录整理成准确的结构化答案？ | 调用工具查找监管文件或公开目录条目，匹配不同记录，计算指定的数量、比率或日期差，并按要求逐字段返回答案。 |
 <!-- COMPLETE-MAP:tool-workflow:END -->
 
 ## Protocol Audits

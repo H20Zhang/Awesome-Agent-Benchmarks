@@ -46540,6 +46540,270 @@
           "kind": "limitations"
         }
       ]
+    },
+    "crosslearnbench": {
+      "status": "primary-protocol-reviewed",
+      "reviewed_at": "2027-01-02",
+      "status_text": {
+        "en": "Reviewed the linked evaluation protocol and reported results. No independent rerun.",
+        "zh": "已核对所链接的评测协议和报告结果，未独立复跑。"
+      },
+      "evidence_mode": "quantitative",
+      "note_sha256": {
+        "en": "8ea7985942b45011ae775b9cb299b38ae7d6578005e09cee94bddcb5134bc379",
+        "zh": "041bb59d644cfa46f4a44e7e00e104f0fc06d9e6f8e6e74e6e8a09393326240e"
+      },
+      "sources": [
+        {
+          "url": "https://arxiv.org/pdf/2611.10439v1",
+          "version": "arXiv 2611.10439v1",
+          "kind": "official-protocol",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "results",
+          "kind": "quantitative",
+          "source_url": "https://arxiv.org/pdf/2611.10439v1",
+          "source_locator": "Table 2",
+          "row_ids": [
+            "GLOBAL only",
+            "MIXUA (LLM)",
+            "MIXUA (LLM) + review"
+          ],
+          "conditions": {
+            "en": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope.",
+            "zh": "固定分配的第 2 至 3 轮，每个作用域最多检索 4 万字符，取三次运行相对无记忆基线的平均通过率增量。"
+          },
+          "metric_labels": {
+            "en": [
+              "Gain (pp)"
+            ],
+            "zh": [
+              "通过率增量（百分点）"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ]
+    },
+    "finaudit-benchmark": {
+      "status": "primary-protocol-reviewed",
+      "reviewed_at": "2027-01-02",
+      "status_text": {
+        "en": "Reviewed the linked evaluation protocol and reported results. No independent rerun.",
+        "zh": "已核对所链接的评测协议和报告结果，未独立复跑。"
+      },
+      "evidence_mode": "quantitative",
+      "note_sha256": {
+        "en": "0a54e14d944b7dcbf3a55e7623ca56a140c6ddd88fb72096a12279ee042608e9",
+        "zh": "81dbc51594bbb928402ead7eea4530ae29fa89c601aa4badb841f29c357e2622"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+          "version": "FinAudit v0.9.4",
+          "kind": "official-protocol",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "results",
+          "kind": "quantitative",
+          "source_url": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+          "source_locator": "Eight-model leaderboard",
+          "row_ids": [
+            "grok-4.7-low",
+            "kimi-k3-low"
+          ],
+          "conditions": {
+            "en": "Both condition, 54 scored items per model after exclusions, low effort for the two configurations shown.",
+            "zh": "采用 both 条件，排除问题标签后每个模型计 54 题，所列两种配置均使用低推理强度。"
+          },
+          "metric_labels": {
+            "en": [
+              "Verdict accuracy (%)"
+            ],
+            "zh": [
+              "判定准确率（%）"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ]
+    },
+    "safesight-fresh-bug-fix": {
+      "status": "primary-protocol-reviewed",
+      "reviewed_at": "2027-01-02",
+      "status_text": {
+        "en": "Reviewed the linked evaluation protocol and reported results. No independent rerun.",
+        "zh": "已核对所链接的评测协议和报告结果，未独立复跑。"
+      },
+      "evidence_mode": "quantitative",
+      "note_sha256": {
+        "en": "823348cabb53ef24816996070a1b14a4e62e1a16bcecb87040c952a6888d46a3",
+        "zh": "e37ca1979fec39f809815ac6e07cd390f60374c4db2b403da2f9e2897638a4f8"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "version": "safesight-agent 0.2.0",
+          "kind": "official-protocol",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "results",
+          "kind": "quantitative",
+          "source_url": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "source_locator": "SafeSight Fresh Bug-Fix (monthly coding)",
+          "row_ids": [
+            "gemini-3.8-flash"
+          ],
+          "conditions": {
+            "en": "December 2026, 30 tasks, 30 model turns per task, harness 0.2.0.",
+            "zh": "2026 年 12 月题集共 30 题，每题最多 30 个模型回合，框架版本为 0.2.0。"
+          },
+          "metric_labels": {
+            "en": [
+              "Resolved (%)"
+            ],
+            "zh": [
+              "解决率（%）"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ]
+    },
+    "safesight-agent-bench": {
+      "status": "primary-protocol-reviewed",
+      "reviewed_at": "2027-01-02",
+      "status_text": {
+        "en": "Reviewed the linked evaluation protocol and reported results. No independent rerun.",
+        "zh": "已核对所链接的评测协议和报告结果，未独立复跑。"
+      },
+      "evidence_mode": "quantitative",
+      "note_sha256": {
+        "en": "4d27704e127ab5f318771b42fa9164f75f2ca2b3e198704bd53d5b45ed9ad892",
+        "zh": "1ebd9247f76ed72b621697b70bb24734d478f48a8705c057dba276001d09b10d"
+      },
+      "sources": [
+        {
+          "url": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "version": "safesight-agent 0.1.0",
+          "kind": "official-protocol",
+          "coverage": [
+            "method",
+            "experimental_setup",
+            "results",
+            "limitations"
+          ]
+        }
+      ],
+      "blocks": [
+        {
+          "id": "reading",
+          "kind": "reading"
+        },
+        {
+          "id": "method",
+          "kind": "method"
+        },
+        {
+          "id": "setup",
+          "kind": "setup"
+        },
+        {
+          "id": "results",
+          "kind": "quantitative",
+          "source_url": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "source_locator": "SafeSight Agent Bench (SEC/CVE tool use)",
+          "row_ids": [
+            "gemini-3.8-flash",
+            "gemini-3.5-flash-lite"
+          ],
+          "conditions": {
+            "en": "Held-out test, 400 tasks, 12 steps with harness 0.1.0.",
+            "zh": "保留测试集共 400 题，每题最多 12 步，使用 0.1.0 版框架。"
+          },
+          "metric_labels": {
+            "en": [
+              "Accuracy (%)"
+            ],
+            "zh": [
+              "准确率（%）"
+            ]
+          }
+        },
+        {
+          "id": "limitations",
+          "kind": "limitations"
+        }
+      ]
     }
   }
 }

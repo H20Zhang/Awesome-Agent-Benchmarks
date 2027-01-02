@@ -1,0 +1,56 @@
+{
+  "benchmark_id": "safesight-fresh-bug-fix",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2027-01-02",
+  "sota_checked_at": "2027-01-02",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-02-01",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "en": "Go accounts for 12 of the 15 successes and 14 of the 30 tasks. A shift in language mix could move next month’s score without any model change. Compare on identical slices with matching budgets. Recent merges reduce exposure risk but cannot establish training-data absence.",
+    "zh": "15 个成功案例中有 12 个来自 Go，而 Go 题共 14 道。即使模型保持不变，下个月的语言构成变化也可能改变总分。比较时应固定月份和预算。近期合并只能降低提前见过答案的风险，无法证明训练数据中没有相关代码。"
+  },
+  "tracks": [
+    {
+      "track_id": "december-2026",
+      "primary": true,
+      "label": {
+        "en": "Resolved (%)",
+        "zh": "解决率（%）"
+      },
+      "task": "Start from the commit before a real bug fix and submit a patch. Hidden regression tests check the repair, while existing tests check that other behavior survives.",
+      "split": "December 2026, 30 tasks, 30 model turns per task, harness 0.2.0.",
+      "protocol_version": "safesight-agent 0.2.0 · SafeSight Fresh Bug-Fix (monthly coding)",
+      "metric": {
+        "id": "resolved",
+        "family": "accuracy",
+        "label": "Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ]
+      },
+      "conditions": {
+        "en": "December 2026, 30 tasks, 30 model turns per task, harness 0.2.0.",
+        "zh": "2026 年 12 月题集共 30 题，每题最多 30 个模型回合，框架版本为 0.2.0。"
+      },
+      "entries": [
+        {
+          "id": "gemini-3-8-flash",
+          "method": "safesight-agent 0.2.0",
+          "model": "gemini-3.8-flash",
+          "score": 50.0,
+          "date": "2026-12-28",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "source_locator": "SafeSight Fresh Bug-Fix (monthly coding)",
+          "conditions": "December 2026, 30 tasks, 30 model turns per task, harness 0.2.0.",
+          "source_kind": "official-leaderboard",
+          "model_id": "gemini-3-8-flash",
+          "method_name": "safesight-agent 0.2.0"
+        }
+      ]
+    }
+  ]
+}

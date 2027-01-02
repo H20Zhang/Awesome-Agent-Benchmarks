@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="latest-radar-zh-dark-title latest-radar-zh-dark-desc">
   <title id="latest-radar-zh-dark-title">最新基准视觉雷达与近 6 个月领域动量</title>
-  <desc id="latest-radar-zh-dark-desc">近 6 个月共收录 279 项基准（Agent Memory 61、RAG 51、Data Agents 52），并展示最新 6 项基准动态。</desc>
+  <desc id="latest-radar-zh-dark-desc">近 6 个月共收录 283 项基准（Agent Memory 62、RAG 51、Data Agents 53），并展示最新 6 项基准动态。</desc>
   <defs>
     <clipPath id="latest-radar-zh-dark-bar-0"><path d="M 59.7 266 L 59.7 262.0 Q 59.7 258 63.7 258 L 91.7 258 Q 95.7 258 95.7 262.0 L 95.7 266 Z"/></clipPath>
     <clipPath id="latest-radar-zh-dark-bar-1"><path d="M 127.1 266 L 127.1 252.5 Q 127.1 248 131.6 248 L 158.6 248 Q 163.1 248 163.1 252.5 L 163.1 266 Z"/></clipPath>
     <clipPath id="latest-radar-zh-dark-bar-2"><path d="M 194.6 266 L 194.6 224.5 Q 194.6 220 199.1 220 L 226.1 220 Q 230.6 220 230.6 224.5 L 230.6 266 Z"/></clipPath>
     <clipPath id="latest-radar-zh-dark-bar-3"><path d="M 262 266 L 262 243.5 Q 262 239 266.5 239 L 293.5 239 Q 298 239 298 243.5 L 298 266 Z"/></clipPath>
     <clipPath id="latest-radar-zh-dark-bar-4"><path d="M 329.4 266 L 329.4 258.5 Q 329.4 254 333.9 254 L 360.9 254 Q 365.4 254 365.4 258.5 L 365.4 266 Z"/></clipPath>
-    <clipPath id="latest-radar-zh-dark-bar-5"><path d="M 396.9 266 L 396.9 200.5 Q 396.9 196 401.4 196 L 428.4 196 Q 432.9 196 432.9 200.5 L 432.9 266 Z"/></clipPath>
-    <clipPath id="latest-radar-zh-dark-bar-6"><path d="M 464.3 266 L 464.3 108.5 Q 464.3 104 468.8 104 L 495.8 104 Q 500.3 104 500.3 108.5 L 500.3 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-dark-bar-5"><path d="M 396.9 266 L 396.9 198.5 Q 396.9 194 401.4 194 L 428.4 194 Q 432.9 194 432.9 198.5 L 432.9 266 Z"/></clipPath>
+    <clipPath id="latest-radar-zh-dark-bar-6"><path d="M 464.3 266 L 464.3 105.5 Q 464.3 101 468.8 101 L 495.8 101 Q 500.3 101 500.3 105.5 L 500.3 266 Z"/></clipPath>
   </defs>
 
   <!-- Left Panel: 6-Month Stacked Domain Momentum -->
   <g transform="translate(0, 4)">
     <rect x="0.5" y="0.5" width="539" height="321" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
     <text x="22" y="28" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="0.3">近 6 个月领域动量</text>
-    <text x="518" y="28" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">279 项基准</text>
+    <text x="518" y="28" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="600" text-anchor="end">283 项基准</text>
     <line x1="22" y1="40" x2="518" y2="40" stroke="#21262D" stroke-width="1"/>
 
       <g transform="translate(22, 48)">
         <rect x="0" y="1" width="8.5" height="8.5" rx="2.5" fill="#818CF8"/>
-        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Agent Memory (61)</text>
+        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Agent Memory (62)</text>
       </g>
       <g transform="translate(192, 48)">
         <rect x="0" y="1" width="8.5" height="8.5" rx="2.5" fill="#2DD4BF"/>
@@ -28,11 +28,11 @@
       </g>
       <g transform="translate(362, 48)">
         <rect x="0" y="1" width="8.5" height="8.5" rx="2.5" fill="#FBBF24"/>
-        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Data Agents (52)</text>
+        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Data Agents (53)</text>
       </g>
       <g transform="translate(22, 63)">
         <rect x="0" y="1" width="8.5" height="8.5" rx="2.5" fill="#60A5FA"/>
-        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Coding &amp; SWE (39)</text>
+        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Coding &amp; SWE (40)</text>
       </g>
       <g transform="translate(192, 63)">
         <rect x="0" y="1" width="8.5" height="8.5" rx="2.5" fill="#F472B6"/>
@@ -40,7 +40,7 @@
       </g>
       <g transform="translate(362, 63)">
         <rect x="0" y="1" width="8.5" height="8.5" rx="2.5" fill="#A3E635"/>
-        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Tool &amp; Workflow (43)</text>
+        <text x="13" y="9" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10" font-weight="600">Tool &amp; Workflow (44)</text>
       </g>
 
     <!-- Horizontal gridlines & Y ticks -->
@@ -110,31 +110,31 @@
       </g>
       <g>
         <g clip-path="url(#latest-radar-zh-dark-bar-5)">
-          <rect x="396.9" y="254" width="36" height="12" fill="#818CF8" fill-opacity="0.93"/>
-          <rect x="396.9" y="243" width="36" height="11" fill="#2DD4BF" fill-opacity="0.93"/><line x1="396.9" y1="254" x2="432.9" y2="254" stroke="#161B22" stroke-width="1"/>
-          <rect x="396.9" y="227" width="36" height="16" fill="#FBBF24" fill-opacity="0.93"/><line x1="396.9" y1="243" x2="432.9" y2="243" stroke="#161B22" stroke-width="1"/>
-          <rect x="396.9" y="219" width="36" height="8" fill="#60A5FA" fill-opacity="0.93"/><line x1="396.9" y1="227" x2="432.9" y2="227" stroke="#161B22" stroke-width="1"/>
-          <rect x="396.9" y="206" width="36" height="13" fill="#F472B6" fill-opacity="0.93"/><line x1="396.9" y1="219" x2="432.9" y2="219" stroke="#161B22" stroke-width="1"/>
-          <rect x="396.9" y="196" width="36" height="10" fill="#A3E635" fill-opacity="0.93"/><line x1="396.9" y1="206" x2="432.9" y2="206" stroke="#161B22" stroke-width="1"/>
+          <rect x="396.9" y="253" width="36" height="13" fill="#818CF8" fill-opacity="0.93"/>
+          <rect x="396.9" y="242" width="36" height="11" fill="#2DD4BF" fill-opacity="0.93"/><line x1="396.9" y1="253" x2="432.9" y2="253" stroke="#161B22" stroke-width="1"/>
+          <rect x="396.9" y="226" width="36" height="16" fill="#FBBF24" fill-opacity="0.93"/><line x1="396.9" y1="242" x2="432.9" y2="242" stroke="#161B22" stroke-width="1"/>
+          <rect x="396.9" y="217" width="36" height="9" fill="#60A5FA" fill-opacity="0.93"/><line x1="396.9" y1="226" x2="432.9" y2="226" stroke="#161B22" stroke-width="1"/>
+          <rect x="396.9" y="204" width="36" height="13" fill="#F472B6" fill-opacity="0.93"/><line x1="396.9" y1="217" x2="432.9" y2="217" stroke="#161B22" stroke-width="1"/>
+          <rect x="396.9" y="194" width="36" height="10" fill="#A3E635" fill-opacity="0.93"/><line x1="396.9" y1="204" x2="432.9" y2="204" stroke="#161B22" stroke-width="1"/>
         </g>
-        <text x="414.9" y="189" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">58</text>
+        <text x="414.9" y="187" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="600" text-anchor="middle">59</text>
         <text x="414.9" y="284" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" text-anchor="middle">26-11</text>
       </g>
       <g>
         <g clip-path="url(#latest-radar-zh-dark-bar-6)">
           <rect x="464.3" y="239" width="36" height="27" fill="#818CF8" fill-opacity="0.93"/>
           <rect x="464.3" y="218" width="36" height="21" fill="#2DD4BF" fill-opacity="0.93"/><line x1="464.3" y1="239" x2="500.3" y2="239" stroke="#161B22" stroke-width="1"/>
-          <rect x="464.3" y="185" width="36" height="33" fill="#FBBF24" fill-opacity="0.93"/><line x1="464.3" y1="218" x2="500.3" y2="218" stroke="#161B22" stroke-width="1"/>
-          <rect x="464.3" y="157" width="36" height="28" fill="#60A5FA" fill-opacity="0.93"/><line x1="464.3" y1="185" x2="500.3" y2="185" stroke="#161B22" stroke-width="1"/>
-          <rect x="464.3" y="138" width="36" height="19" fill="#F472B6" fill-opacity="0.93"/><line x1="464.3" y1="157" x2="500.3" y2="157" stroke="#161B22" stroke-width="1"/>
-          <rect x="464.3" y="104" width="36" height="34" fill="#A3E635" fill-opacity="0.93"/><line x1="464.3" y1="138" x2="500.3" y2="138" stroke="#161B22" stroke-width="1"/>
+          <rect x="464.3" y="184" width="36" height="34" fill="#FBBF24" fill-opacity="0.93"/><line x1="464.3" y1="218" x2="500.3" y2="218" stroke="#161B22" stroke-width="1"/>
+          <rect x="464.3" y="155" width="36" height="29" fill="#60A5FA" fill-opacity="0.93"/><line x1="464.3" y1="184" x2="500.3" y2="184" stroke="#161B22" stroke-width="1"/>
+          <rect x="464.3" y="136" width="36" height="19" fill="#F472B6" fill-opacity="0.93"/><line x1="464.3" y1="155" x2="500.3" y2="155" stroke="#161B22" stroke-width="1"/>
+          <rect x="464.3" y="101" width="36" height="35" fill="#A3E635" fill-opacity="0.93"/><line x1="464.3" y1="136" x2="500.3" y2="136" stroke="#161B22" stroke-width="1"/>
         </g>
-        <text x="482.3" y="97" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">133</text>
+        <text x="482.3" y="94" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="700" text-anchor="middle">136</text>
         <text x="482.3" y="284" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="700" text-anchor="middle">26-12</text>
       </g>
 
     <!-- Footer caption -->
-    <text x="22" y="307" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="500">峰值：2026-12（133 项） · 窗口：2026-06-28 至 2026-12-28</text>
+    <text x="22" y="307" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.2" font-weight="500">峰值：2026-12（136 项） · 窗口：2026-06-28 至 2026-12-28</text>
   </g>
 
   <!-- Right Panel: Latest 6 Benchmarks Spotlight -->
@@ -146,6 +146,26 @@
 
       <g transform="translate(18, 48)">
         <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#60A5FA"/>
+        <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-28</text>
+        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#172554" stroke="#1E40AF" stroke-width="1"/>
+        <text x="107" y="14.8" fill="#BFDBFE" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">编程</text>
+        <text x="132" y="16" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">SafeSight Fresh Bug-Fix</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">榜单</text><rect x="528" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="544" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text><rect x="492" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="508" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
+        <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">能否修好近期出现的缺陷，同时保留原有功能？</text>
+      </g>
+      <g transform="translate(18, 92)">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
+        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#A3E635"/>
+        <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-27</text>
+        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#1A2E05" stroke="#3F6212" stroke-width="1"/>
+        <text x="107" y="14.8" fill="#D9F99D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">工具</text>
+        <text x="132" y="16" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">SafeSight Agent Bench</text>
+        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">榜单</text><rect x="528" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="544" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text><rect x="492" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="508" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
+        <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">能否把分散的公开记录整理成准确的结构化答案？</text>
+      </g>
+      <g transform="translate(18, 136)">
+        <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#818CF8"/>
         <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-24</text>
         <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#1E1B4B" stroke="#3730A3" stroke-width="1"/>
@@ -154,7 +174,7 @@
         <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
         <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">面向大语言模型代理记忆的个性化动态隐私授权基准，覆盖 60 位合成人格、491 条事实与 72 项停止…</text>
       </g>
-      <g transform="translate(18, 92)">
+      <g transform="translate(18, 180)">
         <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#2DD4BF"/>
         <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-24</text>
@@ -164,7 +184,7 @@
         <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
         <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">多轮动态需求深度研究基准（150 题、543 轮人工复核交互，覆盖深化、需求撤回、方向切换与混合四…</text>
       </g>
-      <g transform="translate(18, 136)">
+      <g transform="translate(18, 224)">
         <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#A3E635"/>
         <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-23</text>
@@ -174,7 +194,7 @@
         <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text>
         <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">原生多轮土耳其语函数调用基准与 TFCL 榜单（100 段对话、11 领域、剔除 192 个简单停止位后 298…</text>
       </g>
-      <g transform="translate(18, 180)">
+      <g transform="translate(18, 268)">
         <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
         <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#A3E635"/>
         <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-23</text>
@@ -183,26 +203,6 @@
         <text x="132" y="16" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">BabelTox</text>
         <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
         <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">面向多语种与码混合 MCP 工具投毒防御管线的安全基准，覆盖 5 类攻击意图、58 种语言条件、287…</text>
-      </g>
-      <g transform="translate(18, 224)">
-        <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
-        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#2DD4BF"/>
-        <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-23</text>
-        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#042F2E" stroke="#115E59" stroke-width="1"/>
-        <text x="107" y="14.8" fill="#99F6E4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">检索</text>
-        <text x="132" y="16" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">DocLayout-MM-RAG Bench</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">数据</text>
-        <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">基于持久化元素级溯源的多模态文档 RAG 基准（80 份企业报告、1,849 渲染页、25,760 精修元素、1…</text>
-      </g>
-      <g transform="translate(18, 268)">
-        <rect x="0" y="0" width="606" height="39" rx="7" fill="#0D1117" stroke="#21262D" stroke-width="1"/>
-        <rect x="0.5" y="6" width="3.5" height="27" rx="1.75" fill="#F472B6"/>
-        <text x="13" y="15.5" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="600">2026-12-23</text>
-        <rect x="90" y="4.5" width="34" height="15" rx="4" fill="#500724" stroke="#9D174D" stroke-width="1"/>
-        <text x="107" y="14.8" fill="#FBCFE8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="700" text-anchor="middle">界面</text>
-        <text x="132" y="16" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700">H²WA</text>
-        <rect x="564" y="4.5" width="32" height="15" rx="4" fill="#21262D" stroke="#30363D" stroke-width="1"/><text x="580" y="14.8" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="9.2" font-weight="600" text-anchor="middle">代码</text>
-        <text x="13" y="31.5" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="10.3" font-weight="400">面向 15 个英韩真实线上服务网站的网页代理策略可控性基准（58 场景、283 题，配四层提交阻断防…</text>
       </g>
   </g>
 </svg>

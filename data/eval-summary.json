@@ -2,23 +2,23 @@
   "schema_version": 4,
   "generated_from_scan": "2026-12-28",
   "totals": {
-    "benchmarks": 433,
-    "benchmarks_with_results": 430,
-    "benchmarks_with_charts": 426,
-    "total_tracks": 1199,
-    "total_entries": 8891,
+    "benchmarks": 437,
+    "benchmarks_with_results": 434,
+    "benchmarks_with_charts": 429,
+    "total_tracks": 1203,
+    "total_entries": 8899,
     "unique_models": 455,
-    "unique_methods": 1487,
+    "unique_methods": 1493,
     "saturation_tiers": {
       "frontier": 122,
-      "climbing": 217,
-      "saturated": 83,
+      "climbing": 219,
+      "saturated": 85,
       "unbounded": 11
     },
     "saturation_by_area": {
       "agent-memory": {
         "frontier": 16,
-        "climbing": 50,
+        "climbing": 51,
         "saturated": 20,
         "unbounded": 3
       },
@@ -31,12 +31,12 @@
       "data-agent": {
         "frontier": 18,
         "climbing": 39,
-        "saturated": 17,
+        "saturated": 18,
         "unbounded": 5
       },
       "coding-swe": {
         "frontier": 25,
-        "climbing": 28,
+        "climbing": 29,
         "saturated": 6,
         "unbounded": 1
       },
@@ -49,16 +49,16 @@
       "tool-workflow": {
         "frontier": 16,
         "climbing": 35,
-        "saturated": 14,
+        "saturated": 15,
         "unbounded": 0
       }
     },
     "sota_schedule": {
       "weekly": 0,
       "biweekly": 87,
-      "monthly": 252,
+      "monthly": 254,
       "quarterly": 24,
-      "paused": 67,
+      "paused": 69,
       "unscheduled": 3
     }
   },
@@ -121724,6 +121724,407 @@
           "source_kind": "benchmark-paper"
         }
       }
+    },
+    "crosslearnbench": {
+      "id": "crosslearnbench",
+      "name": "CrossLearnBench",
+      "area": "agent-memory",
+      "released": "2026-11-07",
+      "evolution_role": "frontier",
+      "importance": 3,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2027-01-02",
+      "sota_checked_at": "2027-01-02",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-02-01",
+      "sota_check_override": null,
+      "primary_track": {
+        "track_id": "scheduled-gain",
+        "label": {
+          "en": "Gain (pp)",
+          "zh": "通过率增量（百分点）"
+        },
+        "metric_label": "Gain (pp)",
+        "unit": "pp",
+        "direction": "higher",
+        "range": [
+          -100,
+          100
+        ],
+        "split": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope.",
+        "entries": [
+          {
+            "id": "mixua-llm-review",
+            "method_name": "MIXUA (LLM) + review",
+            "method": "MIXUA (LLM) + review",
+            "model_id": null,
+            "model_display": "Mixed (7 configurations)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 16.3,
+            "normalized_pct": 58.15,
+            "date": "2026-11-07",
+            "source": "https://arxiv.org/pdf/2611.10439v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "mixua-llm",
+            "method_name": "MIXUA (LLM)",
+            "method": "MIXUA (LLM)",
+            "model_id": null,
+            "model_display": "Mixed (7 configurations)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 15.3,
+            "normalized_pct": 57.65,
+            "date": "2026-11-07",
+            "source": "https://arxiv.org/pdf/2611.10439v1",
+            "source_kind": "benchmark-paper"
+          },
+          {
+            "id": "global-only",
+            "method_name": "GLOBAL only",
+            "method": "GLOBAL only",
+            "model_id": null,
+            "model_display": "Mixed (7 configurations)",
+            "model_family": "Other",
+            "matrix_group": null,
+            "open_weights": false,
+            "score": 11.5,
+            "normalized_pct": 55.75,
+            "date": "2026-11-07",
+            "source": "https://arxiv.org/pdf/2611.10439v1",
+            "source_kind": "benchmark-paper"
+          }
+        ]
+      },
+      "entry_count": 3,
+      "unique_methods": 3,
+      "unique_models": 0,
+      "source_kinds": [
+        "benchmark-paper"
+      ],
+      "launch_baseline": null,
+      "best_recorded": {
+        "score": 16.3,
+        "normalized_pct": 58.15,
+        "method_name": "MIXUA (LLM) + review",
+        "model_display": "Mixed (7 configurations)",
+        "model_id": null,
+        "source": "https://arxiv.org/pdf/2611.10439v1",
+        "date": "2026-11-07",
+        "source_kind": "benchmark-paper"
+      },
+      "saturation_pct": 58.15,
+      "saturation_tier": "climbing",
+      "sota_by_group": {},
+      "sota_by_model": {}
+    },
+    "finaudit-benchmark": {
+      "id": "finaudit-benchmark",
+      "name": "FinAudit-Benchmark",
+      "area": "data-agent",
+      "released": "2026-12-23",
+      "evolution_role": "frontier",
+      "importance": 3,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2027-01-02",
+      "sota_checked_at": "2027-01-02",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
+      "primary_track": {
+        "track_id": "twin-both-v094",
+        "label": {
+          "en": "Verdict accuracy (%)",
+          "zh": "判定准确率（%）"
+        },
+        "metric_label": "Verdict accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "Both condition, 54 scored items per model after exclusions, low effort for the two configurations shown.",
+        "entries": [
+          {
+            "id": "grok-4-7-low",
+            "method_name": "FinAudit CLI",
+            "method": "FinAudit CLI",
+            "model_id": "grok-4-7",
+            "model_display": "Grok 4.7",
+            "model_family": "xAI",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 100.0,
+            "normalized_pct": 100.0,
+            "date": "2026-12-30",
+            "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "kimi-k3-low",
+            "method_name": "FinAudit CLI",
+            "method": "FinAudit CLI",
+            "model_id": "kimi-k3",
+            "model_display": "Kimi-K3",
+            "model_family": "Moonshot",
+            "matrix_group": "other",
+            "open_weights": false,
+            "score": 98.1,
+            "normalized_pct": 98.1,
+            "date": "2026-12-30",
+            "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+            "source_kind": "official-leaderboard"
+          }
+        ]
+      },
+      "entry_count": 2,
+      "unique_methods": 1,
+      "unique_models": 2,
+      "source_kinds": [
+        "official-leaderboard"
+      ],
+      "launch_baseline": null,
+      "best_recorded": {
+        "score": 100.0,
+        "normalized_pct": 100.0,
+        "method_name": "FinAudit CLI",
+        "model_display": "Grok 4.7",
+        "model_id": "grok-4-7",
+        "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+        "date": "2026-12-30",
+        "source_kind": "official-leaderboard"
+      },
+      "saturation_pct": 100.0,
+      "saturation_tier": "saturated",
+      "sota_by_group": {},
+      "sota_by_model": {
+        "grok-4-7": {
+          "score": 100.0,
+          "normalized_pct": 100.0,
+          "method_name": "FinAudit CLI",
+          "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+          "date": "2026-12-30",
+          "source_kind": "official-leaderboard"
+        },
+        "kimi-k3": {
+          "score": 98.1,
+          "normalized_pct": 98.1,
+          "method_name": "FinAudit CLI",
+          "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+          "date": "2026-12-30",
+          "source_kind": "official-leaderboard"
+        }
+      }
+    },
+    "safesight-fresh-bug-fix": {
+      "id": "safesight-fresh-bug-fix",
+      "name": "SafeSight Fresh Bug-Fix",
+      "area": "coding-swe",
+      "released": "2026-12-28",
+      "evolution_role": "frontier",
+      "importance": 2,
+      "has_results": true,
+      "has_chart": false,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2027-01-02",
+      "sota_checked_at": "2027-01-02",
+      "sota_check_cadence": "monthly",
+      "next_sota_check_at": "2027-02-01",
+      "sota_check_override": null,
+      "primary_track": {
+        "track_id": "december-2026",
+        "label": {
+          "en": "Resolved (%)",
+          "zh": "解决率（%）"
+        },
+        "metric_label": "Resolved (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "December 2026, 30 tasks, 30 model turns per task, harness 0.2.0.",
+        "entries": [
+          {
+            "id": "gemini-3-8-flash",
+            "method_name": "safesight-agent 0.2.0",
+            "method": "safesight-agent 0.2.0",
+            "model_id": "gemini-3-8-flash",
+            "model_display": "Gemini 3.8 Flash",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 50.0,
+            "normalized_pct": 50.0,
+            "date": "2026-12-28",
+            "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+            "source_kind": "official-leaderboard"
+          }
+        ]
+      },
+      "entry_count": 1,
+      "unique_methods": 1,
+      "unique_models": 1,
+      "source_kinds": [
+        "official-leaderboard"
+      ],
+      "launch_baseline": null,
+      "best_recorded": {
+        "score": 50.0,
+        "normalized_pct": 50.0,
+        "method_name": "safesight-agent 0.2.0",
+        "model_display": "Gemini 3.8 Flash",
+        "model_id": "gemini-3-8-flash",
+        "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+        "date": "2026-12-28",
+        "source_kind": "official-leaderboard"
+      },
+      "saturation_pct": 50.0,
+      "saturation_tier": "climbing",
+      "sota_by_group": {
+        "gemini-3": {
+          "score": 50.0,
+          "normalized_pct": 50.0,
+          "method_name": "safesight-agent 0.2.0",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "date": "2026-12-28",
+          "source_kind": "official-leaderboard"
+        }
+      },
+      "sota_by_model": {
+        "gemini-3-8-flash": {
+          "score": 50.0,
+          "normalized_pct": 50.0,
+          "method_name": "safesight-agent 0.2.0",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "date": "2026-12-28",
+          "source_kind": "official-leaderboard"
+        }
+      }
+    },
+    "safesight-agent-bench": {
+      "id": "safesight-agent-bench",
+      "name": "SafeSight Agent Bench",
+      "area": "tool-workflow",
+      "released": "2026-12-27",
+      "evolution_role": "frontier",
+      "importance": 2,
+      "has_results": true,
+      "has_chart": true,
+      "tracking_status": "paper-snapshot",
+      "verified_at": "2027-01-02",
+      "sota_checked_at": "2027-01-02",
+      "sota_check_cadence": "paused",
+      "next_sota_check_at": null,
+      "sota_check_override": null,
+      "primary_track": {
+        "track_id": "test-400",
+        "label": {
+          "en": "Accuracy (%)",
+          "zh": "准确率（%）"
+        },
+        "metric_label": "Accuracy (%)",
+        "unit": "%",
+        "direction": "higher",
+        "range": [
+          0,
+          100
+        ],
+        "split": "Held-out test, 400 tasks, 12 steps with harness 0.1.0.",
+        "entries": [
+          {
+            "id": "gemini-3-8-flash",
+            "method_name": "safesight-agent 0.1.0",
+            "method": "safesight-agent 0.1.0",
+            "model_id": "gemini-3-8-flash",
+            "model_display": "Gemini 3.8 Flash",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 96.25,
+            "normalized_pct": 96.25,
+            "date": "2026-12-28",
+            "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+            "source_kind": "official-leaderboard"
+          },
+          {
+            "id": "gemini-3-5-flash-lite",
+            "method_name": "safesight-agent 0.1.0",
+            "method": "safesight-agent 0.1.0",
+            "model_id": "gemini-3-5-flash-lite",
+            "model_display": "Gemini 3.5 Flash-Lite",
+            "model_family": "Google",
+            "matrix_group": "gemini-3",
+            "open_weights": false,
+            "score": 92.5,
+            "normalized_pct": 92.5,
+            "date": "2026-12-28",
+            "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+            "source_kind": "official-leaderboard"
+          }
+        ]
+      },
+      "entry_count": 2,
+      "unique_methods": 1,
+      "unique_models": 2,
+      "source_kinds": [
+        "official-leaderboard"
+      ],
+      "launch_baseline": null,
+      "best_recorded": {
+        "score": 96.25,
+        "normalized_pct": 96.25,
+        "method_name": "safesight-agent 0.1.0",
+        "model_display": "Gemini 3.8 Flash",
+        "model_id": "gemini-3-8-flash",
+        "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+        "date": "2026-12-28",
+        "source_kind": "official-leaderboard"
+      },
+      "saturation_pct": 96.25,
+      "saturation_tier": "saturated",
+      "sota_by_group": {
+        "gemini-3": {
+          "score": 96.25,
+          "normalized_pct": 96.25,
+          "method_name": "safesight-agent 0.1.0",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "date": "2026-12-28",
+          "source_kind": "official-leaderboard"
+        }
+      },
+      "sota_by_model": {
+        "gemini-3-8-flash": {
+          "score": 96.25,
+          "normalized_pct": 96.25,
+          "method_name": "safesight-agent 0.1.0",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "date": "2026-12-28",
+          "source_kind": "official-leaderboard"
+        },
+        "gemini-3-5-flash-lite": {
+          "score": 92.5,
+          "normalized_pct": 92.5,
+          "method_name": "safesight-agent 0.1.0",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "date": "2026-12-28",
+          "source_kind": "official-leaderboard"
+        }
+      }
     }
   },
   "models": [
@@ -122386,7 +122787,7 @@
       "family": "Moonshot",
       "matrix_group": "other",
       "open_weights": false,
-      "benchmark_count": 42,
+      "benchmark_count": 43,
       "benchmarks": [
         "ascendinfrabench",
         "ccvabench",
@@ -122400,6 +122801,7 @@
         "econsecbench",
         "evolvingresearch",
         "fdabench2",
+        "finaudit-benchmark",
         "goodcodebench",
         "kernelquest",
         "lohosearch",
@@ -122771,6 +123173,52 @@
       ]
     },
     {
+      "id": "gemini-3-8-flash",
+      "display": "Gemini 3.8 Flash",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "benchmark_count": 36,
+      "benchmarks": [
+        "ataua",
+        "autoragbench",
+        "badphoneagent",
+        "buggymle",
+        "cat-bird-spider",
+        "cloudopsbench",
+        "compact-bench",
+        "crm-agent-bench",
+        "crmvoicebench",
+        "cruxsearch",
+        "doclayout-mm-rag-bench",
+        "dream-folding-bench",
+        "e2e-swe",
+        "econsecbench",
+        "eggshell",
+        "egousebench",
+        "enterprisesim",
+        "goodcodebench",
+        "guitar-bench",
+        "hep-ex-bench",
+        "lohosearch",
+        "long-horizon-terminal-bench",
+        "memgate",
+        "multiverse",
+        "orgworld",
+        "patch-bench",
+        "posttrainbench-pro",
+        "repin",
+        "safesight-agent-bench",
+        "safesight-fresh-bug-fix",
+        "sciprogrambench",
+        "structmemeval",
+        "swe-bench-pro-v2",
+        "tae-bench",
+        "testsuitebench",
+        "wideswe"
+      ]
+    },
+    {
       "id": "gpt-5-4",
       "display": "GPT-5.4",
       "family": "OpenAI",
@@ -122902,50 +123350,6 @@
         "swe-gpu-bench",
         "swe-refactor-bench",
         "testsuitebench"
-      ]
-    },
-    {
-      "id": "gemini-3-8-flash",
-      "display": "Gemini 3.8 Flash",
-      "family": "Google",
-      "matrix_group": "gemini-3",
-      "open_weights": false,
-      "benchmark_count": 34,
-      "benchmarks": [
-        "ataua",
-        "autoragbench",
-        "badphoneagent",
-        "buggymle",
-        "cat-bird-spider",
-        "cloudopsbench",
-        "compact-bench",
-        "crm-agent-bench",
-        "crmvoicebench",
-        "cruxsearch",
-        "doclayout-mm-rag-bench",
-        "dream-folding-bench",
-        "e2e-swe",
-        "econsecbench",
-        "eggshell",
-        "egousebench",
-        "enterprisesim",
-        "goodcodebench",
-        "guitar-bench",
-        "hep-ex-bench",
-        "lohosearch",
-        "long-horizon-terminal-bench",
-        "memgate",
-        "multiverse",
-        "orgworld",
-        "patch-bench",
-        "posttrainbench-pro",
-        "repin",
-        "sciprogrambench",
-        "structmemeval",
-        "swe-bench-pro-v2",
-        "tae-bench",
-        "testsuitebench",
-        "wideswe"
       ]
     },
     {
@@ -124060,6 +124464,33 @@
       ]
     },
     {
+      "id": "grok-4-7",
+      "display": "Grok 4.7",
+      "family": "xAI",
+      "matrix_group": "other",
+      "open_weights": false,
+      "benchmark_count": 17,
+      "benchmarks": [
+        "agenticvbench-pro",
+        "cloudopsbench",
+        "cmo-bench",
+        "cooperation-bench",
+        "coworkerbench",
+        "experiencereaderbench",
+        "finaudit-benchmark",
+        "goodcodebench",
+        "healthopsbench",
+        "livesqlbench",
+        "nl2repo-pro",
+        "openphysics-bench",
+        "peb",
+        "robolivemem",
+        "rsi-exam",
+        "terminalworld-multimodal",
+        "twinenv-bench"
+      ]
+    },
+    {
       "id": "minimax-m3",
       "display": "MiniMax-M3",
       "family": "MiniMax",
@@ -124293,32 +124724,6 @@
         "sciprogrambench",
         "search-engine-bench",
         "tae-bench"
-      ]
-    },
-    {
-      "id": "grok-4-7",
-      "display": "Grok 4.7",
-      "family": "xAI",
-      "matrix_group": "other",
-      "open_weights": false,
-      "benchmark_count": 16,
-      "benchmarks": [
-        "agenticvbench-pro",
-        "cloudopsbench",
-        "cmo-bench",
-        "cooperation-bench",
-        "coworkerbench",
-        "experiencereaderbench",
-        "goodcodebench",
-        "healthopsbench",
-        "livesqlbench",
-        "nl2repo-pro",
-        "openphysics-bench",
-        "peb",
-        "robolivemem",
-        "rsi-exam",
-        "terminalworld-multimodal",
-        "twinenv-bench"
       ]
     },
     {
@@ -125978,6 +126383,20 @@
       ]
     },
     {
+      "id": "gemini-3-5-flash-lite",
+      "display": "Gemini 3.5 Flash-Lite",
+      "family": "Google",
+      "matrix_group": "gemini-3",
+      "open_weights": false,
+      "benchmark_count": 4,
+      "benchmarks": [
+        "bird-fanout-graintraps",
+        "buggymle",
+        "dataambigbench",
+        "safesight-agent-bench"
+      ]
+    },
+    {
       "id": "gemma-4-26b",
       "display": "Gemma 4 26B A4B",
       "family": "Google",
@@ -126276,19 +126695,6 @@
         "dataambigbench",
         "memfusebench",
         "toolbench-x"
-      ]
-    },
-    {
-      "id": "gemini-3-5-flash-lite",
-      "display": "Gemini 3.5 Flash-Lite",
-      "family": "Google",
-      "matrix_group": "gemini-3",
-      "open_weights": false,
-      "benchmark_count": 3,
-      "benchmarks": [
-        "bird-fanout-graintraps",
-        "buggymle",
-        "dataambigbench"
       ]
     },
     {
@@ -146190,6 +146596,26 @@
       ]
     },
     {
+      "id": "finaudit-cli",
+      "name": "FinAudit CLI",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "finaudit-benchmark",
+          "benchmark_name": "FinAudit-Benchmark",
+          "area": "data-agent",
+          "score": 100.0,
+          "normalized_pct": 100.0,
+          "unit": "%",
+          "metric_label": "Verdict accuracy (%)",
+          "model_display": "Grok 4.7",
+          "model_id": "grok-4-7",
+          "source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
       "id": "finda-hints-n-5",
       "name": "FinDA · hints · n=5",
       "benchmark_count": 1,
@@ -147186,6 +147612,26 @@
           "model_id": null,
           "source": "https://huggingface.co/spaces/perplexity-ai/q2d-web-leaderboard",
           "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "global-only",
+      "name": "GLOBAL only",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "crosslearnbench",
+          "benchmark_name": "CrossLearnBench",
+          "area": "agent-memory",
+          "score": 11.5,
+          "normalized_pct": 55.75,
+          "unit": "pp",
+          "metric_label": "Gain (pp)",
+          "model_display": "Mixed (7 configurations)",
+          "model_id": null,
+          "source": "https://arxiv.org/pdf/2611.10439v1",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -152406,6 +152852,46 @@
           "model_id": "mistral-large-4",
           "source": "https://agenticvbench.com",
           "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "mixua-llm",
+      "name": "MIXUA (LLM)",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "crosslearnbench",
+          "benchmark_name": "CrossLearnBench",
+          "area": "agent-memory",
+          "score": 15.3,
+          "normalized_pct": 57.65,
+          "unit": "pp",
+          "metric_label": "Gain (pp)",
+          "model_display": "Mixed (7 configurations)",
+          "model_id": null,
+          "source": "https://arxiv.org/pdf/2611.10439v1",
+          "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "mixua-llm-review",
+      "name": "MIXUA (LLM) + review",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "crosslearnbench",
+          "benchmark_name": "CrossLearnBench",
+          "area": "agent-memory",
+          "score": 16.3,
+          "normalized_pct": 58.15,
+          "unit": "pp",
+          "metric_label": "Gain (pp)",
+          "model_display": "Mixed (7 configurations)",
+          "model_id": null,
+          "source": "https://arxiv.org/pdf/2611.10439v1",
+          "source_kind": "benchmark-paper"
         }
       ]
     },
@@ -158966,6 +159452,46 @@
           "model_id": "claude-opus-5-5",
           "source": "https://arxiv.org/html/2611.14765v1",
           "source_kind": "benchmark-paper"
+        }
+      ]
+    },
+    {
+      "id": "safesight-agent-0-1-0",
+      "name": "safesight-agent 0.1.0",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "safesight-agent-bench",
+          "benchmark_name": "SafeSight Agent Bench",
+          "area": "tool-workflow",
+          "score": 96.25,
+          "normalized_pct": 96.25,
+          "unit": "%",
+          "metric_label": "Accuracy (%)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "source_kind": "official-leaderboard"
+        }
+      ]
+    },
+    {
+      "id": "safesight-agent-0-2-0",
+      "name": "safesight-agent 0.2.0",
+      "benchmark_count": 1,
+      "benchmarks": [
+        {
+          "benchmark_id": "safesight-fresh-bug-fix",
+          "benchmark_name": "SafeSight Fresh Bug-Fix",
+          "area": "coding-swe",
+          "score": 50.0,
+          "normalized_pct": 50.0,
+          "unit": "%",
+          "metric_label": "Resolved (%)",
+          "model_display": "Gemini 3.8 Flash",
+          "model_id": "gemini-3-8-flash",
+          "source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+          "source_kind": "official-leaderboard"
         }
       ]
     },

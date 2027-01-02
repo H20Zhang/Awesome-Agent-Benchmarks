@@ -15,21 +15,21 @@
 <a id="flagship-overview"></a><a id="release-timeline"></a><a id="timeline"></a><a id="latest"></a><a id="periods"></a>
 <a id="field-map"></a><a id="all-benchmarks"></a>
 
-## 基准目录 (433)
+## 基准目录 (437)
 
-- [智能体记忆](#registry-memory) (89) — 回忆过去的对话。
+- [智能体记忆](#registry-memory) (90) — 回忆过去的对话。
 - [检索与 RAG](#registry-rag) (84) — 查找证据并回答问题。
-- [数据分析](#registry-data) (79) — 查询数据库，分析表格。
-- [编程与软件工程](#registry-coding) (60) — 编程与调试。
+- [数据分析](#registry-data) (80) — 查询数据库，分析表格。
+- [编程与软件工程](#registry-coding) (61) — 编程与调试。
 - [界面操作](#registry-gui) (56) — 操作网页和应用。
-- [工具调用与工作流](#registry-tool) (65) — 调用多个 API。
+- [工具调用与工作流](#registry-tool) (66) — 调用多个 API。
 - [资源与数据](#reading-paths) · [参与贡献](#contribute)
 
 按发布时间倒序排列，点击基准名查看任务、成绩和出处。[得分说明](#score-guide)
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
 
-## 智能体记忆 (89)
+## 智能体记忆 (90)
 
 <!-- DIRECTORY:agent-memory:START -->
 
@@ -66,6 +66,7 @@
 | [CompAct-Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=compact-bench) | 2026-11-19 | 68.5% |
 | [HEAMS](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=heams) | 2026-11-15 | 46% |
 | [AstroMemBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=astromembench) | 2026-11-12 | 65.3% |
+| [CrossLearnBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=crosslearnbench) | 2026-11-07 | 58.1% |
 | [MemoryDojo](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=memorydojo) | 2026-11-06 | 99.7% |
 | [SciValidityBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=scivaliditybench) | 2026-10-26 | 79.8% |
 | [CUE-Mem](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=cue-mem) | 2026-09-26 | 41.9% |
@@ -228,12 +229,13 @@
 
 <a id="benchmark-data"></a><a id="registry-data"></a>
 
-## 数据分析 (79)
+## 数据分析 (80)
 
 <!-- DIRECTORY:data-agent:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [FinAudit-Benchmark](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=finaudit-benchmark) | 2026-12-23 | 100% |
 | [CloudDBOpsBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=clouddbopsbench) | 2026-12-22 | 42.1% |
 | [LiveGeneBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=livegenebench) | 2026-12-21 | 51.1% |
 | [PostTrainBench-Pro](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=posttrainbench-pro) | 2026-12-20 | 54.6% |
@@ -320,12 +322,13 @@
 
 <a id="benchmark-coding"></a><a id="registry-coding"></a>
 
-## 编程与软件工程 (60)
+## 编程与软件工程 (61)
 
 <!-- DIRECTORY:coding-swe:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [SafeSight Fresh Bug-Fix](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=safesight-fresh-bug-fix) | 2026-12-28 | 50% |
 | [RepoDiet](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=repodiet) | 2026-12-23 | 49.4% |
 | [WebsiteBench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=websitebench) | 2026-12-23 | 26.1% |
 | [Production Engineering Benchmark (PEB)](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=peb) | 2026-12-22 | 71% |
@@ -462,12 +465,13 @@
 
 <a id="benchmark-tool"></a><a id="registry-tool"></a>
 
-## 工具调用与工作流 (65)
+## 工具调用与工作流 (66)
 
 <!-- DIRECTORY:tool-workflow:START -->
 
 | 基准 | 日期 | 最佳得分 |
 |:---|:---|---:|
+| [SafeSight Agent Bench](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=safesight-agent-bench) | 2026-12-27 | 96.3% |
 | [ALET](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=alet) | 2026-12-23 | 90.9% |
 | [BabelTox](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=babeltox) | 2026-12-23 | 86% |
 | [NextDuplex](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh&benchmark=nextduplex) | 2026-12-23 | 60.8% |

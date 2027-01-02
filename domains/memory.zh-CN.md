@@ -1,5 +1,5 @@
 <a id="top"></a>
-# 🟣 Agent Memory · 完整饱和度榜单（89 项）
+# 🟣 Agent Memory · 完整饱和度榜单（90 项）
 
 [首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](memory.md)
 
@@ -8,7 +8,7 @@
 
 **领域** · **记忆** · [检索](rag.zh-CN.md) · [数据](data.zh-CN.md) · [编程](coding.zh-CN.md) · [界面](gui.zh-CN.md) · [工具](tool.zh-CN.md)
 
-**89 个基准** · 🔵 16 前沿（<50%） · 🟡 50 攻坚（50–80%） · 🔴 20 近饱和（≥80%） · ⚪ 3 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-memory) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-memory) · [🏠 返回精简主页](../README.zh-CN.md#registry-memory)
+**90 个基准** · 🔵 16 前沿（<50%） · 🟡 51 攻坚（50–80%） · 🔴 20 近饱和（≥80%） · ⚪ 3 无界 · [🧩 本域模型矩阵](../matrix/model-x-benchmark.zh-CN.md#matrix-memory) · [🔬 本域方法图谱](../matrix/method-adoption.zh-CN.md#adoption-memory) · [🏠 返回精简主页](../README.zh-CN.md#registry-memory)
 
 <!-- DOMAIN-FULL:AREA:agent-memory:START -->
 
@@ -33,7 +33,7 @@
 | [**MemGUI-Bench**](../benchmarks/memgui-bench.md) <!-- benchmark-id:memgui-bench --><br><sub>移动端操作中的跨步骤保持、跨应用迁移、跨会话学习和失败恢复。</sub> | [2026-02-03†](https://arxiv.org/abs/2602.06075)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2602.06075) [💻](https://github.com/lgy0404/MemGUI-Bench) [📦](https://huggingface.co/datasets/lgy0404/MemGUI-Bench) [📊](../assets/charts/memgui-bench-light.svg)<br><sub>📚 [29](https://www.semanticscholar.org/paper/5b037191c54cab52e9df3aadba62c140fdf4a51d)</sub> | 10 条<br><sub>1 模型</sub> | **32.8%**<br><sub>[M3A · Gemini 2.5 Pro](https://arxiv.org/html/2602.06075v3) · SR@1 (%)</sub> | 🔵 `▓▓▓░░░░░░░` **33%** |
 | [**BEAM**](../benchmarks/beam.md) <!-- benchmark-id:beam --><br><sub>百万到千万词元的连贯对话记忆。</sub> | [2025-10†](https://arxiv.org/abs/2510.27246)<br><sub>↗ 确定性指标</sub> | [📄](https://arxiv.org/abs/2510.27246) [📊](../assets/charts/beam-light.svg)<br><sub>📚 [139](https://openalex.org/W4415917284)</sub> | 11 条<br><sub>4 模型</sub> | **0.359**<br><sub>[LIGHT · Llama 4 Maverick](https://arxiv.org/pdf/2510.27246v1) · Reported mixed-metric…</sub> | 🔵 `▓▓▓▓░░░░░░` **36%** |
 
-### 🟡 活跃攻坚（50–80%） · 50
+### 🟡 活跃攻坚（50–80%） · 51
 
 | Benchmark & 核心考察 | 发布 & 阶段 | 资料 & 引用 | 被测广度 | 进展（首发 → 当前最佳） | 饱和度 |
 |---|---|---|---|---|---|
@@ -58,6 +58,7 @@
 | [**RoboLiveMem**](../benchmarks/robolivemem.md) <!-- benchmark-id:robolivemem --> 🆕<br><sub>将同一具身记忆任务在“思考时世界暂停”与“思考时世界持续运行”两种时钟下成对评测，配合无害诱饵、无变化种子与可见孪生对照，分离遗忘、延迟与陈旧帧决策。</sub> | [2026-11-23](https://arxiv.org/abs/2611.30047v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2611.30047v1) [💻](https://github.com/RoboLiveMem/RoboLiveMem) [🌐](https://robolivemem.github.io/) [📊](../assets/charts/robolivemem-light.svg)<br><sub>📚 [3](https://openalex.org/W7239353286)</sub> | 32 条<br><sub>16 模型</sub> | **61.5%**<br><sub>[Live Embodied Age… · Claude Opus 5.5](https://arxiv.org/html/2611.30047v1) · Controlled Live succe…</sub> | 🟡 `▓▓▓▓▓▓░░░░` **62%** |
 | [**CompAct-Bench**](../benchmarks/compact-bench.md) <!-- benchmark-id:compact-bench --> 🆕<br><sub>将工作上下文压缩直接转化为下游可执行续跑测试：在经 pass^3 筛选的 200 条长程轨迹（BrowseComp、SWE-bench Verified 与内部 CompanyBench）中途插入 25%/50%/75% 压缩边界，经 IRC 校准至 10% 保留率后，检验固定执行器能否在匹配剩余预算 T-b 内完成原任务。</sub> | [2026-11-19](https://arxiv.org/abs/2611.25673v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2611.25673v1) [🌐](https://compaction-eval.github.io/CompAct-Bench/) [📊](../assets/charts/compact-bench-light.svg)<br><sub>📚 [9](https://openalex.org/W7237161028)</sub> | 48 条<br><sub>12 模型</sub> | **68.5%**<br><sub>[IRC Compactor (Ma… · Claude Opus 5](https://arxiv.org/html/2611.25673v1) · Post-compaction Avg@3…</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **69%** |
 | [**AstroMemBench**](../benchmarks/astromembench.md) <!-- benchmark-id:astromembench --> 🆕<br><sub>在确定性具身航天器任务环境中覆盖16类记忆子挑战，区分同会话上下文压缩与重启后跨会话记忆持续执行能力。</sub> | [2026-11-12](https://arxiv.org/abs/2611.16590v1)<br><sub>🔭 确定性指标</sub> | [📄](https://arxiv.org/abs/2611.16590v1) [💻](https://github.com/flyingView/AstroMemBench-v1) [📊](../assets/charts/astromembench-light.svg)<br><sub>📚 [0](https://openalex.org/W7226023322)</sub> | 12 条<br><sub>1 模型</sub> | **65.28**<br><sub>[Pi+Mem0 · GLM-5.3-Flash](https://arxiv.org/html/2611.16590v1) · New-session Mean scor…</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **65%** |
+| [**CrossLearnBench**](../benchmarks/crosslearnbench.md) <!-- benchmark-id:crosslearnbench --> 🆕<br><sub>换一位用户和智能体后，过去的解题经验还能帮上忙吗？哪些信息需要保密？</sub> | [2026-11-07](https://arxiv.org/abs/2611.10439v1)<br><sub>🔭 可执行验证</sub> | [📄](https://arxiv.org/abs/2611.10439v1) [📊](../assets/charts/crosslearnbench-light.svg)<br><sub>📚 —</sub> | 3 条<br><sub>`原论文`</sub> | **16.3 pp**<br><sub>[MIXUA (LLM) + rev… · Mixed (7 config…](https://arxiv.org/pdf/2611.10439v1) · Gain (pp)</sub> | 🟡 `▓▓▓▓▓▓░░░░` **58%** |
 | [**SciValidityBench**](../benchmarks/scivaliditybench.md) <!-- benchmark-id:scivaliditybench --> 🆕<br><sub>将正确记忆是否适合当前科学决策变成可执行测试；编译状态的收益不等于图结构或长程记忆普遍更优。</sub> | [2026-10-26](https://arxiv.org/abs/2610.34767v1)<br><sub>🔭 前沿</sub> | [📄](https://arxiv.org/abs/2610.34767v1) [💻](https://github.com/SciValidityBench/SciValidityBench) [📊](../assets/charts/scivaliditybench-light.svg)<br><sub>📚 [2](https://openalex.org/W7224138020)</sub> | 4 条<br><sub>4 模型</sub> | **0.798**<br><sub>[Qwen3-14B](https://arxiv.org/html/2610.34767v1) · Raw scientific-use-va…</sub> | 🟡 `▓▓▓▓▓▓▓▓░░` **80%** |
 | [**DolphinBench**](../benchmarks/dolphinbench.md) <!-- benchmark-id:dolphinbench --> 🆕<br><sub>在模拟工作应用中，以冻结记忆、历史依赖对照和逐题状态重置，测任务行动、总成本与延迟。</sub> | [2026-09-21](https://arxiv.org/abs/2609.24971)<br><sub>🔭 前沿</sub> | [📄](https://arxiv.org/abs/2609.24971) [💻](https://github.com/mem0ai/dolphinbench) [🌐](https://dolphinbench.ai) [📊](../assets/charts/dolphinbench-light.svg)<br><sub>📚 [6](https://openalex.org/W7214043592)</sub> | 8 条<br><sub>3 模型</sub> | **70.67%**<br><sub>[Mem0 · GPT-5.6 Luna](https://arxiv.org/html/2609.24971v2) · Task success (%)</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **71%** |
 | [**ICM-Bench**](../benchmarks/icm-bench.md) <!-- benchmark-id:icm-bench --> 🆕<br><sub>在合成多模态生活相册中，测围绕同一人物的记忆召回、跨片段身份关联与长期画像推断。</sub> | [2026-09-03](https://arxiv.org/abs/2609.04438v1)<br><sub>🔭 前沿</sub> | [📄](https://arxiv.org/abs/2609.04438) [💻](https://github.com/Shidu-Ren/ICM-Bench) [📦](https://huggingface.co/datasets/ryanren0330/ICM-Bench) [📊](../assets/charts/icm-bench-light.svg)<br><sub>📚 [1](https://openalex.org/W7211904709)</sub> | 21 条<br><sub>5 模型</sub> | **74%**<br><sub>[Caption-memory · Gemini 3.1 Pro](https://arxiv.org/html/2609.04438v2) · Overall accuracy (%)</sub> | 🟡 `▓▓▓▓▓▓▓░░░` **74%** |

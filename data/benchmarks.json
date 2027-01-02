@@ -41290,5 +41290,360 @@
       "paper_id": "W7254366670",
       "url": "https://openalex.org/W7254366670"
     }
+  },
+  {
+    "id": "crosslearnbench",
+    "name": "CrossLearnBench",
+    "area": "agent-memory",
+    "evolution_role": "frontier",
+    "released": "2026-11-07",
+    "importance": 3,
+    "status": "active",
+    "summary": "Can a second user benefit from a past solution without inheriting the first user's private details?",
+    "capabilities": [
+      "memory-action",
+      "memory-personalization",
+      "memory-governance"
+    ],
+    "environment": [
+      "code-workspace",
+      "documents"
+    ],
+    "protocol": [
+      "scheduled-transfer",
+      "executable"
+    ],
+    "scale": "The schedule rotates 178 tasks from seven suites across three rounds of 171 attempts. Seven model and harness combinations use Claude Code, Codex, Hermes or OpenClaw. The LLM writer uses Opus 5 with Titan Text Embeddings v2 for retrieval. Freezing the store for 140 attempts on 20 disjoint tasks tests transfer separately.",
+    "measurement_strength": "Solve coding and spreadsheet tasks after other agents have tried related problems. Reuse the useful steps, honor the current user's formatting preferences and keep private details out of shared notes.",
+    "coverage_gap": "Review adds one point on this schedule. A different pair can still encounter the same task. Restricting prior exposure to pairs sharing neither participant gives a 13.9 point gain for the reviewed variant. Even this leaves task repetition, and the four scopes can return more text in total. Match the total budget on unseen tasks before attributing a gain to routing.",
+    "confounders": [
+      "task-repetition",
+      "retrieval-budget",
+      "agent-roster"
+    ],
+    "artifacts": {
+      "paper": "https://arxiv.org/abs/2611.10439v1"
+    },
+    "last_verified": "2027-01-02",
+    "published_at": "2026-11-07",
+    "published_at_precision": "day",
+    "first_seen_at": "2027-01-01T10:09:49Z",
+    "radar_published_at": "2027-01-02T10:34:01Z",
+    "time_provenance": "native_v2",
+    "map_delta": "early_signal",
+    "first_public_at": "2026-11-07",
+    "publication_at": null,
+    "data_release_at": null,
+    "release_date_evidence": {
+      "first_public_at": {
+        "source": "https://arxiv.org/abs/2611.10439v1",
+        "precision": "day",
+        "kind": "preprint-v1",
+        "verified_at": "2027-01-02",
+        "status": "checked"
+      }
+    },
+    "review_evidence": {
+      "full_text": "https://arxiv.org/pdf/2611.10439v1",
+      "checked_at": "2027-01-02",
+      "protocol_source": "https://arxiv.org/pdf/2611.10439v1",
+      "result_source": "https://arxiv.org/pdf/2611.10439v1",
+      "score_ceiling": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope. Gain (pp) 16.3",
+      "next_control": "Match the total budget on unseen tasks before attributing a gain to routing.",
+      "publication_type": "recent-discovery"
+    },
+    "facet_assignments": {
+      "memory-capability": [
+        "memory-action",
+        "memory-personalization",
+        "memory-governance"
+      ],
+      "environment": [
+        "code-workspace",
+        "documents"
+      ],
+      "objective": [
+        "execution-success",
+        "robustness-safety"
+      ],
+      "evaluator": [
+        "executable"
+      ]
+    },
+    "related_benchmarks": [
+      "groupmembench"
+    ],
+    "citations": {
+      "count": null,
+      "source": "openalex",
+      "updated_at": "2027-01-02",
+      "status": "unmatched"
+    }
+  },
+  {
+    "id": "finaudit-benchmark",
+    "name": "FinAudit-Benchmark",
+    "area": "data-agent",
+    "evolution_role": "frontier",
+    "released": "2026-12-23",
+    "importance": 3,
+    "status": "active",
+    "summary": "Can an auditor tell when a financial filing supports a specific figure?",
+    "capabilities": [
+      "analytics-workflow",
+      "business-semantics"
+    ],
+    "environment": [
+      "documents",
+      "web"
+    ],
+    "protocol": [
+      "paired-abstention",
+      "deterministic"
+    ],
+    "scale": "The v0.9.4 regrade reuses saved trajectories. The corpus has 91 pairs and excludes ten ambiguous or mislabeled twins. The eight-model experiment sampled 30 pairs with seed 42, one run per model and a maximum of eight steps. Only intact pairs enter joint accuracy.",
+    "measurement_strength": "Read two questions about the same SEC filing. Find and cite a footnote for the supported figure, and abstain when the filing gives only a related measure.",
+    "coverage_gap": "The difference is one verdict. Both systems solve all 24 complete pairs. Selecting only complete pairs changes the denominator and hides that miss. The audit targeted suspect labels and did not independently certify all remaining twins. Keep these results separate from single-turn Track A and the original labels.",
+    "confounders": [
+      "abstention-prompt",
+      "label-ambiguity",
+      "step-limit"
+    ],
+    "artifacts": {
+      "code": "https://github.com/robertmtolan/FinAudit-Benchmark",
+      "data": "https://huggingface.co/datasets/robertmtolan/FinAudit-Benchmark",
+      "leaderboard": "https://finaudit.roberttolan.com"
+    },
+    "last_verified": "2027-01-02",
+    "published_at": "2026-12-23",
+    "published_at_precision": "day",
+    "first_seen_at": "2026-12-26T07:40:10Z",
+    "radar_published_at": "2027-01-02T10:34:01Z",
+    "time_provenance": "native_v2",
+    "map_delta": "early_signal",
+    "first_public_at": "2026-12-23",
+    "publication_at": null,
+    "data_release_at": null,
+    "release_date_evidence": {
+      "first_public_at": {
+        "source": "https://github.com/robertmtolan/FinAudit-Benchmark/commit/22e8cad5ae87a952e82ebc66b6784483ce553da1",
+        "precision": "day",
+        "kind": "repository-release",
+        "verified_at": "2027-01-02",
+        "status": "checked"
+      }
+    },
+    "review_evidence": {
+      "full_text": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+      "checked_at": "2027-01-02",
+      "protocol_source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+      "result_source": "https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md",
+      "score_ceiling": "Both condition, 54 scored items per model after exclusions, low effort for the two configurations shown. Verdict accuracy (%) 100.0",
+      "next_control": "Keep these results separate from single-turn Track A and the original labels.",
+      "publication_type": "recent-discovery"
+    },
+    "facet_assignments": {
+      "data-capability": [
+        "analytics-workflow",
+        "business-semantics"
+      ],
+      "environment": [
+        "documents",
+        "web"
+      ],
+      "objective": [
+        "answer-quality",
+        "robustness-safety"
+      ],
+      "evaluator": [
+        "deterministic"
+      ]
+    },
+    "related_benchmarks": [
+      "fdabench"
+    ],
+    "citations": {
+      "count": null,
+      "source": "openalex",
+      "updated_at": "2027-01-02",
+      "status": "unmatched"
+    }
+  },
+  {
+    "id": "safesight-fresh-bug-fix",
+    "name": "SafeSight Fresh Bug-Fix",
+    "area": "coding-swe",
+    "evolution_role": "frontier",
+    "released": "2026-12-28",
+    "importance": 2,
+    "status": "active",
+    "summary": "Can an agent repair a recently reported bug without breaking existing behavior?",
+    "capabilities": [
+      "issue-resolution",
+      "multi-language",
+      "debugging-repair"
+    ],
+    "environment": [
+      "code-workspace"
+    ],
+    "protocol": [
+      "monthly-hidden-tests",
+      "executable"
+    ],
+    "scale": "The December slice covers 25 repositories and four languages. The selected fixes merged December 10–27. The reference patches solved all 30 tasks and empty patches solved none. The published model run averaged 29.93 turns.",
+    "measurement_strength": "Start from the commit before a real bug fix and submit a patch. Hidden regression tests check the repair, while existing tests check that other behavior survives.",
+    "coverage_gap": "Go accounts for 12 of the 15 successes and 14 of the 30 tasks. A shift in language mix could move next month’s score without any model change. Compare on identical slices with matching budgets. Recent merges reduce exposure risk but cannot establish training-data absence.",
+    "confounders": [
+      "monthly-slice",
+      "language-mix",
+      "step-limit"
+    ],
+    "artifacts": {
+      "code": "https://github.com/safesightanalytics/safesight-agent",
+      "data": "https://huggingface.co/datasets/safesightanalytics/safesight-fresh-bugfix-leaderboard",
+      "leaderboard": "https://huggingface.co/spaces/safesightanalytics/safesight-fresh-bugfix-leaderboard"
+    },
+    "last_verified": "2027-01-02",
+    "published_at": "2026-12-28",
+    "published_at_precision": "day",
+    "first_seen_at": "2026-12-28T21:54:03Z",
+    "radar_published_at": "2027-01-02T10:34:01Z",
+    "time_provenance": "native_v2",
+    "map_delta": "early_signal",
+    "first_public_at": "2026-12-28",
+    "publication_at": null,
+    "data_release_at": null,
+    "release_date_evidence": {
+      "first_public_at": {
+        "source": "https://github.com/safesightanalytics/safesight-agent/commit/f8b4a20f7994e3420cabd64d1d76b95a9c761c56",
+        "precision": "day",
+        "kind": "repository-release",
+        "verified_at": "2027-01-02",
+        "status": "checked"
+      }
+    },
+    "review_evidence": {
+      "full_text": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+      "checked_at": "2027-01-02",
+      "protocol_source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+      "result_source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+      "score_ceiling": "December 2026, 30 tasks, 30 model turns per task, harness 0.2.0. Resolved (%) 50.0",
+      "next_control": "Recent merges reduce exposure risk but cannot establish training-data absence.",
+      "publication_type": "recent-discovery"
+    },
+    "facet_assignments": {
+      "coding-capability": [
+        "issue-resolution",
+        "multi-language",
+        "debugging-repair"
+      ],
+      "environment": [
+        "code-workspace"
+      ],
+      "objective": [
+        "execution-success"
+      ],
+      "evaluator": [
+        "executable"
+      ]
+    },
+    "related_benchmarks": [
+      "swe-bench-live"
+    ],
+    "citations": {
+      "count": null,
+      "source": "openalex",
+      "updated_at": "2027-01-02",
+      "status": "no-paper"
+    }
+  },
+  {
+    "id": "safesight-agent-bench",
+    "name": "SafeSight Agent Bench",
+    "area": "tool-workflow",
+    "evolution_role": "frontier",
+    "released": "2026-12-27",
+    "importance": 2,
+    "status": "active",
+    "summary": "Can an agent combine public records into a precise structured answer?",
+    "capabilities": [
+      "function-calling",
+      "api-composition"
+    ],
+    "environment": [
+      "multi-source",
+      "documents"
+    ],
+    "protocol": [
+      "structured-answer",
+      "deterministic"
+    ],
+    "scale": "There are 60 public development tasks and 400 held-out tasks across SEC EDGAR and NVD/CISA KEV records. Each of ten families contributes 40 test tasks. Medium and hard tasks are equally represented. Accuracy counts passed tasks, independently of the average partial score.",
+    "measurement_strength": "Use tools to look up public filings or catalog entries, match records and compute a requested count, ratio or date difference. Return each field in the specified format.",
+    "coverage_gap": "Flash passed 385 tasks against 370 for Flash-Lite but averaged 4.29 steps against 3.01. The common cap permits different costs. Both struggle with filing dates, so inspecting family errors is useful near the ceiling. These two sources cover a small fraction of the API variety in ToolBench.",
+    "confounders": [
+      "family-mix",
+      "step-limit",
+      "harness-version"
+    ],
+    "artifacts": {
+      "code": "https://github.com/safesightanalytics/safesight-agent",
+      "data": "https://huggingface.co/datasets/safesightanalytics/safesight-agent-bench",
+      "leaderboard": "https://huggingface.co/spaces/safesightanalytics/safesight-agent-bench-leaderboard"
+    },
+    "last_verified": "2027-01-02",
+    "published_at": "2026-12-27",
+    "published_at_precision": "day",
+    "first_seen_at": "2026-12-28T21:54:03Z",
+    "radar_published_at": "2027-01-02T10:34:01Z",
+    "time_provenance": "native_v2",
+    "map_delta": "early_signal",
+    "first_public_at": "2026-12-27",
+    "publication_at": null,
+    "data_release_at": null,
+    "release_date_evidence": {
+      "first_public_at": {
+        "source": "https://github.com/safesightanalytics/safesight-agent/commit/0ad2bc0c1676f9f3e94d3a3d72924fc1bdc729c5",
+        "precision": "day",
+        "kind": "repository-release",
+        "verified_at": "2027-01-02",
+        "status": "checked"
+      }
+    },
+    "review_evidence": {
+      "full_text": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+      "checked_at": "2027-01-02",
+      "protocol_source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+      "result_source": "https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md",
+      "score_ceiling": "Held-out test, 400 tasks, 12 steps with harness 0.1.0. Accuracy (%) 96.25",
+      "next_control": "These two sources cover a small fraction of the API variety in ToolBench.",
+      "publication_type": "recent-discovery"
+    },
+    "facet_assignments": {
+      "tool-capability": [
+        "function-calling",
+        "api-composition"
+      ],
+      "environment": [
+        "multi-source",
+        "documents"
+      ],
+      "objective": [
+        "answer-quality",
+        "execution-success"
+      ],
+      "evaluator": [
+        "deterministic"
+      ]
+    },
+    "related_benchmarks": [
+      "toolbench"
+    ],
+    "citations": {
+      "count": null,
+      "source": "openalex",
+      "updated_at": "2027-01-02",
+      "status": "no-paper"
+    }
   }
 ]

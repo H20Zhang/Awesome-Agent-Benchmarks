@@ -7,7 +7,7 @@
 **分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · **方法** · [研究机会](../docs/opportunities.md#open-opportunities)
 
 > [!NOTE]
-> **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **430 / 433** 个含结构化结果基准上的 **8891** 条评测记录与 **1487** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。
+> **范围与证据边界：** 本页基于 `data/eval-summary.json` 汇总 **434 / 437** 个含结构化结果基准上的 **8899** 条评测记录与 **1493** 种方法/框架。所有成绩均保留原生主轨道指标（`↓` 表示越低越好）并直达原始论文、官方榜单或第三方复现出处；覆盖基准数反映收录广度而非综合排名。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/method-adoption-zh-dark.svg" />
@@ -21,7 +21,7 @@
   <img alt="Agent Benchmark Radar 核心基准首发基线与已记录最佳成绩演进哑铃图" src="../assets/progress-dumbbell-zh-light.svg" width="100%" />
 </picture>
 
-[跨基准方法与框架 (124)](#cross-methods) · [🟣 Agent Memory (89)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (76)](#adoption-data) · [🔵 Coding & SWE Agents (60)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (56)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (65)](#adoption-tool)
+[跨基准方法与框架 (124)](#cross-methods) · [🟣 Agent Memory (90)](#adoption-memory) · [🟢 RAG / Agentic Retrieval (84)](#adoption-rag) · [🟠 Data Agents (77)](#adoption-data) · [🔵 Coding & SWE Agents (61)](#adoption-coding) · [🩷 Computer-Use & GUI Agents (56)](#adoption-gui) · [🟡 Tool-Use & Enterprise Workflows (66)](#adoption-tool)
 
 <a id="cross-methods"></a>
 ## 跨基准方法与框架 · 124
@@ -158,7 +158,7 @@
 [回到顶部](#top)
 
 <a id="adoption-memory"></a>
-## 🟣 Agent Memory · 89
+## 🟣 Agent Memory · 90
 
 | 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
 |---|---:|---|---|---|---|
@@ -193,6 +193,7 @@
 | [**CompAct-Bench**](../benchmarks/compact-bench.md)<br><sub>Post-compaction Avg@3 (%)</sub> | 48 条<br><sub>12 模型</sub> | `原论文` | 68.5%<br><sub>[Claude Opus 5 (Max)](https://arxiv.org/html/2611.25673v1)</sub> | **68.5%**<br><sub>[IRC Compactor (Ma… · Claude Opus 5](https://arxiv.org/html/2611.25673v1)</sub> | [📊 图表](../assets/charts/compact-bench-light.svg) · [JSON](../data/results/compact-bench.json) |
 | [**HEAMS**](../benchmarks/heams.md)<br><sub>Helpful, no leak (%)</sub> | 33 条<br><sub>1 模型</sub> | `原论文` | 45.95%<br><sub>[MilaMem + governance (r…](https://arxiv.org/html/2611.20144v1)</sub> | **45.95%**<br><sub>[MilaMem + governa… · GPT-5.6 Luna](https://arxiv.org/html/2611.20144v1)</sub> | [📊 图表](../assets/charts/heams-light.svg) · [JSON](../data/results/heams.json) |
 | [**AstroMemBench**](../benchmarks/astromembench.md)<br><sub>New-session Mean score (0–1…</sub> | 12 条<br><sub>1 模型</sub> | `原论文` | 65.28<br><sub>[Pi+Mem0 / GLM-5.3-Flash](https://arxiv.org/html/2611.16590v1)</sub> | **65.28**<br><sub>[Pi+Mem0 · GLM-5.3-Flash](https://arxiv.org/html/2611.16590v1)</sub> | [📊 图表](../assets/charts/astromembench-light.svg) · [JSON](../data/results/astromembench.json) |
+| [**CrossLearnBench**](../benchmarks/crosslearnbench.md)<br><sub>Gain (pp)</sub> | 3 条 | `原论文` | — | **16.3 pp**<br><sub>[MIXUA (LLM) + rev… · Mixed (7 config…](https://arxiv.org/pdf/2611.10439v1)</sub> | [📊 图表](../assets/charts/crosslearnbench-light.svg) · [JSON](../data/results/crosslearnbench.json) |
 | [**MemoryDojo**](../benchmarks/memorydojo.md)<br><sub>Optimized Same-Domain BRT… ↓</sub> | 25 条<br><sub>4 模型</sub> | `原论文` | 9.31%<br><sub>[Graphiti / GPT-5.6-Luna](https://arxiv.org/html/2611.09721v1)</sub> | **0.28%**<br><sub>[Graphiti · GPT-5.4-mini](https://arxiv.org/html/2611.09721v1)</sub> | [📊 图表](../assets/charts/memorydojo-light.svg) · [JSON](../data/results/memorydojo.json) |
 | [**SciValidityBench**](../benchmarks/scivaliditybench.md)<br><sub>Raw scientific-use-valid de…</sub> | 4 条<br><sub>4 模型</sub> | `原论文` | — | **0.798**<br><sub>[Qwen3-14B](https://arxiv.org/html/2610.34767v1)</sub> | [📊 图表](../assets/charts/scivaliditybench-light.svg) · [JSON](../data/results/scivaliditybench.json) |
 | [**CUE-Mem**](../benchmarks/cue-mem.md)<br><sub>Implicit Memory Avg. (%)</sub> | 4 条<br><sub>2 模型</sub> | `原论文` | — | **41.9%**<br><sub>[Reflexion · GPT-5.4-mini](https://arxiv.org/html/2609.32574v1)</sub> | [📊 图表](../assets/charts/cue-mem-light.svg) · [JSON](../data/results/cue-mem.json) |
@@ -347,10 +348,11 @@
 [回到顶部](#top)
 
 <a id="adoption-data"></a>
-## 🟠 Data Agents · 76
+## 🟠 Data Agents · 77
 
 | 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
 |---|---:|---|---|---|---|
+| [**FinAudit-Benchmark**](../benchmarks/finaudit-benchmark.md)<br><sub>Verdict accuracy (%)</sub> | 2 条<br><sub>2 模型</sub> | `官方榜` | — | **100%**<br><sub>[FinAudit CLI · Grok 4.7](https://github.com/robertmtolan/FinAudit-Benchmark/blob/dfdf870ec5aa566df8bd4c6b11c1e0d0d9ea9e25/README.md)</sub> | [📊 图表](../assets/charts/finaudit-benchmark-light.svg) · [JSON](../data/results/finaudit-benchmark.json) |
 | [**CloudDBOpsBench**](../benchmarks/clouddbopsbench.md)<br><sub>Full-task Completion Rate…</sub> | 10 条<br><sub>3 模型</sub> | `原论文` | 42.15%<br><sub>[ReAct · GPT-6.1-sol](https://arxiv.org/html/2612.36383v1)</sub> | **42.15%**<br><sub>[ReAct · GPT-6.1 Sol](https://arxiv.org/html/2612.36383v1)</sub> | [📊 图表](../assets/charts/clouddbopsbench-light.svg) · [JSON](../data/results/clouddbopsbench.json) |
 | [**LiveGeneBench**](../benchmarks/livegenebench.md)<br><sub>Joint Score sqrt(S x M) (0–…</sub> | 24 条<br><sub>16 模型</sub> | `官方榜` | 0.511<br><sub>[GPT-6.3-Astra (high)…](https://arxiv.org/html/2612.34691v1)</sub> | **0.511**<br><sub>[(high) + Codex · GPT-6.3 Astra](https://arxiv.org/html/2612.34691v1)</sub> | [📊 图表](../assets/charts/livegenebench-light.svg) · [JSON](../data/results/livegenebench.json) |
 | [**PostTrainBench-Pro**](../benchmarks/posttrainbench-pro.md)<br><sub>3-Domain Mean Score (%)</sub> | 18 条<br><sub>7 模型</sub> | `官方榜` | 54.6%<br><sub>[Claude Opus-5 · Claude…](https://arxiv.org/html/2612.33171v1)</sub> | **54.6%**<br><sub>[Claude Opus-5 (Cl… · Claude Opus 5](https://arxiv.org/html/2612.33171v1)</sub> | [📊 图表](../assets/charts/posttrainbench-pro-light.svg) · [JSON](../data/results/posttrainbench-pro.json) |
@@ -431,10 +433,11 @@
 [回到顶部](#top)
 
 <a id="adoption-coding"></a>
-## 🔵 Coding & SWE Agents · 60
+## 🔵 Coding & SWE Agents · 61
 
 | 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
 |---|---:|---|---|---|---|
+| [**SafeSight Fresh Bug-Fix**](../benchmarks/safesight-fresh-bug-fix.md)<br><sub>Resolved (%)</sub> | 1 条<br><sub>1 模型</sub> | `官方榜` | — | **50%**<br><sub>[safesight-agent 0… · Gemini 3.8 Flash](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> | [JSON](../data/results/safesight-fresh-bug-fix.json) |
 | [**RepoDiet**](../benchmarks/repodiet.md)<br><sub>Mean Gated F1 (0–1)</sub> | 5 条<br><sub>5 模型</sub> | `原论文` | 0.494 F1<br><sub>[Claude Code · Claude Op…](https://arxiv.org/html/2612.39207v1)</sub> | **0.494 F1**<br><sub>[Claude Code · Claude Opus 5.5](https://arxiv.org/html/2612.39207v1)</sub> | [📊 图表](../assets/charts/repodiet-light.svg) · [JSON](../data/results/repodiet.json) |
 | [**WebsiteBench**](../benchmarks/websitebench.md)<br><sub>Overall Mc (%)</sub> | 16 条<br><sub>8 模型</sub> | `官方榜` | 26.1%<br><sub>[Claude Code · Claude Op…](https://arxiv.org/html/2612.39766v1)</sub> | **26.1%**<br><sub>[Claude Code (max) · Claude Opus 5.5](https://arxiv.org/html/2612.39766v1)</sub> | [📊 图表](../assets/charts/websitebench-light.svg) · [JSON](../data/results/websitebench.json) |
 | [**Production Engineering Benchmark (PEB)**](../benchmarks/peb.md)<br><sub>Mean Score (0–1)</sub> | 32 条<br><sub>22 模型</sub> | `原论文` | 0.71<br><sub>[Antigravity CLI · Gemin…](https://arxiv.org/html/2612.37838v1)</sub> | **0.71**<br><sub>[Antigravity CLI… · Gemini 4 Neon](https://arxiv.org/html/2612.37838v1)</sub> | [📊 图表](../assets/charts/peb-light.svg) · [JSON](../data/results/peb.json) |
@@ -563,10 +566,11 @@
 [回到顶部](#top)
 
 <a id="adoption-tool"></a>
-## 🟡 Tool-Use & Enterprise Workflows · 65
+## 🟡 Tool-Use & Enterprise Workflows · 66
 
 | 基准 | 被测统计 | 来源类型 | 首发基线 | 已记录最佳（方法 · 模型） | 图表与 JSON |
 |---|---:|---|---|---|---|
+| [**SafeSight Agent Bench**](../benchmarks/safesight-agent-bench.md)<br><sub>Accuracy (%)</sub> | 2 条<br><sub>2 模型</sub> | `官方榜` | — | **96.25%**<br><sub>[safesight-agent 0… · Gemini 3.8 Flash](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> | [📊 图表](../assets/charts/safesight-agent-bench-light.svg) · [JSON](../data/results/safesight-agent-bench.json) |
 | [**ALET**](../benchmarks/alet.md)<br><sub>Decision Accuracy (%)</sub> | 23 条<br><sub>15 模型</sub> | `原论文` | 90.94%<br><sub>[Gemma-4-26B-A4B-it (On…](https://arxiv.org/html/2612.39880v1)</sub> | **90.94%**<br><sub>[Reasoning On · BF… · Gemma 4 26B A4B](https://arxiv.org/html/2612.39880v1)</sub> | [📊 图表](../assets/charts/alet-light.svg) · [JSON](../data/results/alet.json) |
 | [**BabelTox**](../benchmarks/babeltox.md)<br><sub>Session-Weighted Catch Rate…</sub> | 7 条<br><sub>1 模型</sub> | `原论文` | 0.86<br><sub>[D3b vet, LLM · Gemini 2…](https://arxiv.org/html/2612.39352v1)</sub> | **0.86**<br><sub>[D3b vet, LLM (tra… · Gemini 2.5 Flash](https://arxiv.org/html/2612.39352v1)</sub> | [📊 图表](../assets/charts/babeltox-light.svg) · [JSON](../data/results/babeltox.json) |
 | [**NextDuplex**](../benchmarks/nextduplex.md)<br><sub>4-Gate Pass Rate (%)</sub> | 14 条<br><sub>7 模型</sub> | `原论文` | 60.8%<br><sub>[ZhiVita-Pro](https://arxiv.org/html/2612.39541v1)</sub> | **60.8%**<br><sub>[Full-Duplex · ZhiVita-Pro](https://arxiv.org/html/2612.39541v1)</sub> | [📊 图表](../assets/charts/nextduplex-light.svg) · [JSON](../data/results/nextduplex.json) |

@@ -9,7 +9,7 @@
 > [!NOTE]
 > **可比性说明：** 每个单元格展示该基准主可比轨道原生指标下、**对应底座模型家族的已记录最高成绩**（`↓` 表示越低越好）。`—` 表示暂未录入可比记录（绝不代表零分）。点击任意方法或模型标签即可核验原始论文或官方榜单；不同协议与指标不做跨行平均。
 
-**382** 个含模型族成绩基准 × **8** 个模型族 · **455** 个独立底座模型 · 发现扫描 **2026-12-28**
+**384** 个含模型族成绩基准 × **8** 个模型族 · **455** 个独立底座模型 · 发现扫描 **2026-12-28**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/model-matrix-zh-dark.svg" />
@@ -17,7 +17,7 @@
   <img alt="Agent Benchmark Radar 模型家族 × 旗舰基准 SOTA 热力矩阵" src="../assets/model-matrix-zh-light.svg" width="100%" />
 </picture>
 
-[🟣 Agent Memory (75)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (59)](#matrix-rag) · [🟠 Data Agents (71)](#matrix-data) · [🔵 Coding & SWE Agents (60)](#matrix-coding) · [🩷 Computer-Use & GUI Agents (55)](#matrix-gui) · [🟡 Tool-Use & Enterprise Workflows (62)](#matrix-tool) · [单模型评测覆盖排行 (Top 35)](#model-leaderboard)
+[🟣 Agent Memory (75)](#matrix-memory) · [🟢 RAG / Agentic Retrieval (59)](#matrix-rag) · [🟠 Data Agents (71)](#matrix-data) · [🔵 Coding & SWE Agents (61)](#matrix-coding) · [🩷 Computer-Use & GUI Agents (55)](#matrix-gui) · [🟡 Tool-Use & Enterprise Workflows (63)](#matrix-tool) · [单模型评测覆盖排行 (Top 35)](#model-leaderboard)
 
 <a id="matrix-memory"></a>
 ## 🟣 Agent Memory · 75
@@ -249,7 +249,7 @@
 [回到顶部](#top)
 
 <a id="matrix-coding"></a>
-## 🔵 Coding & SWE Agents · 60
+## 🔵 Coding & SWE Agents · 61
 
 | 基准（指标） | GPT-5/5.5 | Claude 4/5 | Gemini 3 | o3/o4-mini | DeepSeek | Qwen | GPT-4o/4.1 | Gemini 2.5 | 已记录最佳 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -311,6 +311,7 @@
 | [**SecPRBench**](../benchmarks/secprbench.md)<br><sub>Target Recall (%)</sub> | **76.2%**<br><sub>[Codex CLI](https://arxiv.org/html/2610.33509v2)</sub> | **74%**<br><sub>[Claude Code](https://arxiv.org/html/2610.33509v2)</sub> | — | — | — | — | — | — | **78.1%**<br><sub>[Claude Code · Gro…](https://arxiv.org/html/2610.33509v2)</sub> |
 | [**SREGym**](../benchmarks/sregym.md)<br><sub>Noisy E2E (%)</sub> | **45.9%**<br><sub>[Codex](https://arxiv.org/html/2605.07161v4)</sub> | **53.7%**<br><sub>[Claude Code](https://arxiv.org/html/2605.07161v4)</sub> | — | — | — | — | — | — | **53.7%**<br><sub>[Claude Code · Cla…](https://arxiv.org/html/2605.07161v4)</sub> |
 | [**SWE-bench**](../benchmarks/swe-bench.md)<br><sub>% Resolved</sub> | — | **52.62%**<br><sub>[Sonar Foundation…](https://www.swebench.com/)</sub> | — | — | — | — | **18.83%**<br><sub>[AutoCodeRover (v2…](https://www.swebench.com/)</sub> | — | **52.62%**<br><sub>[Sonar Foundat…](https://www.swebench.com/)</sub> |
+| [**SafeSight Fresh Bug-Fix**](../benchmarks/safesight-fresh-bug-fix.md)<br><sub>Resolved (%)</sub> | — | — | **50%**<br><sub>[safesight-agent 0…](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> | — | — | — | — | — | **50%**<br><sub>[safesight-age…](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> |
 | [**SWE-OpenHarmony**](../benchmarks/swe-openharmony.md)<br><sub>Functional Points Pass (%)</sub> | **37.5%**<br><sub>[OpenCode 1.17.20](https://arxiv.org/html/2612.20489v1)</sub> | — | — | — | — | — | — | — | **37.5%**<br><sub>[OpenCode 1.17…](https://arxiv.org/html/2612.20489v1)</sub> |
 | [**VeilPRBench**](../benchmarks/veilprbench.md)<br><sub>ABR (%)</sub> | — | **55.2%**<br><sub>[Code Butler](https://arxiv.org/html/2612.05271v1)</sub> | — | — | — | — | — | — | **55.2%**<br><sub>[Code Butler · Cla…](https://arxiv.org/html/2612.05271v1)</sub> |
 
@@ -380,7 +381,7 @@
 [回到顶部](#top)
 
 <a id="matrix-tool"></a>
-## 🟡 Tool-Use & Enterprise Workflows · 62
+## 🟡 Tool-Use & Enterprise Workflows · 63
 
 | 基准（指标） | GPT-5/5.5 | Claude 4/5 | Gemini 3 | o3/o4-mini | DeepSeek | Qwen | GPT-4o/4.1 | Gemini 2.5 | 已记录最佳 |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -444,6 +445,7 @@
 | [**CloudGym**](../benchmarks/cloudgym.md)<br><sub>Consulted Policy Pass Rate…</sub> | **33.3%**<br><sub>[Codex (Hybrid CLI…](https://arxiv.org/html/2612.19067v1)</sub> | **34.3%**<br><sub>[Claude Code (Hybr…](https://arxiv.org/html/2612.19067v1)</sub> | — | — | — | — | — | — | **34.3%**<br><sub>[Claude Code… · Cl…](https://arxiv.org/html/2612.19067v1)</sub> |
 | [**WorkBench**](../benchmarks/workbench.md)<br><sub>Outcome Accuracy (All Tools…</sub> | — | **26%**<br><sub>[ReAct](https://arxiv.org/html/2405.00823)</sub> | — | — | — | — | **43%**<br><sub>[ReAct](https://arxiv.org/html/2405.00823)</sub> | — | **43%**<br><sub>[ReAct · GPT-4](https://arxiv.org/html/2405.00823)</sub> |
 | [**ToolBench (ToolLLM)**](../benchmarks/toolbench.md)<br><sub>Average Pass Rate (%)</sub> | — | **22.6%**<br><sub>[DFSDT](https://arxiv.org/html/2307.16789)</sub> | — | — | — | — | **71.1%**<br><sub>[DFSDT](https://arxiv.org/html/2307.16789)</sub> | — | **71.1%**<br><sub>[DFSDT · GPT-4](https://arxiv.org/html/2307.16789)</sub> |
+| [**SafeSight Agent Bench**](../benchmarks/safesight-agent-bench.md)<br><sub>Accuracy (%)</sub> | — | — | **96.25%**<br><sub>[safesight-agent 0…](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> | — | — | — | — | — | **96.25%**<br><sub>[safesight-age…](https://github.com/safesightanalytics/safesight-agent/blob/2768354872f00739f26eb691f4cf2c95ecf41ad6/docs/leaderboards-report.md)</sub> |
 | [**BabelTox**](../benchmarks/babeltox.md)<br><sub>Session-Weighted Catch Rate…</sub> | — | — | — | — | — | — | — | **0.86**<br><sub>[D3b vet, LLM (tra…](https://arxiv.org/html/2612.39352v1)</sub> | **0.86**<br><sub>[D3b vet, LLM… · G…](https://arxiv.org/html/2612.39352v1)</sub> |
 | [**Continual Orchestration Bench**](../benchmarks/continual-orchestration-bench.md)<br><sub>Stream 1 Mean Reward (0–1)</sub> | — | **0.71**<br><sub>[Privileged Retrie…](https://arxiv.org/html/2612.00604v1)</sub> | — | — | — | — | — | — | **0.71**<br><sub>[Privileged Re…](https://arxiv.org/html/2612.00604v1)</sub> |
 
@@ -466,7 +468,7 @@
 | **GPT-6.1 Sol** | OpenAI | `闭源` | **45** | [AutoRAGBench](../benchmarks/autoragbench.md) · [BIRD](../benchmarks/bird.md) · [BrowseComp-Plus](../benchmarks/browsecomp-plus.md) · [BrowseComp-Plus_CM](../benchmarks/browsecomp-plus-cm.md) · [CDBFlow](../benchmarks/cdbflow.md) · [ClickWise](../benchmarks/clickwise.md) · [CloudDBOpsBench](../benchmarks/clouddbopsbench.md) · [CMO-Bench](../benchmarks/cmo-bench.md) · *+37* |
 | **GPT-5.5** | OpenAI | `闭源` | **44** | [A11yDetectBench](../benchmarks/a11ydetectbench.md) · [Agent Retrieval Bench](../benchmarks/agent-retrieval-bench.md) · [AgentDS](../benchmarks/agentds.md) · [BrowseComp-Plus](../benchmarks/browsecomp-plus.md) · [C-Bench](../benchmarks/c-bench.md) · [CCVABench](../benchmarks/ccvabench.md) · [ClaimProbe](../benchmarks/claimprobe.md) · [CleanBench](../benchmarks/cleanbench.md) · *+36* |
 | **GLM-5.3-Flash** | Zhipu | `闭源` | **43** | [AgenticDataBench](../benchmarks/agenticdatabench.md) · [AppWorld](../benchmarks/appworld.md) · [ARCBench](../benchmarks/arcbench.md) · [AstroMemBench](../benchmarks/astromembench.md) · [AutoRAGBench](../benchmarks/autoragbench.md) · [BIRD-FanOut & GrainTraps](../benchmarks/bird-fanout-graintraps.md) · [BrowseComp](../benchmarks/browsecomp.md) · [Codit-Bench](../benchmarks/codit-bench.md) · *+35* |
-| **Kimi-K3** | Moonshot | `闭源` | **42** | [AscendInfraBench](../benchmarks/ascendinfrabench.md) · [CCVABench](../benchmarks/ccvabench.md) · [Codit-Bench](../benchmarks/codit-bench.md) · [CompAct-Bench](../benchmarks/compact-bench.md) · [CompareDR](../benchmarks/comparedr.md) · [CruxSearch](../benchmarks/cruxsearch.md) · [DataTrace](../benchmarks/datatrace.md) · [dfArena](../benchmarks/dfarena.md) · *+34* |
+| **Kimi-K3** | Moonshot | `闭源` | **43** | [AscendInfraBench](../benchmarks/ascendinfrabench.md) · [CCVABench](../benchmarks/ccvabench.md) · [Codit-Bench](../benchmarks/codit-bench.md) · [CompAct-Bench](../benchmarks/compact-bench.md) · [CompareDR](../benchmarks/comparedr.md) · [CruxSearch](../benchmarks/cruxsearch.md) · [DataTrace](../benchmarks/datatrace.md) · [dfArena](../benchmarks/dfarena.md) · *+35* |
 | **Claude Opus 5** | Anthropic | `闭源` | **40** | [AI4AI-Bench](../benchmarks/ai4ai-bench.md) · [AscendInfraBench](../benchmarks/ascendinfrabench.md) · [BadPhoneAgent](../benchmarks/badphoneagent.md) · [BrowseComp](../benchmarks/browsecomp.md) · [Codit-Bench](../benchmarks/codit-bench.md) · [CompAct-Bench](../benchmarks/compact-bench.md) · [CompareDR](../benchmarks/comparedr.md) · [CRM-Agent-Bench](../benchmarks/crm-agent-bench.md) · *+32* |
 | **GPT-5** | OpenAI | `闭源` | **40** | [AgenticRAGTracer](../benchmarks/agenticragtracer.md) · [Aider Polyglot](../benchmarks/aider-polyglot.md) · [AssistantBench](../benchmarks/assistantbench.md) · [BrowseComp](../benchmarks/browsecomp.md) · [BrowseComp-Plus](../benchmarks/browsecomp-plus.md) · [CAP](../benchmarks/cap.md) · [DABstep](../benchmarks/dabstep.md) · [DAComp](../benchmarks/dacomp.md) · *+32* |
 | **DeepSeek-V4-Pro** | DeepSeek | `开源` | **39** | [AscendInfraBench](../benchmarks/ascendinfrabench.md) · [Auth2State](../benchmarks/auth2state.md) · [C-Bench](../benchmarks/c-bench.md) · [CCVABench](../benchmarks/ccvabench.md) · [Codit-Bench](../benchmarks/codit-bench.md) · [CompAct-Bench](../benchmarks/compact-bench.md) · [DRBench Pro](../benchmarks/drbench-pro.md) · [DSArena](../benchmarks/dsarena.md) · *+31* |
@@ -474,10 +476,10 @@
 | **Claude Sonnet 5.5** | Anthropic | `闭源` | **37** | [AgenticVBench Pro](../benchmarks/agenticvbench-pro.md) · [AτA](../benchmarks/ataua.md) · [Auth2State](../benchmarks/auth2state.md) · [AutoCV-Bench](../benchmarks/autocv-bench.md) · [BankGateBench](../benchmarks/bankgatebench.md) · [BIRD](../benchmarks/bird.md) · [BIRD-FanOut & GrainTraps](../benchmarks/bird-fanout-graintraps.md) · [BuggyMLE (BuggyMLEBench-Lite)](../benchmarks/buggymle.md) · *+29* |
 | **Kimi K3.1 Pro** | Moonshot | `闭源` | **37** | [AgenticVBench Pro](../benchmarks/agenticvbench-pro.md) · [BrowseComp](../benchmarks/browsecomp.md) · [CloudOpsBench](../benchmarks/cloudopsbench.md) · [CMO-Bench](../benchmarks/cmo-bench.md) · [Codar-Bio-Bench](../benchmarks/codar-bio-bench.md) · [CoMem](../benchmarks/comem.md) · [Cooperation Bench](../benchmarks/cooperation-bench.md) · [CoworkerBench](../benchmarks/coworkerbench.md) · *+29* |
 | **Qwen3.8-27B** | Qwen | `开源` | **37** | [AgenticDataBench](../benchmarks/agenticdatabench.md) · [AICC Bench](../benchmarks/aicc-bench.md) · [ALET](../benchmarks/alet.md) · [BadPhoneAgent](../benchmarks/badphoneagent.md) · [BuggyMLE (BuggyMLEBench-Lite)](../benchmarks/buggymle.md) · [CDBFlow](../benchmarks/cdbflow.md) · [ClickWise](../benchmarks/clickwise.md) · [CoMem](../benchmarks/comem.md) · *+29* |
+| **Gemini 3.8 Flash** | Google | `闭源` | **36** | [AτA](../benchmarks/ataua.md) · [AutoRAGBench](../benchmarks/autoragbench.md) · [BadPhoneAgent](../benchmarks/badphoneagent.md) · [BuggyMLE (BuggyMLEBench-Lite)](../benchmarks/buggymle.md) · [CAT-BIRD & CAT-Spider](../benchmarks/cat-bird-spider.md) · [CloudOpsBench](../benchmarks/cloudopsbench.md) · [CompAct-Bench](../benchmarks/compact-bench.md) · [CRM-Agent-Bench](../benchmarks/crm-agent-bench.md) · *+28* |
 | **GPT-5.4** | OpenAI | `闭源` | **35** | [AτA](../benchmarks/ataua.md) · [ATBench](../benchmarks/atbench.md) · [AutoResearchBench](../benchmarks/autoresearchbench.md) · [BrowseComp](../benchmarks/browsecomp.md) · [DataClawBench](../benchmarks/dataclawbench.md) · [DynamicWorld](../benchmarks/dynamicworld.md) · [EnterpriseRAG-Bench](../benchmarks/enterpriserag-bench.md) · [FeatureBench](../benchmarks/featurebench.md) · *+27* |
 | **Qwen3.5-9B** | Qwen | `开源` | **35** | [Agent Blast Radius](../benchmarks/agent-blast-radius.md) · [AgentForgetBench](../benchmarks/agentforgetbench.md) · [ALET](../benchmarks/alet.md) · [AS1Bench](../benchmarks/as1bench.md) · [AτA](../benchmarks/ataua.md) · [Auth2State](../benchmarks/auth2state.md) · [Beyond Recall](../benchmarks/beyond-recall.md) · [BrowseComp-Plus_CM](../benchmarks/browsecomp-plus-cm.md) · *+27* |
 | **DeepSeek-V4-Flash** | DeepSeek | `开源` | **34** | [Agent Memory Bench (coding agents)](../benchmarks/agent-memory-bench-coding.md) · [ARCBench](../benchmarks/arcbench.md) · [AuthGateBench](../benchmarks/authgatebench.md) · [CAP](../benchmarks/cap.md) · [CCVABench](../benchmarks/ccvabench.md) · [Codit-Bench](../benchmarks/codit-bench.md) · [DA-Code](../benchmarks/da-code.md) · [DABstep](../benchmarks/dabstep.md) · *+26* |
-| **Gemini 3.8 Flash** | Google | `闭源` | **34** | [AτA](../benchmarks/ataua.md) · [AutoRAGBench](../benchmarks/autoragbench.md) · [BadPhoneAgent](../benchmarks/badphoneagent.md) · [BuggyMLE (BuggyMLEBench-Lite)](../benchmarks/buggymle.md) · [CAT-BIRD & CAT-Spider](../benchmarks/cat-bird-spider.md) · [CloudOpsBench](../benchmarks/cloudopsbench.md) · [CompAct-Bench](../benchmarks/compact-bench.md) · [CRM-Agent-Bench](../benchmarks/crm-agent-bench.md) · *+26* |
 | **Claude Sonnet 4.6** | Anthropic | `闭源` | **33** | [AgenticDataBench](../benchmarks/agenticdatabench.md) · [AutoResearchBench](../benchmarks/autoresearchbench.md) · [BrowseComp](../benchmarks/browsecomp.md) · [BuggyMLE (BuggyMLEBench-Lite)](../benchmarks/buggymle.md) · [CareCall-Bench](../benchmarks/carecall-bench.md) · [The Compaction Cliff](../benchmarks/compaction-cliff.md) · [CRM-Agent-Bench](../benchmarks/crm-agent-bench.md) · [Data Agent Benchmark (DAB)](../benchmarks/data-agent-benchmark.md) · *+25* |
 | **GPT-6 Luna** | OpenAI | `闭源` | **31** | [AutoResearch Arena](../benchmarks/autoresearch-arena.md) · [BIRD](../benchmarks/bird.md) · [CDBFlow](../benchmarks/cdbflow.md) · [Cooperation Bench](../benchmarks/cooperation-bench.md) · [DejaVuBench](../benchmarks/dejavubench.md) · [DolphinBench](../benchmarks/dolphinbench.md) · [Eggshell](../benchmarks/eggshell.md) · [EnterpriseSim](../benchmarks/enterprisesim.md) · *+23* |
 | **Claude Sonnet 5** | Anthropic | `闭源` | **30** | [BuggyMLE (BuggyMLEBench-Lite)](../benchmarks/buggymle.md) · [CamAct](../benchmarks/camact.md) · [CAT-BIRD & CAT-Spider](../benchmarks/cat-bird-spider.md) · [Continual Orchestration Bench](../benchmarks/continual-orchestration-bench.md) · [CRM-Agent-Bench](../benchmarks/crm-agent-bench.md) · [DataTrace](../benchmarks/datatrace.md) · [DolphinBench](../benchmarks/dolphinbench.md) · [DSArena](../benchmarks/dsarena.md) · *+22* |

@@ -1,0 +1,82 @@
+{
+  "benchmark_id": "crosslearnbench",
+  "tracking_status": "paper-snapshot",
+  "verified_at": "2027-01-02",
+  "sota_checked_at": "2027-01-02",
+  "sota_check_cadence": "monthly",
+  "next_sota_check_at": "2027-02-01",
+  "extraction_source": "note-evidence",
+  "comparability_notes": {
+    "en": "Review adds one point on this schedule. A different pair can still encounter the same task. Restricting prior exposure to pairs sharing neither participant gives a 13.9 point gain for the reviewed variant. Even this leaves task repetition, and the four scopes can return more text in total. Match the total budget on unseen tasks before attributing a gain to routing.",
+    "zh": "加入复核后平均多出 1 个百分点。更换组合仍可能碰到原题。只看此前由不同用户和不同智能体做过的题，复核版相对无记忆仍提高 13.9 个百分点。这仍含原题复用，四个作用域合计也可能读入更多文本。判断路由本身的贡献，需要在未见题上对齐总检索量。"
+  },
+  "tracks": [
+    {
+      "track_id": "scheduled-gain",
+      "primary": true,
+      "label": {
+        "en": "Gain (pp)",
+        "zh": "通过率增量（百分点）"
+      },
+      "task": "Solve coding and spreadsheet tasks after other agents have tried related problems. Reuse the useful steps, honor the current user's formatting preferences and keep private details out of shared notes.",
+      "split": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope.",
+      "protocol_version": "arXiv 2611.10439v1 · Table 2",
+      "metric": {
+        "id": "pass-rate-gain",
+        "family": "accuracy",
+        "label": "Gain (pp)",
+        "unit": "pp",
+        "direction": "higher",
+        "range": [
+          -100,
+          100
+        ]
+      },
+      "conditions": {
+        "en": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope.",
+        "zh": "固定分配的第 2 至 3 轮，每个作用域最多检索 4 万字符，取三次运行相对无记忆基线的平均通过率增量。"
+      },
+      "entries": [
+        {
+          "id": "global-only",
+          "method": "GLOBAL only",
+          "model": "Mixed (7 configurations)",
+          "score": 11.5,
+          "date": "2026-11-07",
+          "source": "https://arxiv.org/pdf/2611.10439v1",
+          "source_locator": "Table 2",
+          "conditions": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope.",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "GLOBAL only"
+        },
+        {
+          "id": "mixua-llm",
+          "method": "MIXUA (LLM)",
+          "model": "Mixed (7 configurations)",
+          "score": 15.3,
+          "date": "2026-11-07",
+          "source": "https://arxiv.org/pdf/2611.10439v1",
+          "source_locator": "Table 2",
+          "conditions": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope.",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MIXUA (LLM)"
+        },
+        {
+          "id": "mixua-llm-review",
+          "method": "MIXUA (LLM) + review",
+          "model": "Mixed (7 configurations)",
+          "score": 16.3,
+          "date": "2026-11-07",
+          "source": "https://arxiv.org/pdf/2611.10439v1",
+          "source_locator": "Table 2",
+          "conditions": "Scheduled rounds 2–3, mean pass-rate gain over no memory across three runs, 40k characters per scope.",
+          "source_kind": "benchmark-paper",
+          "model_id": null,
+          "method_name": "MIXUA (LLM) + review"
+        }
+      ]
+    }
+  ]
+}

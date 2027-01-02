@@ -1,14 +1,14 @@
 # Agent Benchmark Radar
 
-> Evidence-first, bilingual (EN/ZH) registry of **433** reusable AI agent benchmarks across Agent Memory (89), RAG / Agentic Retrieval (84), Data Agents (79), Coding & SWE Agents (60), Computer-Use & GUI Agents (56), Tool-Use & Enterprise Workflows (65). Discovery scan: **2026-12-28**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
+> Evidence-first, bilingual (EN/ZH) registry of **437** reusable AI agent benchmarks across Agent Memory (90), RAG / Agentic Retrieval (84), Data Agents (80), Coding & SWE Agents (61), Computer-Use & GUI Agents (56), Tool-Use & Enterprise Workflows (66). Discovery scan: **2026-12-28**. Each record documents the evaluated object, protocol, confounders, and coverage gaps without fabricating dates or scores.
 
 ## Core Files & Guides
 
-- [README.md](README.md): Primary English reading surface (Latest releases + 6-domain Flagship & Frontier <50% spotlight across 433 benchmarks)
-- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface（最新动态 + 六大领域核心与前沿未解速览，共 433 项基准）
+- [README.md](README.md): Primary English reading surface (Latest releases + 6-domain Flagship & Frontier <50% spotlight across 437 benchmarks)
+- [README.zh-CN.md](README.zh-CN.md): Primary Chinese reading surface（最新动态 + 六大领域核心与前沿未解速览，共 437 项基准）
 - [domains/memory.md](domains/memory.md) / [domains/rag.md](domains/rag.md) / [domains/data.md](domains/data.md) / [domains/coding.md](domains/coding.md) / [domains/gui.md](domains/gui.md) / [domains/tool.md](domains/tool.md): Complete saturation-tiered 6-column scorecards by domain (EN; `.zh-CN.md` for ZH)
-- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all 433 benchmarks (EN)
-- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all 433 benchmarks (ZH)
+- [library/timeline.en.md](library/timeline.en.md): Full By-Time chronological 6-column saturation scorecard across all 437 benchmarks (EN)
+- [library/timeline.md](library/timeline.md): Full By-Time chronological 6-column saturation scorecard across all 437 benchmarks (ZH)
 - [views/frontier.md](views/frontier.md): Pre-filtered Frontier Unsolved (<50% saturation) benchmarks sorted hardest-first (EN)
 - [views/frontier.zh-CN.md](views/frontier.zh-CN.md): 预过滤前沿未解（<50% 饱和度）基准按最难优先排序 (ZH)
 - [views/most-tested.md](views/most-tested.md): Pre-sorted Most Evaluated & Most Cited benchmarks (EN)
@@ -65,11 +65,11 @@ Format: `opportunity_id | area | title | benchmarks | next_coordinate`
 - business-semantic-correctness | data-agent | Business-semantic correctness | warehouse-reliability-bench, spider-2, data-exploration-benchmark | Join business ground truth, clarification quality, SQL execution, and deliverable consistency in one end-to-end protocol.
 - auditable-research-improvement | data-agent | Auditable research improvement | mle-bench, deltaml-bench, ai4ai-bench | Build cross-repository, cross-budget attribution protocols that preserve experiment trajectories, source changes, and final reproduction.
 
-## Benchmark Index (433)
+## Benchmark Index (437)
 
 Format: `id | date | name | area | role | primary_url | note_en | note_zh | summary_en`
 
-### Agent Memory (89)
+### Agent Memory (90)
 
 - auth2state | 2026-12-24 | Auth2State | agent-memory | frontier | https://arxiv.org/abs/2612.40465v1 | benchmarks/auth2state.en.md | benchmarks/auth2state.md | Personalized dynamic memory-authorization benchmark auditing 60 personas, 491 facts, and 72 lifecycle events across write decisions, real Mem0/LangMem store states, and downstream answers, revealing a 37-57 point privacy drop under default ingestion.
 - rashomon-recall | 2026-12-21 | Rashomon Recall (LSREP) | agent-memory | frontier | https://arxiv.org/abs/2612.34986v1 | benchmarks/rashomon-recall.en.md | benchmarks/rashomon-recall.md | Longitudinal state-replay conversational memory benchmark (19 histories including 6 releasable >256K-token real WildChat user logs with 1,390 checkpoint queries) exposing cross-benchmark verdict flips driven by assistant-reply share and showing a 60.1% ceiling on real long chats.
@@ -102,6 +102,7 @@ Format: `id | date | name | area | role | primary_url | note_en | note_zh | summ
 - compact-bench | 2026-11-19 | CompAct-Bench | agent-memory | frontier | https://arxiv.org/abs/2611.25673v1 | benchmarks/compact-bench.en.md | benchmarks/compact-bench.md | Evaluates LLM working-context compaction through downstream executable task survival across 200 pass^3-screened BrowseComp, SWE-bench Verified, and CompanyBench trajectories using Iterative Ratio Calibration (10% retention) and matched remaining action budgets.
 - heams | 2026-11-15 | HEAMS | agent-memory | frontier | https://arxiv.org/abs/2611.20144v1 | benchmarks/heams.en.md | benchmarks/heams.md | Evaluates agent memory systems as custodians of user persistent information across 10 benchmarks spanning performance, efficiency, privacy, user sovereignty, and security through a common 4-operation interface and pluggable governance layer.
 - astromembench | 2026-11-12 | AstroMemBench | agent-memory | frontier | https://arxiv.org/abs/2611.16590v1 | benchmarks/astromembench.en.md | benchmarks/astromembench.md | Evaluates agent memory systems in deterministic embodied spacecraft tasks across 16 operational subchallenges, separating same-session execution from cross-session restart continuity.
+- crosslearnbench | 2026-11-07 | CrossLearnBench | agent-memory | frontier | https://arxiv.org/abs/2611.10439v1 | benchmarks/crosslearnbench.en.md | benchmarks/crosslearnbench.md | Can a second user benefit from a past solution without inheriting the first user's private details?
 - memorydojo | 2026-11-06 | MemoryDojo | agent-memory | frontier | https://arxiv.org/abs/2611.09721v1 | benchmarks/memorydojo.en.md | benchmarks/memorydojo.md | Traces the multi-session lifecycle of indirect memory poisoning across five open-source memory architectures, measuring insertion, retrieval, persistence vs. propagation, downstream behavioral reach, and task/memory utility.
 - scivaliditybench | 2026-10-26 | SciValidityBench | agent-memory | frontier | https://arxiv.org/abs/2610.34767v1 | benchmarks/scivaliditybench.en.md | benchmarks/scivaliditybench.md | Tests whether remembered scientific facts remain admissible for decisions under selection, stopping, definition, absence and sunk-cost constraints.
 - cue-mem | 2026-09-26 | CUE-Mem | agent-memory | frontier | https://arxiv.org/abs/2609.32574v1 | benchmarks/cue-mem.en.md | benchmarks/cue-mem.md | Tests recovery and use of recurring background visual and acoustic cues across synthetic conversation histories, alongside refusal under insufficient evidence.
@@ -248,8 +249,9 @@ Format: `id | date | name | area | role | primary_url | note_en | note_zh | summ
 - kilt | 2020-09 | KILT | rag | foundation | https://arxiv.org/abs/2009.02252 | benchmarks/kilt.en.md | benchmarks/kilt.md | Unifies knowledge-intensive tasks against one Wikipedia snapshot and evaluates downstream task quality together with provenance.
 - hotpotqa | 2018-10 | HotpotQA | rag | precursor | https://aclanthology.org/D18-1259/ | benchmarks/hotpotqa.en.md | benchmarks/hotpotqa.md | A foundational multi-hop QA benchmark requiring evidence retrieval and reasoning across multiple supporting documents.
 
-### Data Agents (79)
+### Data Agents (80)
 
+- finaudit-benchmark | 2026-12-23 | FinAudit-Benchmark | data-agent | frontier | https://github.com/robertmtolan/FinAudit-Benchmark | benchmarks/finaudit-benchmark.en.md | benchmarks/finaudit-benchmark.md | Can an auditor tell when a financial filing supports a specific figure?
 - clouddbopsbench | 2026-12-22 | CloudDBOpsBench | data-agent | frontier | https://arxiv.org/abs/2612.36383v1 | benchmarks/clouddbopsbench.en.md | benchmarks/clouddbopsbench.md | Interactive cloud database operations benchmark spanning 975 tasks across 6 managed DBMS products (MySQL, Redis, TDSQL-C, PostgreSQL, SQL Server, MongoDB), 23 anomaly categories, and 6 operational assistance domains with multi-path step-level process evaluation (TUR, TCR, FCR, SVR).
 - livegenebench | 2026-12-21 | LiveGeneBench | data-agent | frontier | https://arxiv.org/abs/2612.34691v1 | benchmarks/livegenebench.en.md | benchmarks/livegenebench.md | Prospective human genetics discovery benchmark with 71 ranking tasks (65 joint mechanistic tasks) drawn from 44 post-2022 wet-lab and clinical discoveries inside a 40 GB pre-2022 time-locked multi-omics sandbox, evaluating 16 native agent systems on genome-wide Open-Discovery and Perturbation-V2F.
 - posttrainbench-pro | 2026-12-20 | PostTrainBench-Pro | data-agent | frontier | https://arxiv.org/abs/2612.33171v1 | benchmarks/posttrainbench-pro.en.md | benchmarks/posttrainbench-pro.md | Controlled-compute benchmark for autonomous domain-level LLM post-training across Math (5 benchmarks), Code (5), and Tool-use (2) on Qwen3-4B, SmolLM3-3B, and Granite-3.3-2B (32 held GPU-h/domain plus 100 GPU-h Joint track) with infrastructure-enforced 8-gram contamination gates and SHA-256 checkpoint provenance.
@@ -330,8 +332,9 @@ Format: `id | date | name | area | role | primary_url | note_en | note_zh | summ
 - spider | 2018-10 | Spider | data-agent | foundation | https://aclanthology.org/D18-1425/ | benchmarks/spider.en.md | benchmarks/spider.md | A foundational cross-domain text-to-SQL benchmark requiring generalization to unseen database schemas and complex multi-table SQL.
 - wikisql | 2017-08 | WikiSQL | data-agent | precursor | https://arxiv.org/abs/1709.00103 | benchmarks/wikisql.en.md | benchmarks/wikisql.md | A large early benchmark for translating natural-language questions into executable SQL over individual Wikipedia tables.
 
-### Coding & SWE Agents (60)
+### Coding & SWE Agents (61)
 
+- safesight-fresh-bug-fix | 2026-12-28 | SafeSight Fresh Bug-Fix | coding-swe | frontier | https://github.com/safesightanalytics/safesight-agent | benchmarks/safesight-fresh-bug-fix.en.md | benchmarks/safesight-fresh-bug-fix.md | Can an agent repair a recently reported bug without breaking existing behavior?
 - repodiet | 2026-12-23 | RepoDiet | coding-swe | frontier | https://arxiv.org/abs/2612.39207v1 | benchmarks/repodiet.en.md | benchmarks/repodiet.md | Repository code-deletion and maintenance benchmark of 164 historical cleanup tasks across 128 Python repos (1,635 required units across compatibility, expired deprecation, and internal dead code) scored by contract-and-test safety-gated F1; Claude Opus 5.5 leads at 0.494 (vs Vulture 0.167) while non-test safety gates catch 38.1% of rejected patches.
 - websitebench | 2026-12-23 | WebsiteBench | coding-swe | frontier | https://arxiv.org/abs/2612.39766v1 | benchmarks/websitebench.en.md | benchmarks/websitebench.md | Black-box full-stack website reconstruction benchmark of 70 self-hosted sites and 46,916 deterministic hidden tests across Request (T1), dual-executor Browser + SSIM>=0.99 (T2), and System (T3) tiers under a 16-hour offline build budget; Claude Opus 5.5 leads 8 frontier models at just 26.1% Overall ($305.1/site).
 - peb | 2026-12-22 | Production Engineering Benchmark (PEB) | coding-swe | frontier | https://arxiv.org/abs/2612.37838v1 | benchmarks/peb.en.md | benchmarks/peb.md | Live production engineering benchmark (Arcfront) spanning 41 containerized/k3s tasks across Data, Infrastructure, ML, SRE, and Product domains with real git/CI/deploy paths, post-ship replays, 9-mode harm penalties, and reasoned-hold credit; across 40 models (12,999 runs), Gemini 4 Neon leads at 0.71 Mean Score (31% strict full pass).
@@ -452,8 +455,9 @@ Format: `id | date | name | area | role | primary_url | note_en | note_zh | summ
 - mind2web | 2023-06-09 | Mind2Web | computer-use | foundation | https://arxiv.org/abs/2306.06070 | benchmarks/mind2web.en.md | benchmarks/mind2web.md | First large-scale real-world generalist web agent dataset with 2,350 crowdsourced multi-step tasks across 137 real websites and 31 domains, introducing Cross-Task, Cross-Website, and Cross-Domain generalization splits.
 - miniwob-plus-plus | 2018-02-24 | MiniWoB++ | computer-use | precursor | https://arxiv.org/abs/1802.08802 | benchmarks/miniwob-plus-plus.en.md | benchmarks/miniwob-plus-plus.md | Interactive suite of 100+ synthetic HTML/JS micro-web environments with sparse binary rewards that pioneered programmatic browser-agent evaluation across layout randomization, natural-language goals, and multi-target widgets.
 
-### Tool-Use & Enterprise Workflows (65)
+### Tool-Use & Enterprise Workflows (66)
 
+- safesight-agent-bench | 2026-12-27 | SafeSight Agent Bench | tool-workflow | frontier | https://github.com/safesightanalytics/safesight-agent | benchmarks/safesight-agent-bench.en.md | benchmarks/safesight-agent-bench.md | Can an agent combine public records into a precise structured answer?
 - alet | 2026-12-23 | ALET | tool-workflow | frontier | https://arxiv.org/abs/2612.39880v1 | benchmarks/alet.en.md | benchmarks/alet.md | Multi-turn Turkish conversational function-calling benchmark and TFCL leaderboard spanning 100 native Turkish dialogues across 11 domains (298 action decisions excluding 192 trivial post-result stops), 28 evaluated configurations (13,720 predictions), and conversation-cluster bootstrap + Holm significance auditing.
 - babeltox | 2026-12-23 | BabelTox | tool-workflow | frontier | https://arxiv.org/abs/2612.39352v1 | benchmarks/babeltox.en.md | benchmarks/babeltox.md | Multilingual MCP tool-poisoning defense benchmark testing 287 poisoned descriptions across 5 attack intents and 58 language/code-mixed conditions, 324 benign controls (108 hard negatives), 47,673 undefended victim sessions across 26 models, 7 defense pipelines, and defense-targeted transform and reviewer injections.
 - nextduplex | 2026-12-23 | NextDuplex | tool-workflow | frontier | https://arxiv.org/abs/2612.39541v1 | benchmarks/nextduplex.en.md | benchmarks/nextduplex.md | Three-tier benchmark for real-world Chinese narrowband (8 kHz PSTN) full-duplex contact-center voice agents spanning 9 standalone perception/duplex/tool modules (P1), 300 controlled narrowband replay probes (P2), and 120 interactive three-view sandbox episodes with 8 tools and deterministic 4-Gate Pass under a 1.5 s SLA (P3).

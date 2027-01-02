@@ -1297,5 +1297,17 @@
   },
   "alet": {
     "summary": "原生多轮土耳其语函数调用基准与 TFCL 榜单（100 段对话、11 领域、剔除 192 个简单停止位后 298 个动作决策位），分析 28 组配置 13,720 条预测并以聚类自助法与 Holm 检验审计小样本榜单显著性，Decision 最高 90.94%、Hard 仅 72.22%。"
+  },
+  "crosslearnbench": {
+    "summary": "换一位用户和智能体后，过去的解题经验还能帮上忙吗？哪些信息需要保密？"
+  },
+  "finaudit-benchmark": {
+    "summary": "年报真的披露了所问的数字吗？"
+  },
+  "safesight-fresh-bug-fix": {
+    "summary": "能否修好近期出现的缺陷，同时保留原有功能？"
+  },
+  "safesight-agent-bench": {
+    "summary": "能否把分散的公开记录整理成准确的结构化答案？"
   }
 }
