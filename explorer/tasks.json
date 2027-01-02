@@ -285,7 +285,7 @@
   "staleworld": {"zh": "应用数据悄悄变了，助手会复查现状还是继续沿用旧记忆？", "en": "Recheck app state when prior knowledge may silently have gone stale."},
   "memrr": {"zh": "图文聊天跨越多次会话，还能追踪同一称呼指的是谁或什么吗？", "en": "Track changing references to people and objects across long multimodal chats."},
   "repin": {"zh": "从第一视角视频中认出物品，记住位置并判断它在哪个方向。", "en": "Recognize objects in first-person video and recall their positions and directions."},
-  "memgate": {"zh": "办公助手按来源限制记忆的使用后，能减少不可信内容的影响吗？", "en": "Test whether source-based controls reduce the impact of untrusted office memories."},
+  "memgate": {"zh": "办公助手按来源筛选记忆，能否减少因不可信信息而做出的错误操作？", "en": "Can checking where a memory came from help an office assistant avoid acting on misleading information?"},
   "geoseek": {"zh": "查找卫星影像，确定地球观测问题对应的时间和地点。", "en": "Find satellite images matching the place and time relevant to an Earth observation question."},
   "launderbench": {"zh": "多篇文章互相转引同一个弱来源，会被误当成多份独立证据吗？", "en": "Distinguish independent evidence from repeated citations of one weak source."},
   "evidenceagentbench": {"zh": "针对临床问题在 PubMed 中查找并筛选相关研究。", "en": "Search PubMed for studies that address a specific clinical question."},

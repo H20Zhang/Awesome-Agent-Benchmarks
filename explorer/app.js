@@ -25,7 +25,7 @@ const STAGES = ['foundation', 'transition', 'frontier', 'precursor'];
 const EVALUATORS = ['executable', 'deterministic', 'llm-judge', 'human'];
 const SATURATION_TIERS = ['frontier', 'climbing', 'saturated', 'unbounded'];
 const OVERVIEW_SORT_OPTIONS = [
-  'sat-asc', 'sat-desc', 'date-desc', 'date-asc', 'name-asc', 'name-desc',
+  'date-desc', 'date-asc', 'sat-asc', 'sat-desc', 'name-asc', 'name-desc',
   'tested-desc', 'tested-asc', 'citations-desc', 'citations-asc',
 ];
 const DIRECTORY_SORTS = ['name-asc','name-desc','value-desc','value-asc'];
@@ -277,7 +277,7 @@ const I18N = {
       w90d: '90 Days',
       w6m: '6 Months',
       wAll: 'All dates',
-      momentumTitle: 'Monthly releases',
+      momentumTitle: 'Release timeline',
       momentumSub: (count, peakMonth, peakCount) =>
         peakMonth
           ? `${count} releases in view · Peak: ${peakMonth} (${peakCount}) · Click any bar to filter by month`
@@ -556,7 +556,7 @@ const I18N = {
       w90d: '近 90 天',
       w6m: '近 6 个月',
       wAll: '全部时间',
-      momentumTitle: '每月发布量',
+      momentumTitle: '发布时间轴',
       momentumSub: (count, peakMonth, peakCount) =>
         peakMonth
           ? `当前窗口共 ${count} 项 · 峰值：${peakMonth}（${peakCount} 项）· 点击柱条可按月筛选`
@@ -626,7 +626,7 @@ const state = {
     objective:'all', environment:'all', capability:'all', minModels:'all',
     hasScores: false,
     flagshipOnly: false,
-    sort: 'sat-asc',
+    sort: 'date-desc',
   },
 
   matrix: { scope: 'all', weights: 'all', search: '' },
@@ -1437,7 +1437,7 @@ function bindPicker() {
 function bindTouchControls() {
   bindPicker();
   new ResizeObserver(() => {
-    const details=document.querySelectorAll('#overview-tbody :is(.task-detail,.domain-heading) td');
+    const details=document.querySelectorAll('#overview-tbody .domain-heading td');
     if(!details.length) return;
     const count=visibleColumnCount();
     if(count) details.forEach(td=>{if(td.colSpan!==count) td.colSpan=count});
@@ -1700,44 +1700,8 @@ function taskText(bm) {
   return bm.task?.[state.lang] || (state.lang==='zh' && bm.zhSummary) || bm.summary || '';
 }
 
-function moreButton(bm) {
-  return `<button type="button" class="task-more" data-more="${escHtml(bm.id)}" aria-expanded="false" aria-label="${escHtml(cn('展开任务','More about')+' · '+bm.name)}">${cn('更多','More')}</button>`;
-}
-
 function visibleColumnCount() {
   return [...document.querySelectorAll('#overview-table thead th')].filter(el=>el.offsetWidth).length;
-}
-
-function toggleTask(button) {
-  const row=button.closest('tr');
-  const bm=state.byId.get(button.dataset.more);
-  const opening=button.getAttribute('aria-expanded')!=='true';
-  for (const control of row.querySelectorAll('.task-more')) {
-    control.setAttribute('aria-expanded',String(opening));
-    control.textContent=opening?cn('收起','Less'):cn('更多','More');
-    control.setAttribute('aria-label',(opening?cn('收起','Collapse'):cn('展开任务','More about'))+' · '+bm.name);
-  }
-  if (!opening) {
-    row.nextElementSibling?.remove();
-    return;
-  }
-  const track=bm.eval?.primary_track;
-  const metric=track?.label?.[state.lang] || track?.metric_label;
-  const grading=bm.evaluators.map(k=>state.facetLabels.get(k)?.[state.lang] || k).join(' · ');
-  const domainFacet=state.taxonomy.facets.find(f=>f.area===bm.area);
-  const skill=domainFacet?.options.filter(o=>bm.facet_assignments?.[domainFacet.id]?.includes(o.id)).map(o=>o.label[state.lang]).join(' · ');
-  const details=document.createElement('tr');
-  details.className='task-detail';
-  details.innerHTML=`<td colspan="${visibleColumnCount()}">
-      <div class="expanded-task">
-        <p class="compact-task">${escHtml(taskText(bm))}</p>
-        ${skill?`<p><strong>${cn('具体能力','Skills')}</strong> ${escHtml(skill)}</p>`:''}
-        ${metric?`<p><strong>${cn('主指标','Metric')}</strong> ${escHtml(metric)} ${track.direction==='lower'?'↓':'↑'}</p>`:''}
-        ${grading?`<p><strong>${cn('评分方式','Grading')}</strong> ${escHtml(grading)}</p>`:''}
-        <button type="button" data-open-inspector="${escHtml(bm.id)}">${cn('成绩与来源','Results and sources')} →</button>
-      </div>
-    </td>`;
-  row.after(details);
 }
 
 function benchmarkRows(rows) {
@@ -1757,13 +1721,14 @@ function benchmarkRows(rows) {
               <div>
                 ${benchmarkLink(bm.id,'bm-name-btn')}
                 <div class="bm-sub-meta">
-                  <span class="domain-tag"><i class="domain-dot ${bm.area}" aria-hidden="true"></i>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>${moreButton(bm)}
+                  <span class="domain-tag"><i class="domain-dot ${bm.area}" aria-hidden="true"></i>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>
                 </div>
+                <p class="mobile-task">${escHtml(sum)}</p>
               </div>
             </div>
           </td>
           <td class="col-summary">
-            <div class="summary-text"><span>${escHtml(sum)}</span>${moreButton(bm)}</div>
+            <p class="summary-text">${escHtml(sum)}</p>
           </td>
           <td class="col-date">
             <span class="num-cell">${escHtml(dateDisplay)}</span>
@@ -2440,8 +2405,7 @@ function renderTimeline() {
   select.setAttribute('aria-label',t('latest.window'));
   select.value=state.latest.window;
   const win=getLatestWindow();
-  document.querySelector('.window-info').hidden=!win;
-  if(!win) { state.latest.selectedMonth=null; return; }
+  document.querySelector('.window-info').hidden=false;
   const inWindow=state.benchmarks.filter(bm=>matchesOverviewFilters(bm,{ignoreMonth:true}));
   // Window range caption
   const metaEl = document.getElementById('latest-window-meta');
@@ -2450,11 +2414,12 @@ function renderTimeline() {
     metaEl.textContent = `${rangeStr} · ${t('common.benchmarksCount', inWindow.length)}`;
   }
 
-  // Group into monthly buckets (filling continuous months for bounded windows)
+  // Keep empty months on the axis, including in the all-dates view.
   const buckets = new Map();
-  if (win) {
-    const startD = new Date(win.start);
-    const endD = new Date(win.end);
+  const dates = win ? [] : state.benchmarks.map(bm => monthKeyFromDate(bm.release.date)).filter(Boolean).sort();
+  if (win || dates.length) {
+    const startD = new Date(win ? win.start : dates[0] + '-01');
+    const endD = new Date(win ? win.end : dates.at(-1) + '-01');
     let y = startD.getUTCFullYear();
     let mo = startD.getUTCMonth();
     const endY = endD.getUTCFullYear();
@@ -2480,11 +2445,7 @@ function renderTimeline() {
     b.total += 1;
   }
 
-  // Ensure continuous months for 6m/90d/30d windows; cap to recent 18 months for "all"
-  let monthsArr = [...buckets.values()].sort((a, b) => a.month.localeCompare(b.month));
-  if (state.latest.window === 'all' && monthsArr.length > 18) {
-    monthsArr = monthsArr.slice(-18);
-  }
+  const monthsArr = [...buckets.values()].sort((a,b) => a.month.localeCompare(b.month));
 
   // Validate selectedMonth still exists
   if (state.latest.selectedMonth && !buckets.has(state.latest.selectedMonth)) {
@@ -2526,6 +2487,13 @@ function renderTimeline() {
   }
 
   renderMomentumChart(monthsArr, peak?.month || null);
+  const chart = document.getElementById('latest-momentum-chart');
+  const panel = chart.closest('details');
+  panel.ontoggle = () => {
+    if (panel.open) chart.scrollLeft = chart.scrollWidth;
+  };
+  if (panel.open && chart.dataset.window !== state.latest.window) chart.scrollLeft = chart.scrollWidth;
+  chart.dataset.window = state.latest.window;
 
 }
 
@@ -2538,7 +2506,7 @@ function renderMomentumChart(monthsArr, peakMonth) {
     return;
   }
 
-  const width = 960;
+  const width = Math.max(720, 60 + 48 * monthsArr.length);
   const height = 228;
   const padLeft = 42;
   const padRight = 18;
@@ -2618,7 +2586,7 @@ function renderMomentumChart(monthsArr, peakMonth) {
     .join('');
 
   wrap.innerHTML = `
-    <svg class="svg-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escHtml(t('latest.momentumTitle'))}">
+    <svg class="svg-chart" style="min-width:${width}px" viewBox="0 0 ${width} ${height}" role="group" aria-label="${escHtml(t('latest.momentumTitle'))}">
       <defs>${clipDefs.join('')}</defs>
       ${gridSvg}
       ${barsSvg}
@@ -3267,11 +3235,6 @@ function bindEvents() {
 
   // Delegate clicks on dynamic table rows and charts.
   document.addEventListener('click', (e) => {
-    const more = e.target.closest('[data-more]');
-    if (more) {
-      toggleTask(more);
-      return;
-    }
     // External links inside clickable rows should NOT open inspector
     if (e.target.closest('[data-stop-row="true"]')) return;
 
