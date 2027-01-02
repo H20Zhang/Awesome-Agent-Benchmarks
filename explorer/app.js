@@ -1700,6 +1700,32 @@ function taskText(bm) {
   return bm.task?.[state.lang] || (state.lang==='zh' && bm.zhSummary) || bm.summary || '';
 }
 
+function moreButton(bm) {
+  return `<button type="button" class="task-more" data-more="${escHtml(bm.id)}" aria-expanded="false" aria-label="${escHtml(cn('展开任务','More about')+' · '+bm.name)}">${cn('更多','More')}</button>`;
+}
+
+function taskDescription(bm) {
+  const detail = bm.task?.detail?.[state.lang];
+  if (detail) return detail;
+  const task = taskText(bm).trim();
+  const summary = (state.lang === 'zh' ? bm.zhSummary : bm.summary)?.trim();
+  if (!summary || task.includes(summary)) return task;
+  if (summary.includes(task)) return summary;
+  return task + cn('', ' ') + summary;
+}
+
+function toggleTask(button) {
+  const row = button.closest('tr');
+  const bm = state.byId.get(button.dataset.more);
+  const open = button.getAttribute('aria-expanded') !== 'true';
+  button.setAttribute('aria-expanded', String(open));
+  button.textContent = open ? cn('收起','Less') : cn('更多','More');
+  button.setAttribute('aria-label', (open ? cn('收起','Collapse') : cn('展开任务','More about')) + ' · ' + bm.name);
+  row.querySelector('.summary-text').textContent = open ? taskDescription(bm) : taskText(bm);
+  row.querySelector('.mobile-task').hidden = !open;
+  if (open) row.querySelector('.mobile-task').textContent = taskDescription(bm);
+}
+
 function visibleColumnCount() {
   return [...document.querySelectorAll('#overview-table thead th')].filter(el=>el.offsetWidth).length;
 }
@@ -1721,9 +1747,9 @@ function benchmarkRows(rows) {
               <div>
                 ${benchmarkLink(bm.id,'bm-name-btn')}
                 <div class="bm-sub-meta">
-                  <span class="domain-tag"><i class="domain-dot ${bm.area}" aria-hidden="true"></i>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>
+                  <span class="domain-tag"><i class="domain-dot ${bm.area}" aria-hidden="true"></i>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>${moreButton(bm)}
                 </div>
-                <p class="mobile-task">${escHtml(sum)}</p>
+                <p class="mobile-task" hidden></p>
               </div>
             </div>
           </td>
@@ -3235,6 +3261,11 @@ function bindEvents() {
 
   // Delegate clicks on dynamic table rows and charts.
   document.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-more]');
+    if (more) {
+      toggleTask(more);
+      return;
+    }
     // External links inside clickable rows should NOT open inspector
     if (e.target.closest('[data-stop-row="true"]')) return;
 
